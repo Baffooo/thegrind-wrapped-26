@@ -17,60 +17,45 @@
       --deep-purple: #4c1d95;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
 
     body {
-      margin: 0;
-      padding: 0;
+      margin: 0; padding: 0;
       background-color: #050507;
       color: #ffffff;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      min-height: 100dvh;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 100vh; min-height: 100dvh;
     }
 
     #story-frame {
       position: relative;
-      width: 100vw;
-      height: 100dvh;
+      width: 100vw; height: 100dvh;
       max-width: calc(100dvh * 9 / 16);
       max-height: 100dvh;
       background-color: var(--bg-dark);
       overflow: hidden;
-      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      box-shadow: 0 25px 80px rgba(0,0,0,0.9), 0 0 0 1px rgba(255,255,255,0.08);
     }
 
     @media (min-width: 640px) {
-      #story-frame {
-        height: 94dvh;
-        max-width: calc(94dvh * 9 / 16);
-        border-radius: 24px;
-      }
+      #story-frame { height: 94dvh; max-width: calc(94dvh * 9 / 16); border-radius: 24px; }
     }
 
     .halftone-overlay {
-      background-image: radial-gradient(rgba(34, 255, 85, 0.18) 1.2px, transparent 1.2px);
+      background-image: radial-gradient(rgba(34,255,85,0.18) 1.2px, transparent 1.2px);
       background-size: 14px 14px;
     }
-
     .halftone-purple {
-      background-image: radial-gradient(rgba(139, 92, 246, 0.22) 1.3px, transparent 1.3px);
+      background-image: radial-gradient(rgba(139,92,246,0.22) 1.3px, transparent 1.3px);
       background-size: 16px 16px;
     }
-
     .grid-bg {
       background-size: 32px 32px;
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
     }
 
     .neon-number {
@@ -81,103 +66,78 @@
       text-shadow:
         0 0 2px #22ff55,
         3px 3px 0px #1ed760,
-        -2px -2px 0px rgba(139, 92, 246, 0.7),
-        0 0 28px rgba(34, 255, 85, 0.45);
+        -2px -2px 0px rgba(139,92,246,0.7),
+        0 0 28px rgba(34,255,85,0.45);
     }
 
-    .wrapped-card-border {
-      box-shadow: 4px 4px 0px #8b5cf6, -2px -2px 0px #22ff55;
-    }
+    .wrapped-card-border { box-shadow: 4px 4px 0px #8b5cf6, -2px -2px 0px #22ff55; }
 
     .slide {
-      position: absolute;
-      inset: 0;
-      display: none;
-      flex-direction: column;
-      opacity: 0;
-      transition: opacity 0.25s ease;
+      position: absolute; inset: 0;
+      display: none; flex-direction: column;
+      opacity: 0; transition: opacity 0.25s ease;
     }
-
-    .slide.active {
-      display: flex;
-      opacity: 1;
-    }
+    .slide.active { display: flex; opacity: 1; }
 
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
       50% { transform: translateY(-6px) rotate(0.6deg); }
     }
-
     @keyframes pulseGlow {
-      0%, 100% { filter: drop-shadow(0 0 10px rgba(34, 255, 85, 0.4)); }
-      50% { filter: drop-shadow(0 0 22px rgba(34, 255, 85, 0.85)); }
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(34,255,85,0.4)); }
+      50% { filter: drop-shadow(0 0 22px rgba(34,255,85,0.85)); }
     }
-
     @keyframes tearTop {
       0% { transform: translateY(0) rotate(0deg); opacity: 1; }
       100% { transform: translateY(-130%) rotate(-8deg); opacity: 0; }
     }
-
     @keyframes tearBottom {
       0% { transform: translateY(0) rotate(0deg); opacity: 1; }
       100% { transform: translateY(130%) rotate(4deg); opacity: 0; }
     }
-
     @keyframes cardPopIn {
       0% { opacity: 0; transform: scale(0.82) translateY(24px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
-
     @keyframes rapidFlashIn {
       0% { transform: scale(1.06); opacity: 0.75; }
       100% { transform: scale(1); opacity: 1; }
     }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     .animate-float { animation: floatSlow 4.5s ease-in-out infinite; }
     .animate-glow { animation: pulseGlow 2.8s ease-in-out infinite; }
-    .pack-torn-top { animation: tearTop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .pack-torn-bottom { animation: tearBottom 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .crew-card-reveal { animation: cardPopIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
-    .rapid-photo-enter { animation: rapidFlashIn 0.14s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .pack-torn-top { animation: tearTop 0.65s cubic-bezier(0.22,1,0.36,1) forwards; }
+    .pack-torn-bottom { animation: tearBottom 0.75s cubic-bezier(0.22,1,0.36,1) forwards; }
+    .crew-card-reveal { animation: cardPopIn 0.55s cubic-bezier(0.16,1,0.3,1) backwards; }
+    .rapid-photo-enter { animation: rapidFlashIn 0.14s cubic-bezier(0.16,1,0.3,1) forwards; }
 
     .foil-pack {
       background:
         linear-gradient(135deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.02) 35%, rgba(139,92,246,0.22) 50%, rgba(34,255,85,0.18) 70%, rgba(255,255,255,0.12) 100%),
         repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 6px),
         #121216;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), inset 0 0 30px rgba(139, 92, 246, 0.2);
+      border: 1px solid rgba(255,255,255,0.22);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.85), inset 0 0 30px rgba(139,92,246,0.2);
     }
-
     .foil-crimp {
-      background-image: repeating-linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0.18) 0px,
-        rgba(255, 255, 255, 0.18) 3px,
-        rgba(0, 0, 0, 0.6) 3px,
-        rgba(0, 0, 0, 0.6) 6px
-      );
+      background-image: repeating-linear-gradient(90deg,
+        rgba(255,255,255,0.18) 0px, rgba(255,255,255,0.18) 3px,
+        rgba(0,0,0,0.6) 3px, rgba(0,0,0,0.6) 6px);
     }
-
     .holo-card {
       background: linear-gradient(155deg, #16161d 0%, #0d0d12 100%);
-      position: relative;
-      overflow: hidden;
+      position: relative; overflow: hidden;
     }
     .holo-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(125deg, transparent 30%, rgba(34, 255, 85, 0.12) 48%, rgba(139, 92, 246, 0.16) 54%, transparent 70%);
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(125deg, transparent 30%, rgba(34,255,85,0.12) 48%, rgba(139,92,246,0.16) 54%, transparent 70%);
       pointer-events: none;
     }
 
-    /* Il logo è su sfondo bianco: "lighten" lo fonde sul nero */
     .grind-logo {
       mix-blend-mode: lighten;
-      display: block;
-      width: 100%;
-      height: auto;
+      display: block; width: 100%; height: auto;
       filter: drop-shadow(0 6px 18px rgba(0,0,0,0.9));
     }
 
@@ -186,22 +146,15 @@
       pointer-events: none !important;
     }
 
-    /* Overlay di esportazione */
     #export-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: rgba(0,0,0,0.92);
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(0,0,0,0.94);
       backdrop-filter: blur(8px);
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      color: #fff;
+      display: none; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 16px; color: #fff;
       font-family: 'Inter', sans-serif;
-      text-align: center;
-      padding: 24px;
+      text-align: center; padding: 24px;
     }
     #export-overlay.visible { display: flex; }
     #export-overlay .spinner {
@@ -211,17 +164,19 @@
       border-radius: 50%;
       animation: spin 0.9s linear infinite;
     }
-    @keyframes spin { to { transform: rotate(360deg); } }
     #export-overlay .bar {
       width: 260px; height: 6px;
       background: rgba(255,255,255,0.12);
-      border-radius: 999px;
-      overflow: hidden;
+      border-radius: 999px; overflow: hidden;
     }
     #export-overlay .bar > div {
       height: 100%; width: 0%;
       background: linear-gradient(90deg, #22ff55, #8b5cf6);
       transition: width 0.25s linear;
+    }
+    #export-overlay .status {
+      font-size: 12px; color: rgba(255,255,255,0.7);
+      max-width: 320px; line-height: 1.5;
     }
 
     ::-webkit-scrollbar { width: 5px; height: 5px; }
@@ -263,7 +218,7 @@
             </div>
             <p class="text-xs font-bold uppercase tracking-wider text-white/90">Foto Studio</p>
             <p class="text-[11px] text-white/55 leading-relaxed">Carica la foto del bancone dello studio</p>
-            <label class="ui-chrome relative z-40 mt-1 px-3.5 py-2 rounded-full bg-[#22ff55] text-black text-xs font-extrabold cursor-pointer hover:brightness-110 transition">
+            <label class="ui-chrome relative z-40 mt-1 px-3.5 py-2 rounded-full bg-[#22ff55] text-black text-xs font-extrabold cursor-pointer hover:brightness-110 transition" style="pointer-events:auto;">
               Seleziona Foto
               <input type="file" accept="image/*" class="hidden" onchange="handleSingleSlotUpload(event, 'studio')" />
             </label>
@@ -309,7 +264,6 @@
 
       <div class="relative z-20 flex-1 flex flex-col items-center justify-center px-5 pb-8">
         <div id="crew-cards-grid" class="w-full grid grid-cols-2 gap-3 opacity-0 pointer-events-none transition-opacity duration-300">
-          <!-- Card 1 -->
           <div class="holo-card rounded-2xl border border-[#22ff55]/60 p-2.5 flex flex-col justify-between shadow-[3px_3px_0px_#22ff55]">
             <div class="flex items-center justify-between text-[9px] font-extrabold uppercase tracking-wider text-[#22ff55] mb-1.5"><span>01 · FOUNDER</span><span>★</span></div>
             <div class="relative w-full aspect-[4/5] rounded-xl bg-zinc-900 overflow-hidden border border-white/10 mb-2 flex items-center justify-center">
@@ -319,7 +273,6 @@
             </div>
             <div><p class="text-xs font-black uppercase tracking-tight text-white leading-tight">Claudia Bindi</p><p class="text-[10px] font-medium text-white/60 truncate">@claudiabinditattoo</p></div>
           </div>
-          <!-- Card 2 -->
           <div class="holo-card rounded-2xl border border-[#8b5cf6]/70 p-2.5 flex flex-col justify-between shadow-[3px_3px_0px_#8b5cf6]">
             <div class="flex items-center justify-between text-[9px] font-extrabold uppercase tracking-wider text-[#a78bfa] mb-1.5"><span>02 · RESIDENT</span><span>★</span></div>
             <div class="relative w-full aspect-[4/5] rounded-xl bg-zinc-900 overflow-hidden border border-white/10 mb-2 flex items-center justify-center">
@@ -329,7 +282,6 @@
             </div>
             <div><p class="text-xs font-black uppercase tracking-tight text-white leading-tight">Posco Losco</p><p class="text-[10px] font-medium text-white/60 truncate">@posco_losco_tats</p></div>
           </div>
-          <!-- Card 3 -->
           <div class="holo-card rounded-2xl border border-[#8b5cf6]/70 p-2.5 flex flex-col justify-between shadow-[3px_3px_0px_#8b5cf6]">
             <div class="flex items-center justify-between text-[9px] font-extrabold uppercase tracking-wider text-[#a78bfa] mb-1.5"><span>03 · RESIDENT</span><span>★</span></div>
             <div class="relative w-full aspect-[4/5] rounded-xl bg-zinc-900 overflow-hidden border border-white/10 mb-2 flex items-center justify-center">
@@ -339,7 +291,6 @@
             </div>
             <div><p class="text-xs font-black uppercase tracking-tight text-white leading-tight">Egodì</p><p class="text-[10px] font-medium text-white/60 truncate">@egodi.ink</p></div>
           </div>
-          <!-- Card 4 -->
           <div class="holo-card rounded-2xl border border-[#22ff55]/60 p-2.5 flex flex-col justify-between shadow-[3px_3px_0px_#22ff55]">
             <div class="flex items-center justify-between text-[9px] font-extrabold uppercase tracking-wider text-[#22ff55] mb-1.5"><span>04 · RESIDENT</span><span>★</span></div>
             <div class="relative w-full aspect-[4/5] rounded-xl bg-zinc-900 overflow-hidden border border-white/10 mb-2 flex items-center justify-center">
@@ -399,7 +350,7 @@
             </div>
             <div>
               <p class="text-sm font-extrabold uppercase tracking-wide text-white">Carica le foto dei lavori</p>
-              <p class="text-[11px] text-white/65 mt-1 leading-relaxed">Seleziona tutte le foto insieme.<br/>Verranno ritagliate automaticamente (senza UI Instagram).</p>
+              <p class="text-[11px] text-white/65 mt-1 leading-relaxed">Seleziona tutte le foto insieme.<br/>Verranno ritagliate automaticamente.</p>
             </div>
             <label class="ui-chrome relative z-40 px-4 py-2.5 rounded-full bg-[#22ff55] text-black text-xs font-black uppercase tracking-wide cursor-pointer hover:brightness-110 transition shadow-lg">
               Seleziona Tutte le Foto
@@ -426,4 +377,1004 @@
                 <option value="550">Lento</option>
               </select>
             </label>
-            <button onclick="openMediaDrawer('works')" class="text-[#
+            <button onclick="openMediaDrawer('works')" class="text-[#22ff55] font-bold hover:underline">Gestisci</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 4 ============ -->
+    <section class="slide bg-[#09090b] grid-bg" data-slide="3">
+      <div class="absolute inset-0 halftone-purple opacity-65 pointer-events-none"></div>
+      <div class="absolute -right-10 top-24 w-40 h-40 rounded-full border-[14px] border-[#8b5cf6]/25 pointer-events-none"></div>
+      <div class="absolute -left-12 bottom-20 w-44 h-44 rounded-full border-[14px] border-[#22ff55]/20 pointer-events-none"></div>
+
+      <div class="relative z-20 flex flex-col justify-between h-full pt-16 pb-12 px-6">
+        <div class="text-center">
+          <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-[#22ff55]">EDUCATION & WORKSHOPS</p>
+          <h2 class="text-3xl font-black uppercase tracking-tight text-white mt-1">SEMINARS</h2>
+        </div>
+
+        <div class="flex flex-col gap-5 my-auto">
+          <div class="relative rounded-3xl bg-zinc-950/90 border-2 border-[#22ff55] p-6 shadow-[6px_6px_0px_#8b5cf6]">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded bg-[#22ff55]/15 text-[#22ff55] text-[10px] font-extrabold uppercase tracking-widest mb-2">COLLECTIVE SESSIONS</span>
+                <h3 class="text-xl sm:text-2xl font-black uppercase tracking-tight text-white leading-tight">GROUP<br/>SEMINARS</h3>
+              </div>
+              <div id="counter-group-sem" class="neon-number text-7xl sm:text-8xl leading-none">8</div>
+            </div>
+          </div>
+          <div class="relative rounded-3xl bg-zinc-950/90 border-2 border-[#8b5cf6] p-6 shadow-[6px_6px_0px_#22ff55]">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded bg-[#8b5cf6]/20 text-[#c4b5fd] text-[10px] font-extrabold uppercase tracking-widest mb-2">PRIVATE MENTORSHIP</span>
+                <h3 class="text-xl sm:text-2xl font-black uppercase tracking-tight text-white leading-tight">1-ON-1<br/>SEMINARS</h3>
+              </div>
+              <div id="counter-one-sem" class="neon-number text-7xl sm:text-8xl leading-none">6</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/[0.05] border border-white/15">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-white/70">TOTAL SEMINARS</span>
+            <span class="text-sm font-black text-[#22ff55]">14</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 5 ============ -->
+    <section class="slide bg-[#09090b]" data-slide="4">
+      <div class="absolute inset-0 halftone-overlay opacity-60 pointer-events-none"></div>
+      <div class="relative z-20 flex flex-col justify-between h-full pt-16 pb-10 px-6">
+        <div class="text-center">
+          <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-[#8b5cf6]">GLOBAL REACH</p>
+          <h2 class="text-3xl font-black uppercase tracking-tight text-white mt-1">WORLDWIDE CLIENTS</h2>
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#22ff55] mt-1.5">8 COUNTRIES</p>
+        </div>
+
+        <div class="relative my-3 py-3 px-2 rounded-2xl bg-zinc-950/80 border border-white/10">
+          <svg viewBox="0 0 360 155" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g fill="rgba(255,255,255,0.14)">
+              <circle cx="55" cy="40" r="3"/><circle cx="67" cy="38" r="3"/><circle cx="79" cy="36" r="3"/><circle cx="91" cy="38" r="3"/><circle cx="103" cy="34" r="3"/>
+              <circle cx="61" cy="50" r="3"/><circle cx="73" cy="50" r="3"/><circle cx="85" cy="50" r="3"/><circle cx="97" cy="48" r="3"/>
+              <circle cx="67" cy="62" r="3"/><circle cx="79" cy="62" r="3"/><circle cx="91" cy="60" r="3"/>
+              <circle cx="75" cy="74" r="3"/><circle cx="85" cy="74" r="3"/>
+              <circle cx="102" cy="96" r="3"/><circle cx="112" cy="98" r="3"/><circle cx="106" cy="108" r="3"/><circle cx="116" cy="110" r="3"/><circle cx="110" cy="122" r="3"/><circle cx="106" cy="134" r="3"/>
+              <circle cx="168" cy="42" r="3"/><circle cx="178" cy="38" r="3"/><circle cx="188" cy="36" r="3"/><circle cx="198" cy="38" r="3"/>
+              <circle cx="166" cy="52" r="3"/><circle cx="176" cy="50" r="3"/><circle cx="186" cy="50" r="3"/><circle cx="196" cy="52" r="3"/>
+              <circle cx="174" cy="62" r="3"/><circle cx="184" cy="62" r="3"/><circle cx="192" cy="62" r="3"/>
+              <circle cx="172" cy="76" r="3"/><circle cx="184" cy="76" r="3"/><circle cx="196" cy="78" r="3"/>
+              <circle cx="176" cy="88" r="3"/><circle cx="188" cy="88" r="3"/><circle cx="198" cy="90" r="3"/>
+              <circle cx="184" cy="102" r="3"/><circle cx="194" cy="104" r="3"/><circle cx="188" cy="116" r="3"/>
+              <circle cx="212" cy="40" r="3"/><circle cx="226" cy="38" r="3"/><circle cx="240" cy="38" r="3"/><circle cx="254" cy="40" r="3"/><circle cx="268" cy="42" r="3"/><circle cx="282" cy="44" r="3"/>
+              <circle cx="216" cy="52" r="3"/><circle cx="230" cy="52" r="3"/><circle cx="244" cy="52" r="3"/><circle cx="258" cy="52" r="3"/><circle cx="272" cy="54" r="3"/>
+              <circle cx="224" cy="64" r="3"/><circle cx="238" cy="64" r="3"/><circle cx="252" cy="64" r="3"/><circle cx="266" cy="64" r="3"/><circle cx="294" cy="62" r="3"/>
+              <circle cx="246" cy="76" r="3"/><circle cx="260" cy="76" r="3"/><circle cx="272" cy="78" r="3"/>
+              <circle cx="282" cy="108" r="3"/><circle cx="294" cy="108" r="3"/><circle cx="286" cy="118" r="3"/><circle cx="298" cy="118" r="3"/>
+            </g>
+            <g stroke="#8b5cf6" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.85">
+              <path d="M78 46 Q 130 12, 182 56"/>
+              <path d="M80 62 Q 132 28, 182 56"/>
+              <path d="M164 46 Q 173 36, 182 56"/>
+              <path d="M174 53 L 182 56"/>
+              <path d="M188 54 L 182 56"/>
+              <path d="M296 60 Q 242 20, 182 56"/>
+            </g>
+            <circle cx="78" cy="46" r="4.5" fill="#22ff55"/>
+            <circle cx="80" cy="62" r="4.5" fill="#22ff55"/>
+            <circle cx="160" cy="45" r="4" fill="#22ff55"/>
+            <circle cx="167" cy="47" r="4" fill="#22ff55"/>
+            <circle cx="174" cy="53" r="4" fill="#22ff55"/>
+            <circle cx="180" cy="52" r="4" fill="#22ff55"/>
+            <circle cx="188" cy="54" r="4" fill="#22ff55"/>
+            <circle cx="296" cy="60" r="4.5" fill="#22ff55"/>
+            <circle cx="182" cy="58" r="7" fill="#8b5cf6" fill-opacity="0.35"/>
+            <circle cx="182" cy="58" r="3.5" fill="#ffffff"/>
+          </svg>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-[#22ff55]/45"><span class="text-base">🇺🇸</span><span class="text-xs font-extrabold uppercase tracking-wider text-white">USA</span></div>
+          <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-[#8b5cf6]/50"><span class="text-base">🇯🇵</span><span class="text-xs font-extrabold uppercase tracking-wider text-white">Japan</span></div>
+          <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-[#8b5cf6]/50"><span class="text-base">🇨🇦</span><span class="text-xs font-extrabold uppercase tracking-wider text-white">Canada</span></div>
+          <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-[#22ff55]/45"><span class="text-base">🇮🇪</span><span class="text-xs font-extrabold uppercase tracking-wider text-white">Ireland</span></div>
+          <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-[#22ff55]/45"><span class="text-base">🇬🇧</span><span class="text-xs font-extrabold uppercase tracking-wider text-white">UK</span></div>
+          <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-[#8b5cf6]/50"><span class="text-base">🇸🇮</span><span class="text-xs font-extrabold uppercase tracking-wider text-white">Slovenia</span></div>
+          <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-[#8b5cf6]/50"><span class="text-base">🇫🇷</span><span class="text-xs font-extrabold uppercase tracking-wider text-white">France</span></div>
+          <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-[#22ff55]/45"><span class="text-base">🇨🇭</span><span class="text-xs font-extrabold uppercase tracking-wider text-white">Switzerland</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 6 ============ -->
+    <section class="slide bg-[#09090b] grid-bg" data-slide="5">
+      <div class="relative z-20 flex flex-col h-full pt-14 pb-8 px-5">
+        <div class="text-center pt-2 mb-3">
+          <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-[#22ff55]">PORTFOLIO</p>
+          <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white mt-0.5">SELECTED WORKS</h2>
+        </div>
+
+        <div id="portfolio-grid" class="flex-1 grid grid-cols-3 gap-2 overflow-hidden rounded-2xl"></div>
+
+        <div id="portfolio-empty-msg" class="flex-1 flex flex-col items-center justify-center text-center p-6 rounded-2xl border border-dashed border-white/20 bg-white/[0.02]">
+          <p class="text-xs font-bold uppercase tracking-wider text-white/75">Nessuna foto caricata</p>
+          <p class="text-[11px] text-white/50 mt-1">Le foto caricate nella Slide 3 appariranno automaticamente qui.</p>
+          <button onclick="openMediaDrawer('works')" class="ui-chrome relative z-40 mt-3 px-4 py-2 rounded-full bg-[#22ff55] text-black text-xs font-extrabold">Carica Foto Lavori</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 7 ============ -->
+    <section class="slide bg-[#09090b]" data-slide="6">
+      <div class="absolute inset-0 bg-zinc-950">
+        <img id="img-group-bg" src="" alt="The Grind Crew Group" class="hidden w-full h-full object-cover object-center" />
+        <div id="group-fallback-bg" class="w-full h-full grid-bg halftone-purple flex flex-col items-center justify-center p-6">
+          <div class="w-full max-w-[260px] rounded-2xl border-2 border-dashed border-[#8b5cf6]/50 bg-black/60 p-5 text-center flex flex-col items-center gap-2.5">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-white">Foto di Gruppo Finale</p>
+            <p class="text-[11px] text-white/60">Carica la foto di gruppo in bianco e nero per lo sfondo</p>
+            <label class="ui-chrome relative z-40 px-3.5 py-2 rounded-full bg-[#8b5cf6] text-white text-xs font-extrabold cursor-pointer hover:brightness-110 transition">
+              Carica Foto Gruppo
+              <input type="file" accept="image/*" class="hidden" onchange="handleSingleSlotUpload(event, 'group')" />
+            </label>
+          </div>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/35 to-black/95 pointer-events-none"></div>
+      </div>
+
+      <div class="relative z-20 flex flex-col justify-between h-full pt-14 pb-7 px-5">
+        <div class="flex flex-col items-center">
+          <div class="w-32"><img src="grind-logo.png" alt="The Grind" class="grind-logo" /></div>
+          <span class="text-[10px] font-extrabold uppercase tracking-[0.24em] text-[#22ff55] mt-1">2 YEARS WRAPPED</span>
+        </div>
+
+        <div class="rounded-3xl bg-black/80 backdrop-blur-md border-2 border-[#22ff55] p-5 shadow-[6px_6px_0px_#8b5cf6]">
+          <div class="grid grid-cols-2 gap-3.5 pb-4 border-b border-white/15">
+            <div><p class="text-[10px] font-bold uppercase tracking-wider text-white/60">APPOINTMENTS</p><p class="text-3xl font-black text-[#22ff55] leading-tight">513</p></div>
+            <div><p class="text-[10px] font-bold uppercase tracking-wider text-white/60">COUNTRIES</p><p class="text-3xl font-black text-white leading-tight">8</p></div>
+            <div><p class="text-[10px] font-bold uppercase tracking-wider text-white/60">GROUP SEMINARS</p><p class="text-2xl font-black text-white leading-tight">8</p></div>
+            <div><p class="text-[10px] font-bold uppercase tracking-wider text-white/60">1-ON-1 SEMINARS</p><p class="text-2xl font-black text-[#a78bfa] leading-tight">6</p></div>
+          </div>
+          <div class="pt-3 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] font-black uppercase tracking-wider text-white">THE GRIND TATTOO FINEST</p>
+              <p class="text-[10px] text-white/60">Claudia · Posco · Egodì · Davide</p>
+            </div>
+            <button onclick="replayAll()" class="ui-chrome relative z-40 px-3 py-1.5 rounded-full bg-[#22ff55] text-black text-[10px] font-black uppercase tracking-wider hover:brightness-110 transition">↻ Replay</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ui-chrome absolute bottom-2 left-0 right-0 z-30 flex items-center justify-center pointer-events-none">
+      <span id="slide-counter-pill" class="px-2.5 py-0.5 rounded-full bg-black/60 text-[10px] font-bold tracking-widest text-white/50">1 / 7</span>
+    </div>
+  </div>
+
+  <!-- ============ MEDIA DRAWER ============ -->
+  <div id="media-drawer" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-lg max-h-[90dvh] bg-[#111115] border border-white/15 rounded-3xl flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-black uppercase tracking-tight text-white">Gestione Foto & Ritaglio</h3>
+          <p class="text-[11px] text-white/60">100% pixel originali · Zero alterazioni AI</p>
+        </div>
+        <button onclick="closeMediaDrawer()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold">✕</button>
+      </div>
+
+      <div class="flex border-b border-white/10 px-5 pt-2 gap-4 text-xs font-extrabold uppercase tracking-wider">
+        <button id="tab-btn-works" onclick="switchDrawerTab('works')" class="pb-2.5 border-b-2 border-[#22ff55] text-[#22ff55]">Lavori</button>
+        <button id="tab-btn-slots" onclick="switchDrawerTab('slots')" class="pb-2.5 border-b-2 border-transparent text-white/50 hover:text-white">Studio, Crew & Finale</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+        <div id="drawer-tab-works" class="space-y-4">
+          <div class="p-4 rounded-2xl bg-zinc-900/90 border border-white/10 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase text-white">1. Carica Screenshot / Foto Lavori</span>
+              <span id="drawer-works-count" class="text-xs font-bold text-[#22ff55]">0 foto caricate</span>
+            </div>
+            <label class="w-full py-3 rounded-xl bg-[#22ff55] text-black text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer hover:brightness-110 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              <span>Aggiungi Foto (anche 20+ insieme)</span>
+              <input type="file" accept="image/*" multiple class="hidden" onchange="handleBatchWorkUpload(event)" />
+            </label>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-zinc-900/90 border border-white/10 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase text-white">2. Ritaglio Interfaccia Instagram</span>
+              <button onclick="resetCropSliders()" class="text-[10px] font-bold text-[#a78bfa] hover:underline">Preset iPhone IG</button>
+            </div>
+            <p class="text-[11px] text-white/60 leading-relaxed">Regola i margini per tagliare fuori header e commenti degli screenshot IG:</p>
+            <div class="space-y-2.5 pt-1">
+              <div>
+                <div class="flex justify-between text-[11px] font-semibold mb-1"><span class="text-white/80">Taglio Alto</span><span id="crop-top-val" class="text-[#22ff55] font-bold">19%</span></div>
+                <input id="crop-top-slider" type="range" min="0" max="35" value="19" oninput="updateCropPreview()" class="w-full accent-[#22ff55]" />
+              </div>
+              <div>
+                <div class="flex justify-between text-[11px] font-semibold mb-1"><span class="text-white/80">Taglio Basso</span><span id="crop-bottom-val" class="text-[#22ff55] font-bold">20%</span></div>
+                <input id="crop-bottom-slider" type="range" min="0" max="35" value="20" oninput="updateCropPreview()" class="w-full accent-[#22ff55]" />
+              </div>
+            </div>
+            <button onclick="reapplyCropToAllWorks()" class="w-full py-2.5 rounded-xl bg-[#8b5cf6] text-white text-xs font-extrabold uppercase tracking-wider hover:brightness-110 transition">Applica Ritaglio a Tutte le Foto</button>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase text-white">Anteprima Foto</span>
+              <button onclick="clearAllWorks()" class="text-[11px] font-bold text-red-400 hover:underline">Svuota Tutto</button>
+            </div>
+            <div id="drawer-works-grid" class="grid grid-cols-4 gap-2"></div>
+          </div>
+        </div>
+
+        <div id="drawer-tab-slots" class="hidden space-y-3">
+          <div class="p-3.5 rounded-2xl bg-zinc-900 border border-white/10 flex items-center justify-between gap-3">
+            <div><p class="text-xs font-extrabold uppercase text-white">Slide 1 · Foto Studio</p><p id="status-slot-studio" class="text-[11px] text-white/50">Non caricata</p></div>
+            <label class="px-3 py-2 rounded-xl bg-[#22ff55] text-black text-xs font-extrabold cursor-pointer">Carica<input type="file" accept="image/*" class="hidden" onchange="handleSingleSlotUpload(event, 'studio')" /></label>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-zinc-900 border border-white/10 flex items-center justify-between gap-3">
+            <div><p class="text-xs font-extrabold uppercase text-white">Slide 7 · Foto Gruppo</p><p id="status-slot-group" class="text-[11px] text-white/50">Non caricata</p></div>
+            <label class="px-3 py-2 rounded-xl bg-[#8b5cf6] text-white text-xs font-extrabold cursor-pointer">Carica<input type="file" accept="image/*" class="hidden" onchange="handleSingleSlotUpload(event, 'group')" /></label>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-zinc-900 border border-white/10 space-y-2.5">
+            <p class="text-xs font-extrabold uppercase text-white">Slide 2 · Ritratti Artisti (Opzionale)</p>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="p-2.5 rounded-xl bg-black/60 border border-white/10 text-xs font-bold text-white flex items-center justify-between cursor-pointer hover:border-[#22ff55]"><span>Claudia</span><span class="text-[#22ff55]">+</span><input type="file" accept="image/*" class="hidden" onchange="handleCrewUpload(event, 0)" /></label>
+              <label class="p-2.5 rounded-xl bg-black/60 border border-white/10 text-xs font-bold text-white flex items-center justify-between cursor-pointer hover:border-[#22ff55]"><span>Posco</span><span class="text-[#22ff55]">+</span><input type="file" accept="image/*" class="hidden" onchange="handleCrewUpload(event, 1)" /></label>
+              <label class="p-2.5 rounded-xl bg-black/60 border border-white/10 text-xs font-bold text-white flex items-center justify-between cursor-pointer hover:border-[#22ff55]"><span>Egodì</span><span class="text-[#22ff55]">+</span><input type="file" accept="image/*" class="hidden" onchange="handleCrewUpload(event, 2)" /></label>
+              <label class="p-2.5 rounded-xl bg-black/60 border border-white/10 text-xs font-bold text-white flex items-center justify-between cursor-pointer hover:border-[#22ff55]"><span>Davide</span><span class="text-[#22ff55]">+</span><input type="file" accept="image/*" class="hidden" onchange="handleCrewUpload(event, 3)" /></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 border-t border-white/10 flex justify-end">
+        <button onclick="closeMediaDrawer()" class="px-5 py-2.5 rounded-full bg-[#22ff55] text-black text-xs font-black uppercase tracking-wider">Fatto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ EXPORT OVERLAY ============ -->
+  <div id="export-overlay">
+    <div class="spinner"></div>
+    <div class="text-lg font-black uppercase tracking-wide text-white">Esportazione in corso</div>
+    <div class="status" id="export-status">Registrazione delle slide in 1080×1920...</div>
+    <div class="bar"><div id="export-progress"></div></div>
+    <div class="status text-[11px] text-white/50" id="export-hint">Non chiudere questa finestra</div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    const TOTAL_SLIDES = 7;
+    // Slide 3 più lunga (8s) per godersi lo slideshow
+    const SLIDE_DURATIONS = [5000, 7500, 8000, 5500, 6000, 6000, 9000];
+
+    let currentSlide = 0;
+    let isPaused = false;
+    let slideStartTime = performance.now();
+    let elapsedBeforePause = 0;
+    let rafId = null;
+
+    let rawWorkDataUrls = [];
+    let croppedWorkDataUrls = [];
+    let rapidIndex = 0;
+    let rapidTimer = null;
+    let rapidSpeedMs = 220;
+
+    const DB_NAME = 'TheGrindWrappedDB_v1';
+    const STORE_NAME = 'mediaStore';
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveToDB(key, val) {
+      try {
+        const db = await openDB();
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(val, key);
+      } catch (err) { console.warn('DB save error:', err); }
+    }
+
+    async function loadFromDB(key) {
+      try {
+        const db = await openDB();
+        return new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).get(key);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        });
+      } catch (err) { return null; }
+    }
+
+    // =========================================================================
+    // CROPPER
+    // =========================================================================
+    function fileToDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function cropImageLossless(dataUrl, topPct, bottomPct) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const w = img.naturalWidth;
+          const h = img.naturalHeight;
+          const isTallScreenshot = (w / h) < 0.62;
+          const effectiveTop = isTallScreenshot ? (topPct / 100) : 0;
+          const effectiveBottom = isTallScreenshot ? (bottomPct / 100) : 0;
+          const sy = Math.round(h * effectiveTop);
+          const sh = Math.max(50, Math.round(h * (1 - effectiveTop - effectiveBottom)));
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = sh;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, sy, w, sh, 0, 0, w, sh);
+          resolve(canvas.toDataURL('image/jpeg', 0.94));
+        };
+        img.src = dataUrl;
+      });
+    }
+
+    // =========================================================================
+    // UPLOAD HANDLERS
+    // =========================================================================
+    async function handleBatchWorkUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      const topPct = Number(document.getElementById('crop-top-slider').value);
+      const bottomPct = Number(document.getElementById('crop-bottom-slider').value);
+      for (const file of files) {
+        const rawUrl = await fileToDataURL(file);
+        const croppedUrl = await cropImageLossless(rawUrl, topPct, bottomPct);
+        rawWorkDataUrls.push(rawUrl);
+        croppedWorkDataUrls.push(croppedUrl);
+      }
+      await saveToDB('rawWorks', rawWorkDataUrls);
+      await saveToDB('croppedWorks', croppedWorkDataUrls);
+      renderWorksUI();
+      event.target.value = '';
+    }
+
+    async function reapplyCropToAllWorks() {
+      if (!rawWorkDataUrls.length) return;
+      const topPct = Number(document.getElementById('crop-top-slider').value);
+      const bottomPct = Number(document.getElementById('crop-bottom-slider').value);
+      const updated = [];
+      for (const rawUrl of rawWorkDataUrls) {
+        updated.push(await cropImageLossless(rawUrl, topPct, bottomPct));
+      }
+      croppedWorkDataUrls = updated;
+      await saveToDB('croppedWorks', croppedWorkDataUrls);
+      renderWorksUI();
+    }
+
+    function updateCropPreview() {
+      const t = document.getElementById('crop-top-slider').value;
+      const b = document.getElementById('crop-bottom-slider').value;
+      document.getElementById('crop-top-val').textContent = t + '%';
+      document.getElementById('crop-bottom-val').textContent = b + '%';
+    }
+
+    function resetCropSliders() {
+      document.getElementById('crop-top-slider').value = 19;
+      document.getElementById('crop-bottom-slider').value = 20;
+      updateCropPreview();
+      reapplyCropToAllWorks();
+    }
+
+    async function removeSingleWork(idx) {
+      rawWorkDataUrls.splice(idx, 1);
+      croppedWorkDataUrls.splice(idx, 1);
+      await saveToDB('rawWorks', rawWorkDataUrls);
+      await saveToDB('croppedWorks', croppedWorkDataUrls);
+      renderWorksUI();
+    }
+
+    async function clearAllWorks() {
+      rawWorkDataUrls = [];
+      croppedWorkDataUrls = [];
+      await saveToDB('rawWorks', []);
+      await saveToDB('croppedWorks', []);
+      renderWorksUI();
+    }
+
+    function renderWorksUI() {
+      const count = croppedWorkDataUrls.length;
+      const countEl = document.getElementById('drawer-works-count');
+      if (countEl) countEl.textContent = `${count} foto caricate`;
+      const totalLabel = document.getElementById('rapid-total-label');
+      if (totalLabel) totalLabel.textContent = count;
+
+      const drawerGrid = document.getElementById('drawer-works-grid');
+      if (drawerGrid) {
+        drawerGrid.innerHTML = '';
+        croppedWorkDataUrls.forEach((src, i) => {
+          const div = document.createElement('div');
+          div.className = 'relative aspect-[4/5] rounded-lg overflow-hidden border border-white/15 bg-black group';
+          div.innerHTML = `<img src="${src}" class="w-full h-full object-cover" /><button onclick="removeSingleWork(${i})" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/80 text-white text-[10px] font-bold flex items-center justify-center hover:bg-red-500">✕</button>`;
+          drawerGrid.appendChild(div);
+        });
+      }
+
+      const emptyState = document.getElementById('rapid-empty-state');
+      const playerState = document.getElementById('rapid-player-state');
+      const controlsBar = document.getElementById('rapid-controls-bar');
+
+      if (count > 0) {
+        emptyState?.classList.add('hidden');
+        playerState?.classList.remove('hidden');
+        controlsBar?.classList.remove('hidden');
+        rapidIndex = rapidIndex % count;
+        showRapidFrame(rapidIndex);
+        startRapidSlideshow();
+      } else {
+        emptyState?.classList.remove('hidden');
+        playerState?.classList.add('hidden');
+        controlsBar?.classList.add('hidden');
+        stopRapidSlideshow();
+      }
+
+      const portfolioGrid = document.getElementById('portfolio-grid');
+      const portfolioEmpty = document.getElementById('portfolio-empty-msg');
+      if (portfolioGrid && portfolioEmpty) {
+        if (count > 0) {
+          portfolioEmpty.classList.add('hidden');
+          portfolioGrid.classList.remove('hidden');
+          portfolioGrid.innerHTML = '';
+          croppedWorkDataUrls.slice(0, 12).forEach((src) => {
+            const cell = document.createElement('div');
+            cell.className = 'w-full h-full overflow-hidden rounded-lg border border-white/10 bg-zinc-900';
+            cell.innerHTML = `<img src="${src}" class="w-full h-full object-cover" />`;
+            portfolioGrid.appendChild(cell);
+          });
+        } else {
+          portfolioEmpty.classList.remove('hidden');
+          portfolioGrid.classList.add('hidden');
+        }
+      }
+    }
+
+    async function handleSingleSlotUpload(event, slotName) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const dataUrl = await fileToDataURL(file);
+      await saveToDB(`slot_${slotName}`, dataUrl);
+      applySingleSlot(slotName, dataUrl);
+      event.target.value = '';
+
+      // FIX: reset timer dopo upload per non bloccare la slide
+      elapsedBeforePause = 0;
+      slideStartTime = performance.now();
+      if (isPaused) setPaused(false);
+    }
+
+    function applySingleSlot(slotName, dataUrl) {
+      if (!dataUrl) return;
+      if (slotName === 'studio') {
+        const img = document.getElementById('img-studio-bg');
+        if (!img) return;
+        img.src = dataUrl;
+        img.classList.remove('hidden');
+        document.getElementById('studio-fallback-bg')?.classList.add('hidden');
+        const st = document.getElementById('status-slot-studio');
+        if (st) { st.textContent = 'Caricata ✓'; st.classList.add('text-[#22ff55]'); }
+      } else if (slotName === 'group') {
+        const img = document.getElementById('img-group-bg');
+        if (!img) return;
+        img.src = dataUrl;
+        img.classList.remove('hidden');
+        document.getElementById('group-fallback-bg')?.classList.add('hidden');
+        const st = document.getElementById('status-slot-group');
+        if (st) { st.textContent = 'Caricata ✓'; st.classList.add('text-[#22ff55]'); }
+      }
+    }
+
+    async function handleCrewUpload(event, index) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const dataUrl = await fileToDataURL(file);
+      await saveToDB(`crew_${index}`, dataUrl);
+      applyCrewSlot(index, dataUrl);
+      event.target.value = '';
+    }
+
+    function applyCrewSlot(index, dataUrl) {
+      if (!dataUrl) return;
+      const img = document.getElementById(`crew-img-${index}`);
+      const ph = document.getElementById(`crew-placeholder-${index}`);
+      if (img && ph) {
+        img.src = dataUrl;
+        img.classList.remove('hidden');
+        ph.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // RAPID SLIDESHOW
+    // =========================================================================
+    function showRapidFrame(idx) {
+      if (!croppedWorkDataUrls.length) return;
+      const imgEl = document.getElementById('rapid-active-img');
+      if (!imgEl) return;
+      imgEl.classList.remove('rapid-photo-enter');
+      void imgEl.offsetWidth;
+      imgEl.src = croppedWorkDataUrls[idx];
+      imgEl.classList.add('rapid-photo-enter');
+      const idxEl = document.getElementById('rapid-index-label');
+      if (idxEl) idxEl.textContent = idx + 1;
+    }
+
+    function startRapidSlideshow() {
+      stopRapidSlideshow();
+      if (croppedWorkDataUrls.length <= 1) return;
+      rapidTimer = setInterval(() => {
+        if (isPaused || currentSlide !== 2) return;
+        rapidIndex = (rapidIndex + 1) % croppedWorkDataUrls.length;
+        showRapidFrame(rapidIndex);
+      }, rapidSpeedMs);
+    }
+
+    function stopRapidSlideshow() {
+      if (rapidTimer) { clearInterval(rapidTimer); rapidTimer = null; }
+    }
+
+    function updateRapidSpeed(val) {
+      rapidSpeedMs = Number(val);
+      startRapidSlideshow();
+    }
+
+    // =========================================================================
+    // NUMBER ANIMATION
+    // =========================================================================
+    function animateNumber(el, target, durationMs = 950) {
+      if (!el) return;
+      const start = performance.now();
+      function step(now) {
+        const progress = Math.min(1, (now - start) / durationMs);
+        const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+        el.textContent = Math.round(eased * target);
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    // =========================================================================
+    // BOOSTER PACK
+    // =========================================================================
+    let packOpened = false;
+    function openBoosterPack() {
+      if (packOpened) return;
+      packOpened = true;
+      const topStrip = document.getElementById('pack-top-strip');
+      const bottomBody = document.getElementById('pack-bottom-body');
+      const wrapper = document.getElementById('booster-pack-wrapper');
+      const grid = document.getElementById('crew-cards-grid');
+      const resetBtn = document.getElementById('btn-reset-pack');
+      topStrip.classList.add('pack-torn-top');
+      bottomBody.classList.add('pack-torn-bottom');
+      setTimeout(() => {
+        wrapper.classList.add('hidden');
+        grid.classList.remove('opacity-0', 'pointer-events-none');
+        const cards = grid.children;
+        for (let i = 0; i < cards.length; i++) {
+          cards[i].style.animationDelay = `${i * 90}ms`;
+          cards[i].classList.add('crew-card-reveal');
+        }
+        resetBtn.classList.remove('hidden');
+      }, 380);
+    }
+
+    function resetBoosterPack() {
+      packOpened = false;
+      document.getElementById('pack-top-strip').classList.remove('pack-torn-top');
+      document.getElementById('pack-bottom-body').classList.remove('pack-torn-bottom');
+      document.getElementById('booster-pack-wrapper').classList.remove('hidden');
+      document.getElementById('crew-cards-grid').classList.add('opacity-0', 'pointer-events-none');
+      document.getElementById('btn-reset-pack').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // NAVIGATION
+    // =========================================================================
+    function initProgressBars() {
+      const container = document.getElementById('progress-container');
+      container.innerHTML = '';
+      for (let i = 0; i < TOTAL_SLIDES; i++) {
+        const track = document.createElement('div');
+        track.className = 'flex-1 h-1 rounded-full bg-white/25 overflow-hidden cursor-pointer';
+        track.onclick = () => goToSlide(i);
+        const fill = document.createElement('div');
+        fill.id = `prog-fill-${i}`;
+        fill.className = 'h-full bg-[#22ff55] w-0 transition-none';
+        track.appendChild(fill);
+        container.appendChild(track);
+      }
+    }
+
+    function goToSlide(index) {
+      if (index < 0) index = 0;
+      if (index >= TOTAL_SLIDES) index = TOTAL_SLIDES - 1;
+      currentSlide = index;
+      elapsedBeforePause = 0;
+      slideStartTime = performance.now();
+
+      if (isPaused) {
+        isPaused = false;
+        const icon = document.getElementById('pause-icon');
+        if (icon) icon.textContent = '❚❚';
+      }
+
+      document.querySelectorAll('.slide').forEach((sec, idx) => {
+        sec.classList.toggle('active', idx === currentSlide);
+      });
+
+      for (let i = 0; i < TOTAL_SLIDES; i++) {
+        const fill = document.getElementById(`prog-fill-${i}`);
+        if (!fill) continue;
+        if (i < currentSlide) fill.style.width = '100%';
+        else fill.style.width = '0%';
+      }
+
+      const pill = document.getElementById('slide-counter-pill');
+      if (pill) pill.textContent = `${currentSlide + 1} / ${TOTAL_SLIDES}`;
+
+      if (currentSlide === 2) {
+        animateNumber(document.getElementById('counter-513'), 513, 950);
+        if (croppedWorkDataUrls.length > 0) startRapidSlideshow();
+      } else {
+        stopRapidSlideshow();
+      }
+
+      if (currentSlide === 3) {
+        animateNumber(document.getElementById('counter-group-sem'), 8, 700);
+        animateNumber(document.getElementById('counter-one-sem'), 6, 700);
+      }
+
+      document.body.classList.remove('clean-record-mode');
+    }
+
+    function nextSlide() { if (currentSlide < TOTAL_SLIDES - 1) goToSlide(currentSlide + 1); }
+    function prevSlide() { if (currentSlide > 0) goToSlide(currentSlide - 1); }
+
+    function replayAll() {
+      resetBoosterPack();
+      goToSlide(0);
+      setPaused(false);
+    }
+
+    function setPaused(paused) {
+      if (isPaused === paused) return;
+      isPaused = paused;
+      const icon = document.getElementById('pause-icon');
+      if (isPaused) {
+        elapsedBeforePause += performance.now() - slideStartTime;
+        if (icon) icon.textContent = '▶';
+      } else {
+        slideStartTime = performance.now();
+        if (icon) icon.textContent = '❚❚';
+      }
+    }
+
+    function progressLoop(now) {
+      if (!isPaused) {
+        const duration = SLIDE_DURATIONS[currentSlide];
+        let elapsed = elapsedBeforePause + (now - slideStartTime);
+        if (!isFinite(elapsed) || elapsed < 0) {
+          slideStartTime = now;
+          elapsedBeforePause = 0;
+          elapsed = 0;
+        }
+        const pct = Math.min(100, (elapsed / duration) * 100);
+        const fill = document.getElementById(`prog-fill-${currentSlide}`);
+        if (fill) fill.style.width = `${pct}%`;
+        if (elapsed >= duration && currentSlide < TOTAL_SLIDES - 1) {
+          goToSlide(currentSlide + 1);
+        }
+      }
+      rafId = requestAnimationFrame(progressLoop);
+    }
+
+    // =========================================================================
+    // DRAWER
+    // =========================================================================
+    function openMediaDrawer(tab = 'works') {
+      setPaused(true);
+      document.getElementById('media-drawer').classList.remove('hidden');
+      switchDrawerTab(tab);
+    }
+
+    function closeMediaDrawer() {
+      document.getElementById('media-drawer').classList.add('hidden');
+      setPaused(false);
+      // FIX: reset timer altrimenti la slide si blocca dopo la chiusura
+      elapsedBeforePause = 0;
+      slideStartTime = performance.now();
+    }
+
+    function switchDrawerTab(tab) {
+      const isWorks = tab === 'works';
+      document.getElementById('drawer-tab-works').classList.toggle('hidden', !isWorks);
+      document.getElementById('drawer-tab-slots').classList.toggle('hidden', isWorks);
+      const btnWorks = document.getElementById('tab-btn-works');
+      const btnSlots = document.getElementById('tab-btn-slots');
+      btnWorks.className = isWorks
+        ? 'pb-2.5 border-b-2 border-[#22ff55] text-[#22ff55]'
+        : 'pb-2.5 border-b-2 border-transparent text-white/50 hover:text-white';
+      btnSlots.className = !isWorks
+        ? 'pb-2.5 border-b-2 border-[#22ff55] text-[#22ff55]'
+        : 'pb-2.5 border-b-2 border-transparent text-white/50 hover:text-white';
+    }
+
+    // =========================================================================
+    // EXPORT VIDEO (MP4 con WebCodecs, fallback WebM)
+    // =========================================================================
+    const EXPORT_W = 1080;
+    const EXPORT_H = 1920;
+    const EXPORT_FPS = 30;
+
+    function showExportOverlay(msg) {
+      const overlay = document.getElementById('export-overlay');
+      overlay.classList.add('visible');
+      if (msg) document.getElementById('export-status').textContent = msg;
+    }
+    function hideExportOverlay() {
+      document.getElementById('export-overlay').classList.remove('visible');
+    }
+    function setExportProgress(pct) {
+      const bar = document.getElementById('export-progress');
+      if (bar) bar.style.width = `${Math.min(100, pct)}%`;
+    }
+
+    async function captureFrameToCanvas(frameEl) {
+      // Usa html2canvas per catturare la slide in un canvas
+      if (typeof html2canvas === 'undefined') {
+        throw new Error('html2canvas non caricato');
+      }
+      const rect = frameEl.getBoundingClientRect();
+      return await html2canvas(frameEl, {
+        backgroundColor: '#09090b',
+        width: rect.width,
+        height: rect.height,
+        scale: EXPORT_W / rect.width,
+        useCORS: true,
+        logging: false,
+        imageTimeout: 2000,
+      });
+    }
+
+    async function exportVideo() {
+      const frame = document.getElementById('story-frame');
+      if (!frame) return;
+
+      // FIX blocco slide: metti in pausa la navigazione automatica
+      setPaused(true);
+
+      // Riavvia dal primo slide
+      resetBoosterPack();
+      goToSlide(0);
+
+      // Overlay
+      showExportOverlay('Preparazione registrazione...');
+      setExportProgress(0);
+
+      // Forza CLEAN mode per non avere UI nel video
+      document.body.classList.add('clean-record-mode');
+
+      // Piccolo delay per far applicare la clean mode
+      await new Promise(r => setTimeout(r, 300));
+
+      // Setup canvas di output
+      const outCanvas = document.createElement('canvas');
+      outCanvas.width = EXPORT_W;
+      outCanvas.height = EXPORT_H;
+      const ctx = outCanvas.getContext('2d', { alpha: false });
+      ctx.fillStyle = '#09090b';
+      ctx.fillRect(0, 0, EXPORT_W, EXPORT_H);
+
+      const stream = outCanvas.captureStream(EXPORT_FPS);
+
+      // Scegli mime
+      let mime = 'video/webm;codecs=vp9';
+      let extension = 'webm';
+      if (MediaRecorder.isTypeSupported('video/mp4;codecs=avc1')) {
+        mime = 'video/mp4;codecs=avc1';
+        extension = 'mp4';
+      } else if (MediaRecorder.isTypeSupported('video/mp4')) {
+        mime = 'video/mp4';
+        extension = 'mp4';
+      } else if (!MediaRecorder.isTypeSupported('video/webm;codecs=vp9')) {
+        mime = 'video/webm';
+        extension = 'webm';
+      }
+
+      let recorder;
+      try {
+        recorder = new MediaRecorder(stream, {
+          mimeType: mime,
+          videoBitsPerSecond: 8_000_000
+        });
+      } catch (err) {
+        console.error('MediaRecorder init failed:', err);
+        recorder = new MediaRecorder(stream);
+        extension = 'webm';
+      }
+
+      const chunks = [];
+      recorder.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+
+      const donePromise = new Promise((resolve) => {
+        recorder.onstop = () => resolve();
+      });
+
+      recorder.start(100);
+
+      // Durata totale video = somma durate slide + margine
+      const totalDuration = SLIDE_DURATIONS.reduce((a, b) => a + b, 0) + 1500;
+      const startTime = performance.now();
+
+      // Avvia da slide 0 SENZA pausa per la registrazione
+      isPaused = false;
+      slideStartTime = performance.now();
+      elapsedBeforePause = 0;
+
+      showExportOverlay('Registrazione slide in corso...');
+
+      // Loop di cattura
+      let frameCount = 0;
+      const frameInterval = 1000 / EXPORT_FPS;
+      let lastCapture = 0;
+
+      const captureLoop = async () => {
+        const now = performance.now();
+        const elapsed = now - startTime;
+
+        // Aggiorna progress
+        const pct = Math.min(100, (elapsed / totalDuration) * 100);
+        setExportProgress(pct);
+        document.getElementById('export-status').textContent =
+          `Registrazione... ${Math.round(pct)}% (${Math.round(elapsed/1000)}s/${Math.round(totalDuration/1000)}s)`;
+
+        if (elapsed >= totalDuration) {
+          recorder.stop();
+          await donePromise;
+          return;
+        }
+
+        // Cattura solo se è passato abbastanza tempo
+        if (now - lastCapture >= frameInterval) {
+          lastCapture = now;
+          try {
+            const rendered = await captureFrameToCanvas(frame);
+            // Adatta al canvas 1080x1920 (letterbox/pillarbox)
+            ctx.fillStyle = '#09090b';
+            ctx.fillRect(0, 0, EXPORT_W, EXPORT_H);
+            const scale = Math.min(EXPORT_W / rendered.width, EXPORT_H / rendered.height);
+            const dw = rendered.width * scale;
+            const dh = rendered.height * scale;
+            const dx = (EXPORT_W - dw) / 2;
+            const dy = (EXPORT_H - dh) / 2;
+            ctx.drawImage(rendered, dx, dy, dw, dh);
+            frameCount++;
+          } catch (err) {
+            console.warn('Capture error:', err);
+          }
+        }
+
+        requestAnimationFrame(captureLoop);
+      };
+
+      // Piccolo wait per stabilità
+      await new Promise(r => setTimeout(r, 500));
+      requestAnimationFrame(captureLoop);
+
+      await donePromise;
+
+      // Stop e genera file
+      document.getElementById('export-status').textContent = 'Finalizzazione file...';
+      setExportProgress(100);
+
+      const finalMime = recorder.mimeType || mime;
+      const finalExt = finalMime.includes('mp4') ? 'mp4' : 'webm';
+      const blob = new Blob(chunks, { type: finalMime });
+      const url = URL.createObjectURL(blob);
+
+      // Download automatico
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `TheGrind_2YearsWrapped_${Date.now()}.${finalExt}`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+
+      // Cleanup
+      setTimeout(() => {
+        URL.revokeObjectURL(url);
+        hideExportOverlay();
+        document.body.classList.remove('clean-record-mode');
+        setPaused(false);
+        // Torna in pausa per non far ripartire tutto
+        setPaused(true);
+      }, 1200);
+
+      // Avvisa se non è MP4
+      if (finalExt !== 'mp4') {
+        setTimeout(() => {
+          alert('Esportato in WebM. Instagram richiede MP4: converti il file con CloudConvert o ffmpeg.\n\nComando rapido:\nffmpeg -i input.webm -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -vf scale=1080:1920 -c:a aac input.mp4');
+        }, 800);
+      }
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    document.getElementById('tap-next').addEventListener('click', nextSlide);
+    document.getElementById('tap-prev').addEventListener('click', prevSlide);
+    document.getElementById('btn-pause-toggle').addEventListener('click', () => setPaused(!isPaused));
+    document.getElementById('btn-open-media').addEventListener('click', () => openMediaDrawer('works'));
+    document.getElementById('btn-export-video').addEventListener('click', exportVideo);
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('media-drawer').classList.contains('hidden')) {
+        if (e.key === 'Escape') closeMediaDrawer();
+        return;
+      }
+      if (e.key === 'ArrowRight') nextSlide();
+      else if (e.key === 'ArrowLeft') prevSlide();
+      else if (e.key === ' ') { e.preventDefault(); setPaused(!isPaused); }
+      else if (e.key === 'Escape') document.body.classList.remove('clean-record-mode');
+    });
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      initProgressBars();
+
+      const savedRaw = await loadFromDB('rawWorks');
+      const savedCropped = await loadFromDB('croppedWorks');
+      if (Array.isArray(savedRaw) && Array.isArray(savedCropped)) {
+        rawWorkDataUrls = savedRaw;
+        croppedWorkDataUrls = savedCropped;
+      }
+      renderWorksUI();
+
+      applySingleSlot('studio', await loadFromDB('slot_studio'));
+      applySingleSlot('group', await loadFromDB('slot_group'));
+      for (let i = 0; i < 4; i++) {
+        applyCrewSlot(i, await loadFromDB(`crew_${i}`));
+      }
+
+      goToSlide(0);
+      rafId = requestAnimationFrame(progressLoop);
+
+      // Reset timer per sicurezza
+      elapsedBeforePause = 0;
+      slideStartTime = performance.now();
+    });
+  </script>
+
+  <!-- html2canvas per l'esportazione video -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</body>
+</html>
