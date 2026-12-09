@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>The Grind Tattoo Finest — 2 Years Wrapped</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #09090b;
+      --neon-green: #22ff55;
+      --spotify-green: #1ed760;
+      --neon-purple: #8b5cf6;
+      --deep-purple: #4c1d95;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #050507;
+      color: #ffffff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    #story-frame {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      max-width: calc(100dvh * 9 / 16);
+      max-height: 100dvh;
+      background-color: var(--bg-dark);
+      overflow: hidden;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    @media (min-width: 640px) {
+      #story-frame {
+        height: 94dvh;
+        max-width: calc(94dvh * 9 / 16);
+        border-radius: 24px;
+      }
+    }
+
+    .halftone-overlay {
+      background-image: radial-gradient(rgba(34, 255, 85, 0.18) 1.2px, transparent 1.2px);
+      background-size: 14px 14px;
+    }
+
+    .halftone-purple {
+      background-image: radial-gradient(rgba(139, 92, 246, 0.22) 1.3px, transparent 1.3px);
+      background-size: 16px 16px;
+    }
+
+    .grid-bg {
+      background-size: 32px 32px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    }
+
+    .neon-number {
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: #ffffff;
+      text-shadow:
+        0 0 2px #22ff55,
+        3px 3px 0px #1ed760,
+        -2px -2px 0px rgba(139, 92, 246, 0.7),
+        0 0 28px rgba(34, 255, 85, 0.45);
+    }
+
+    .wrapped-card-border {
+      box-shadow: 4px 4px 0px #8b5cf6, -2px -2px 0px #22ff55;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .slide.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(0.6deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(34, 255, 85, 0.4)); }
+      50% { filter: drop-shadow(0 0 22px rgba(34, 255, 85, 0.85)); }
+    }
+
+    @keyframes tearTop {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-130%) rotate(-8deg); opacity: 0; }
+    }
+
+    @keyframes tearBottom {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(130%) rotate(4deg); opacity: 0; }
+    }
+
+    @keyframes cardPopIn {
+      0% { opacity: 0; transform: scale(0.82) translateY(24px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes rapidFlashIn {
+      0% { transform: scale(1.06); opacity: 0.75; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .animate-float { animation: floatSlow 4.5s ease-in-out infinite; }
+    .animate-glow { animation: pulseGlow 2.8s ease-in-out infinite; }
+    .pack-torn-top { animation: tearTop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .pack-torn-bottom { animation: tearBottom 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .crew-card-reveal { animation: cardPopIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+    .rapid-photo-enter { animation: rapidFlashIn 0.14s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    .foil-pack {
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.02) 35%, rgba(139,92,246,0.22) 50%, rgba(34,255,85,0.18) 70%, rgba(255,255,255,0.12) 100%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 6px),
+        #121216;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), inset 0 0 30px rgba(139, 92, 246, 0.2);
+    }
+
+    .foil-crimp {
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.18) 0px,
+        rgba(255, 255, 255, 0.18) 3px,
+        rgba(0, 0, 0, 0.6) 3px,
+        rgba(0, 0, 0, 0.6) 6px
+      );
+    }
+
+    .holo-card {
+      background: linear-gradient(155deg, #16161d 0%, #0d0d12 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .holo-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, transparent 30%, rgba(34, 255, 85, 0.12) 48%, rgba(139, 92, 246, 0.16) 54%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Il logo è su sfondo bianco: "lighten" lo fonde sul nero */
+    .grind-logo {
+      mix-blend-mode: lighten;
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 6px 18px rgba(0,0,0,0.9));
+    }
+
+    body.clean-record-mode .ui-chrome {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    /* Overlay di esportazione */
+    #export-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0,0,0,0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      text-align: center;
+      padding: 24px;
+    }
+    #export-overlay.visible { display: flex; }
+    #export-overlay .spinner {
+      width: 56px; height: 56px;
+      border: 4px solid rgba(255,255,255,0.15);
+      border-top-color: #22ff55;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #export-overlay .bar {
+      width: 260px; height: 6px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    #export-overlay .bar > div {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #22ff55, #8b5cf6);
+      transition: width 0.25s linear;
+    }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #0d0d11; }
+    ::-webkit-scrollbar-thumb { background: #2e2e38; border-radius: 999px; }
+  </style>
+</head>
+<body>
+
+  <div id="story-frame" class="select-none">
+
+    <div id="progress-container" class="absolute top-0 left-0 right-0 z-40 flex gap-1.5 px-3 pt-3 pb-2 bg-gradient-to-b from-black/80 to-transparent"></div>
+
+    <div class="ui-chrome absolute top-7 right-3 z-40 flex items-center gap-1.5 flex-wrap justify-end">
+      <button id="btn-pause-toggle" title="Pausa / Riprendi" class="px-2.5 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-white/90 hover:border-[#22ff55] transition flex items-center gap-1">
+        <span id="pause-icon">❚❚</span>
+      </button>
+      <button id="btn-open-media" class="px-3 py-1.5 rounded-full bg-[#22ff55] text-black text-[11px] font-extrabold tracking-tight shadow-lg hover:brightness-110 transition flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        <span>Foto</span>
+      </button>
+      <button id="btn-export-video" title="Esporta come video MP4 1080x1920" class="px-3 py-1.5 rounded-full bg-[#8b5cf6] text-white text-[11px] font-extrabold tracking-tight shadow-lg hover:brightness-110 transition flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+        <span>Esporta</span>
+      </button>
+    </div>
+
+    <div id="tap-prev" class="absolute top-16 bottom-16 left-0 w-[26%] z-30 cursor-pointer"></div>
+    <div id="tap-next" class="absolute top-16 bottom-16 right-0 w-[26%] z-30 cursor-pointer"></div>
+
+    <!-- ============ SLIDE 1 ============ -->
+    <section class="slide active" data-slide="0">
+      <div class="absolute inset-0 bg-[#09090b]">
+        <img id="img-studio-bg" src="" alt="The Grind Studio" class="hidden w-full h-full object-cover object-center" />
+        <div id="studio-fallback-bg" class="w-full h-full grid-bg halftone-overlay flex flex-col items-center justify-center p-6">
+          <div class="w-full max-w-[260px] aspect-[3/4] rounded-2xl border-2 border-dashed border-white/25 bg-white/[0.03] flex flex-col items-center justify-center text-center p-5 gap-3">
+            <div class="w-11 h-11 rounded-full bg-[#22ff55]/15 border border-[#22ff55]/40 flex items-center justify-center text-[#22ff55]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
+            </div>
+            <p class="text-xs font-bold uppercase tracking-wider text-white/90">Foto Studio</p>
+            <p class="text-[11px] text-white/55 leading-relaxed">Carica la foto del bancone dello studio</p>
+            <label class="ui-chrome relative z-40 mt-1 px-3.5 py-2 rounded-full bg-[#22ff55] text-black text-xs font-extrabold cursor-pointer hover:brightness-110 transition">
+              Seleziona Foto
+              <input type="file" accept="image/*" class="hidden" onchange="handleSingleSlotUpload(event, 'studio')" />
+            </label>
+          </div>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/30 to-black/90 pointer-events-none"></div>
+      </div>
+
+      <svg class="absolute top-14 left-0 w-24 h-24 text-[#22ff55] opacity-80 pointer-events-none" viewBox="0 0 100 100" fill="none">
+        <path d="M-10 20 L25 35 L10 55 L45 70" stroke="currentColor" stroke-width="5" stroke-linecap="square"/>
+      </svg>
+      <svg class="absolute bottom-24 right-0 w-28 h-28 text-[#8b5cf6] opacity-85 pointer-events-none" viewBox="0 0 100 100" fill="none">
+        <path d="M110 15 L70 35 L90 55 L50 80" stroke="currentColor" stroke-width="6" stroke-linecap="square"/>
+      </svg>
+
+      <div class="relative z-20 flex flex-col justify-between h-full px-6 pt-16 pb-10 pointer-events-none">
+        <div class="flex flex-col items-center text-center mt-2">
+          <div class="w-48 sm:w-52 animate-float animate-glow">
+            <img src="grind-logo.png" alt="The Grind" class="grind-logo" />
+          </div>
+        </div>
+        <div class="flex flex-col items-center text-center mb-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/75 border border-[#22ff55]/50 mb-3">
+            <span class="w-2 h-2 rounded-full bg-[#22ff55]"></span>
+            <span class="text-[11px] font-bold tracking-[0.2em] uppercase text-[#22ff55]">THE GRIND TATTOO FINEST</span>
+          </div>
+          <h1 class="text-4xl sm:text-5xl font-black uppercase tracking-tight leading-[0.95] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)]">
+            2 YEARS<br/>
+            <span class="text-[#22ff55]">WRAPPED</span>
+          </h1>
+          <p class="mt-3 text-xs font-semibold tracking-[0.18em] uppercase text-white/75">2024 — 2026</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 2 ============ -->
+    <section class="slide bg-[#09090b] grid-bg" data-slide="1">
+      <div class="absolute inset-0 halftone-purple opacity-60 pointer-events-none"></div>
+      <div class="relative z-20 pt-14 px-5 text-center">
+        <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-[#22ff55]">THE GRIND CREW</p>
+        <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white mt-0.5">RESIDENT ARTISTS</h2>
+      </div>
+
+      <div class="relative z-20 flex-1 flex flex-col items-center justify-center px-5 pb-8">
+        <div id="crew-cards-grid" class="w-full grid grid-cols-2 gap-3 opacity-0 pointer-events-none transition-opacity duration-300">
+          <!-- Card 1 -->
+          <div class="holo-card rounded-2xl border border-[#22ff55]/60 p-2.5 flex flex-col justify-between shadow-[3px_3px_0px_#22ff55]">
+            <div class="flex items-center justify-between text-[9px] font-extrabold uppercase tracking-wider text-[#22ff55] mb-1.5"><span>01 · FOUNDER</span><span>★</span></div>
+            <div class="relative w-full aspect-[4/5] rounded-xl bg-zinc-900 overflow-hidden border border-white/10 mb-2 flex items-center justify-center">
+              <img id="crew-img-0" src="" alt="Claudia Bindi" class="hidden w-full h-full object-cover" />
+              <div id="crew-placeholder-0" class="flex flex-col items-center justify-center text-center p-2"><span class="text-lg font-black text-white/30">CB</span><span class="text-[9px] text-white/40 mt-0.5">Portrait</span></div>
+              <label class="ui-chrome absolute bottom-1.5 right-1.5 z-40 w-6 h-6 rounded-full bg-black/80 border border-white/25 flex items-center justify-center text-white text-xs cursor-pointer hover:bg-[#22ff55] hover:text-black transition">+<input type="file" accept="image/*" class="hidden" onchange="handleCrewUpload(event, 0)" /></label>
+            </div>
+            <div><p class="text-xs font-black uppercase tracking-tight text-white leading-tight">Claudia Bindi</p><p class="text-[10px] font-medium text-white/60 truncate">@claudiabinditattoo</p></div>
+          </div>
+          <!-- Card 2 -->
+          <div class="holo-card rounded-2xl border border-[#8b5cf6]/70 p-2.5 flex flex-col justify-between shadow-[3px_3px_0px_#8b5cf6]">
+            <div class="flex items-center justify-between text-[9px] font-extrabold uppercase tracking-wider text-[#a78bfa] mb-1.5"><span>02 · RESIDENT</span><span>★</span></div>
+            <div class="relative w-full aspect-[4/5] rounded-xl bg-zinc-900 overflow-hidden border border-white/10 mb-2 flex items-center justify-center">
+              <img id="crew-img-1" src="" alt="Posco Losco" class="hidden w-full h-full object-cover" />
+              <div id="crew-placeholder-1" class="flex flex-col items-center justify-center text-center p-2"><span class="text-lg font-black text-white/30">PL</span><span class="text-[9px] text-white/40 mt-0.5">Portrait</span></div>
+              <label class="ui-chrome absolute bottom-1.5 right-1.5 z-40 w-6 h-6 rounded-full bg-black/80 border border-white/25 flex items-center justify-center text-white text-xs cursor-pointer hover:bg-[#22ff55] hover:text-black transition">+<input type="file" accept="image/*" class="hidden" onchange="handleCrewUpload(event, 1)" /></label>
+            </div>
+            <div><p class="text-xs font-black uppercase tracking-tight text-white leading-tight">Posco Losco</p><p class="text-[10px] font-medium text-white/60 truncate">@posco_losco_tats</p></div>
+          </div>
+          <!-- Card 3 -->
+          <div class="holo-card rounded-2xl border border-[#8b5cf6]/70 p-2.5 flex flex-col justify-between shadow-[3px_3px_0px_#8b5cf6]">
+            <div class="flex items-center justify-between text-[9px] font-extrabold uppercase tracking-wider text-[#a78bfa] mb-1.5"><span>03 · RESIDENT</span><span>★</span></div>
+            <div class="relative w-full aspect-[4/5] rounded-xl bg-zinc-900 overflow-hidden border border-white/10 mb-2 flex items-center justify-center">
+              <img id="crew-img-2" src="" alt="Egodì" class="hidden w-full h-full object-cover" />
+              <div id="crew-placeholder-2" class="flex flex-col items-center justify-center text-center p-2"><span class="text-lg font-black text-white/30">EG</span><span class="text-[9px] text-white/40 mt-0.5">Portrait</span></div>
+              <label class="ui-chrome absolute bottom-1.5 right-1.5 z-40 w-6 h-6 rounded-full bg-black/80 border border-white/25 flex items-center justify-center text-white text-xs cursor-pointer hover:bg-[#22ff55] hover:text-black transition">+<input type="file" accept="image/*" class="hidden" onchange="handleCrewUpload(event, 2)" /></label>
+            </div>
+            <div><p class="text-xs font-black uppercase tracking-tight text-white leading-tight">Egodì</p><p class="text-[10px] font-medium text-white/60 truncate">@egodi.ink</p></div>
+          </div>
+          <!-- Card 4 -->
+          <div class="holo-card rounded-2xl border border-[#22ff55]/60 p-2.5 flex flex-col justify-between shadow-[3px_3px_0px_#22ff55]">
+            <div class="flex items-center justify-between text-[9px] font-extrabold uppercase tracking-wider text-[#22ff55] mb-1.5"><span>04 · RESIDENT</span><span>★</span></div>
+            <div class="relative w-full aspect-[4/5] rounded-xl bg-zinc-900 overflow-hidden border border-white/10 mb-2 flex items-center justify-center">
+              <img id="crew-img-3" src="" alt="Davide Saba" class="hidden w-full h-full object-cover" />
+              <div id="crew-placeholder-3" class="flex flex-col items-center justify-center text-center p-2"><span class="text-lg font-black text-white/30">DS</span><span class="text-[9px] text-white/40 mt-0.5">Portrait</span></div>
+              <label class="ui-chrome absolute bottom-1.5 right-1.5 z-40 w-6 h-6 rounded-full bg-black/80 border border-white/25 flex items-center justify-center text-white text-xs cursor-pointer hover:bg-[#22ff55] hover:text-black transition">+<input type="file" accept="image/*" class="hidden" onchange="handleCrewUpload(event, 3)" /></label>
+            </div>
+            <div><p class="text-xs font-black uppercase tracking-tight text-white leading-tight">Davide Saba</p><p class="text-[10px] font-medium text-white/60 truncate">@davdiesaba</p></div>
+          </div>
+        </div>
+
+        <div id="booster-pack-wrapper" class="absolute inset-x-8 top-6 bottom-10 z-30 flex flex-col items-center justify-center cursor-pointer" onclick="openBoosterPack()">
+          <div id="pack-top-strip" class="w-full max-w-[260px] h-11 foil-pack foil-crimp rounded-t-xl border-b-2 border-dashed border-[#22ff55] flex items-center justify-between px-3">
+            <span class="text-[9px] font-black tracking-widest text-[#22ff55]">TEAR HERE ✂</span>
+            <span class="text-[9px] font-bold text-white/60">EDITION 01</span>
+          </div>
+          <div id="pack-bottom-body" class="w-full max-w-[260px] flex-1 max-h-[380px] foil-pack rounded-b-xl flex flex-col items-center justify-between p-5 text-center relative overflow-hidden">
+            <div class="w-full flex justify-between text-[9px] font-bold tracking-widest text-white/50 uppercase"><span>4 CARDS</span><span>2024–2026</span></div>
+            <div class="my-auto flex flex-col items-center">
+              <div class="w-40 mb-3"><img src="grind-logo.png" alt="The Grind" class="grind-logo" /></div>
+              <span class="px-3 py-1 rounded-full bg-[#22ff55] text-black text-[11px] font-black uppercase tracking-wider animate-pulse">TAP TO OPEN PACK</span>
+            </div>
+            <div class="w-full h-5 foil-crimp rounded opacity-70"></div>
+          </div>
+        </div>
+
+        <button id="btn-reset-pack" onclick="resetBoosterPack()" class="ui-chrome hidden relative z-40 mt-2.5 text-[10px] font-bold uppercase tracking-widest text-white/50 hover:text-[#22ff55] transition">↻ Riapri Bustina</button>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 3 ============ -->
+    <section class="slide bg-[#09090b]" data-slide="2">
+      <div class="absolute inset-0 halftone-overlay opacity-75 pointer-events-none"></div>
+      <svg class="absolute top-12 left-0 w-24 h-28 text-[#22ff55] pointer-events-none" viewBox="0 0 100 120" fill="none">
+        <path d="M-5 15 L32 30 L12 52 L48 68" stroke="currentColor" stroke-width="5"/>
+        <path d="M-5 40 L25 52 L8 72 L38 86" stroke="#8b5cf6" stroke-width="4"/>
+      </svg>
+      <svg class="absolute top-14 right-0 w-24 h-28 text-[#8b5cf6] pointer-events-none" viewBox="0 0 100 120" fill="none">
+        <path d="M105 18 L68 35 L88 55 L52 72" stroke="currentColor" stroke-width="5"/>
+        <path d="M105 42 L75 56 L92 75 L62 90" stroke="#22ff55" stroke-width="4"/>
+      </svg>
+
+      <div class="relative z-20 flex flex-col h-full pt-12 pb-6 px-5">
+        <div class="flex justify-center">
+          <div class="w-32"><img src="grind-logo.png" alt="The Grind" class="grind-logo" /></div>
+        </div>
+
+        <div class="text-center mt-1 mb-4">
+          <div id="counter-513" class="neon-number text-[5.2rem] sm:text-[6rem] leading-[0.9] select-none">513</div>
+          <h2 class="text-xl sm:text-2xl font-black uppercase tracking-[0.04em] text-white mt-1.5">TOTAL APPOINTMENTS</h2>
+        </div>
+
+        <div class="relative flex-1 w-full flex flex-col items-center justify-center min-h-0">
+          <div id="rapid-empty-state" class="w-full h-full max-h-[340px] rounded-2xl border-2 border-dashed border-[#22ff55]/45 bg-black/60 backdrop-blur-sm flex flex-col items-center justify-center p-5 text-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-[#8b5cf6]/20 border border-[#8b5cf6] flex items-center justify-center text-[#22ff55]">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </div>
+            <div>
+              <p class="text-sm font-extrabold uppercase tracking-wide text-white">Carica le foto dei lavori</p>
+              <p class="text-[11px] text-white/65 mt-1 leading-relaxed">Seleziona tutte le foto insieme.<br/>Verranno ritagliate automaticamente (senza UI Instagram).</p>
+            </div>
+            <label class="ui-chrome relative z-40 px-4 py-2.5 rounded-full bg-[#22ff55] text-black text-xs font-black uppercase tracking-wide cursor-pointer hover:brightness-110 transition shadow-lg">
+              Seleziona Tutte le Foto
+              <input type="file" accept="image/*" multiple class="hidden" onchange="handleBatchWorkUpload(event)" />
+            </label>
+          </div>
+
+          <div id="rapid-player-state" class="hidden relative w-full h-full flex items-center justify-center">
+            <div class="absolute w-[78%] max-w-[270px] aspect-[4/5] rounded-2xl border-2 border-[#8b5cf6] bg-zinc-950 -rotate-3 translate-x-[-6px] opacity-80"></div>
+            <div class="absolute w-[78%] max-w-[270px] aspect-[4/5] rounded-2xl border-2 border-[#22ff55] bg-zinc-950 rotate-3 translate-x-[6px] opacity-85"></div>
+            <div class="relative z-10 w-[80%] max-w-[280px] aspect-[4/5] rounded-2xl overflow-hidden border-[3px] border-[#22ff55] shadow-[6px_6px_0px_#8b5cf6] bg-black">
+              <img id="rapid-active-img" src="" alt="Tattoo Work" class="w-full h-full object-cover block" />
+              <div class="ui-chrome absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-sm border border-white/15 text-[10px] font-bold text-white/90"><span id="rapid-index-label">1</span> / <span id="rapid-total-label">20</span></div>
+            </div>
+          </div>
+
+          <div id="rapid-controls-bar" class="ui-chrome hidden relative z-40 mt-3 w-full max-w-[300px] flex items-center justify-between gap-2 px-3 py-1.5 rounded-full bg-zinc-900/90 border border-white/15 text-[10px]">
+            <label class="flex items-center gap-1.5 text-white/80 font-semibold">
+              <span>Velocità:</span>
+              <select id="rapid-speed-select" onchange="updateRapidSpeed(this.value)" class="bg-black text-[#22ff55] font-bold rounded px-1.5 py-0.5 border border-white/15 outline-none">
+                <option value="140">Ultra</option>
+                <option value="220" selected>Veloce</option>
+                <option value="350">Medio</option>
+                <option value="550">Lento</option>
+              </select>
+            </label>
+            <button onclick="openMediaDrawer('works')" class="text-[#
