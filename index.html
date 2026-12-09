@@ -86,9 +86,16 @@
       50% { filter: drop-shadow(0 0 22px rgba(34,255,85,0.85)); }
     }
     @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes floatShape {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(8deg); }
+    }
+    @keyframes pulseShape {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
 
     /* ===== Animazione bustina automatica ===== */
-    /* 1. La busta entra e si muove leggermente (wiggle) */
     @keyframes packIntroWiggle {
       0%   { transform: translateY(30px) scale(0.85) rotate(0deg); opacity: 0; }
       30%  { transform: translateY(0) scale(1.02) rotate(-3deg); opacity: 1; }
@@ -97,25 +104,21 @@
       75%  { transform: translateY(0) scale(1) rotate(0.8deg); }
       100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
     }
-    /* 2. La parte superiore viene tagliata e vola via */
     @keyframes packTopCut {
       0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
       20%  { transform: translateY(-8px) rotate(-2deg); opacity: 1; }
       100% { transform: translateY(-180%) translateX(30px) rotate(-25deg); opacity: 0; }
     }
-    /* 3. Il corpo della busta cade verso il basso sparendo */
     @keyframes packBodyDrop {
       0%   { transform: translateY(0) scale(1); opacity: 1; }
       60%  { transform: translateY(20%) scale(0.94); opacity: 0.85; }
       100% { transform: translateY(120%) scale(0.85); opacity: 0; }
     }
-    /* 4. Flash + reveal della foto */
     @keyframes revealFlash {
       0%   { opacity: 0; transform: scale(0.88); filter: brightness(2); }
       35%  { opacity: 1; transform: scale(1.02); filter: brightness(1.35); }
       100% { opacity: 1; transform: scale(1); filter: brightness(1); }
     }
-    /* Shimmer metallico */
     @keyframes shimmerSweep {
       0%   { transform: translateX(-120%) skewX(-18deg); }
       100% { transform: translateX(220%)  skewX(-18deg); }
@@ -126,7 +129,6 @@
     .pack-body-drop { animation: packBodyDrop 0.75s cubic-bezier(0.55,0,0.85,0.4) 0.15s forwards; }
     .reveal-flash { animation: revealFlash 0.8s cubic-bezier(0.16,1,0.3,1) forwards; }
 
-    /* Pacchetto argento */
     .silver-pack {
       background:
         linear-gradient(135deg, #f4f4f5 0%, #d4d4d8 18%, #a1a1aa 34%, #e4e4e7 50%, #71717a 68%, #d4d4d8 84%, #f4f4f5 100%),
@@ -198,6 +200,17 @@
     #export-overlay .status {
       font-size: 12px; color: rgba(255,255,255,0.7);
       max-width: 320px; line-height: 1.5;
+    }
+
+    /* Ornamenti Wrapped per slide finale */
+    .wrapped-orb {
+      animation: floatShape 6s ease-in-out infinite;
+    }
+    .wrapped-star {
+      animation: pulseShape 3.5s ease-in-out infinite;
+    }
+    .wrapped-ring {
+      animation: floatShape 8s ease-in-out infinite reverse;
     }
 
     ::-webkit-scrollbar { width: 5px; height: 5px; }
@@ -275,7 +288,7 @@
       </div>
     </section>
 
-    <!-- ============ SLIDE 2 — CREW (auto-animata) ============ -->
+    <!-- ============ SLIDE 2 — CREW ============ -->
     <section class="slide bg-[#09090b] grid-bg" data-slide="1">
       <div class="absolute inset-0 halftone-purple opacity-60 pointer-events-none"></div>
 
@@ -286,26 +299,20 @@
 
       <div class="relative z-20 flex-1 flex flex-col items-center justify-center px-5 pb-8">
 
-        <!-- Foto finale rivelata -->
         <div id="crew-reveal" class="absolute inset-0 hidden z-40 items-center justify-center bg-black">
           <img src="crew-reveal.png" alt="The Grind Crew" class="w-full h-full object-contain" draggable="false" />
         </div>
 
-        <!-- Bustina: si anima da sola -->
         <div id="booster-pack-wrapper" class="absolute inset-x-8 top-6 bottom-10 z-30 flex flex-col items-center justify-center">
           <div id="pack-sealed" class="relative w-full max-w-[270px] h-full max-h-[440px] flex flex-col">
 
-            <!-- TOP (crimp superiore + parte alta busta) — questa parte viene TAGLIATA -->
             <div id="pack-top-part" class="relative flex flex-col">
               <div class="silver-crimp h-6 rounded-t-sm"></div>
               <div class="silver-pack h-24 rounded-b-none flex items-start justify-center pt-3">
                 <span class="text-[9px] font-black tracking-widest text-zinc-700 uppercase">THE GRIND · 2Y</span>
               </div>
-              <!-- Linea di taglio tratteggiata -->
-              <div class="absolute -bottom-[1px] left-0 right-0 border-b-2 border-dashed border-red-500/0"></div>
             </div>
 
-            <!-- BOTTOM (corpo busta con logo) -->
             <div id="pack-bottom-part" class="silver-pack flex-1 rounded-b-sm flex flex-col items-center justify-between p-5 text-center">
               <div class="my-auto flex flex-col items-center -rotate-6">
                 <div class="w-44 bg-transparent">
@@ -386,7 +393,7 @@
       </div>
     </section>
 
-    <!-- ============ SLIDE 4 — SEMINARS (senza badge) ============ -->
+    <!-- ============ SLIDE 4 — SEMINARS ============ -->
     <section class="slide bg-[#09090b] grid-bg" data-slide="3">
       <div class="absolute inset-0 halftone-purple opacity-65 pointer-events-none"></div>
       <div class="absolute -right-10 top-24 w-40 h-40 rounded-full border-[14px] border-[#8b5cf6]/25 pointer-events-none"></div>
@@ -422,7 +429,7 @@
       </div>
     </section>
 
-    <!-- ============ SLIDE 5 — WORLD MAP con bandiere ============ -->
+    <!-- ============ SLIDE 5 — WORLD MAP ============ -->
     <section class="slide bg-[#09090b]" data-slide="4">
       <div class="absolute inset-0 halftone-overlay opacity-60 pointer-events-none"></div>
       <div class="relative z-20 flex flex-col justify-between h-full pt-16 pb-10 px-6">
@@ -434,30 +441,14 @@
 
         <div class="relative my-3 py-3 px-2 rounded-2xl bg-zinc-950/80 border border-white/10">
           <div class="relative w-full aspect-[360/200]">
-            <!-- Mappa del mondo con contorni stilizzati -->
             <svg viewBox="0 0 360 200" class="absolute inset-0 w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+              <path d="M30,55 Q25,45 40,38 L70,32 Q85,30 100,38 L118,45 Q120,52 112,60 L100,70 Q92,78 85,88 L75,95 Q68,88 62,75 L45,68 Z" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+              <path d="M95,105 Q105,102 115,108 L122,122 Q120,135 112,148 L105,158 Q100,152 98,140 L92,125 Q90,115 95,105 Z" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+              <path d="M160,50 Q162,42 175,40 L195,40 Q205,45 208,55 L205,65 Q198,70 188,68 L178,70 Q168,66 162,58 Z" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+              <path d="M162,78 Q175,75 195,78 L205,88 Q208,102 202,118 L195,135 Q185,140 175,135 L168,120 Q160,102 162,88 Z" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+              <path d="M212,42 Q230,35 260,36 L290,40 Q305,48 310,58 L305,72 Q295,82 275,82 L255,80 Q235,78 220,68 L212,55 Z" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+              <path d="M280,115 Q295,112 305,120 L308,132 Q302,142 290,140 L282,132 Z" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
 
-              <!-- ==== CONTINENTI: silhouette stilizzate ==== -->
-              <!-- Nord America -->
-              <path d="M30,55 Q25,45 40,38 L70,32 Q85,30 100,38 L118,45 Q120,52 112,60 L100,70 Q92,78 85,88 L75,95 Q68,88 62,75 L45,68 Z"
-                    fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-              <!-- Sud America -->
-              <path d="M95,105 Q105,102 115,108 L122,122 Q120,135 112,148 L105,158 Q100,152 98,140 L92,125 Q90,115 95,105 Z"
-                    fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-              <!-- Europa -->
-              <path d="M160,50 Q162,42 175,40 L195,40 Q205,45 208,55 L205,65 Q198,70 188,68 L178,70 Q168,66 162,58 Z"
-                    fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-              <!-- Africa -->
-              <path d="M162,78 Q175,75 195,78 L205,88 Q208,102 202,118 L195,135 Q185,140 175,135 L168,120 Q160,102 162,88 Z"
-                    fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-              <!-- Asia -->
-              <path d="M212,42 Q230,35 260,36 L290,40 Q305,48 310,58 L305,72 Q295,82 275,82 L255,80 Q235,78 220,68 L212,55 Z"
-                    fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-              <!-- Oceania -->
-              <path d="M280,115 Q295,112 305,120 L308,132 Q302,142 290,140 L282,132 Z"
-                    fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-
-              <!-- Griglia meridiani/paralleli molto tenue -->
               <g stroke="rgba(34,255,85,0.08)" stroke-width="0.5">
                 <line x1="0" y1="50" x2="360" y2="50"/>
                 <line x1="0" y1="100" x2="360" y2="100"/>
@@ -467,7 +458,6 @@
                 <line x1="270" y1="0" x2="270" y2="200"/>
               </g>
 
-              <!-- Archi tratteggiati verso l'Italia (hub) -->
               <g stroke="#8b5cf6" stroke-width="1" stroke-dasharray="3 3" opacity="0.75" fill="none">
                 <path d="M65,55 Q120,25 185,58"/>
                 <path d="M68,68 Q125,40 185,58"/>
@@ -476,7 +466,6 @@
                 <path d="M300,120 Q250,90 185,58"/>
               </g>
 
-              <!-- Hub Italia -->
               <circle cx="185" cy="58" r="9" fill="#8b5cf6" fill-opacity="0.35">
                 <animate attributeName="r" values="7;11;7" dur="2.2s" repeatCount="indefinite"/>
                 <animate attributeName="fill-opacity" values="0.5;0.15;0.5" dur="2.2s" repeatCount="indefinite"/>
@@ -484,7 +473,6 @@
               <circle cx="185" cy="58" r="3.5" fill="#ffffff"/>
             </svg>
 
-            <!-- Bandiere posizionate (emoji in pill con bordo) -->
             <div class="absolute" style="left: 15%; top: 25%;">
               <div class="w-7 h-7 rounded-full bg-black/85 border border-[#22ff55]/70 flex items-center justify-center text-sm shadow-[0_0_8px_rgba(34,255,85,0.5)]">🇨🇦</div>
             </div>
@@ -518,21 +506,59 @@
       </div>
     </section>
 
-    <!-- ============ SLIDE 6 — FINALE ============ -->
+    <!-- ============ SLIDE 6 — FINALE (orizzontale con ornamenti Wrapped) ============ -->
     <section class="slide bg-[#09090b]" data-slide="5">
-      <div class="absolute inset-0 bg-zinc-950">
-        <img id="img-group-bg" src="" alt="The Grind Crew Group" class="hidden w-full h-full object-cover object-center" />
-        <div id="group-fallback-bg" class="w-full h-full grid-bg halftone-purple flex flex-col items-center justify-center p-6">
+      <!-- Foto di gruppo di sfondo (orizzontale) -->
+      <div class="absolute inset-0 bg-zinc-950 overflow-hidden">
+        <img id="img-group-bg" src="crew-finale.png" alt="The Grind Crew Group" class="w-full h-full object-cover object-center" />
+        <!-- Fallback se la foto non c'è -->
+        <div id="group-fallback-bg" class="absolute inset-0 hidden w-full h-full grid-bg halftone-purple flex flex-col items-center justify-center p-6">
           <div class="w-full max-w-[260px] rounded-2xl border-2 border-dashed border-[#8b5cf6]/50 bg-black/60 p-5 text-center flex flex-col items-center gap-2.5">
             <p class="text-xs font-extrabold uppercase tracking-wider text-white">Foto di Gruppo Finale</p>
-            <p class="text-[11px] text-white/60">Carica la foto di gruppo in bianco e nero per lo sfondo</p>
-            <label class="ui-chrome relative z-40 px-3.5 py-2 rounded-full bg-[#8b5cf6] text-white text-xs font-extrabold cursor-pointer hover:brightness-110 transition">
-              Carica Foto Gruppo
-              <input type="file" accept="image/*" class="hidden" onchange="handleSingleSlotUpload(event, 'group')" />
-            </label>
+            <p class="text-[11px] text-white/60">Salva la foto come <code>crew-finale.png</code> nella stessa cartella</p>
           </div>
         </div>
-        <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/35 to-black/95 pointer-events-none"></div>
+
+        <!-- Overlay scuro per leggibilità testo -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/55 to-black/95 pointer-events-none"></div>
+
+        <!-- ===== ORNAMENTI SPOTIFY WRAPPED ===== -->
+        <!-- Cerchio tratteggiato grande in alto a sinistra -->
+        <svg class="absolute -top-10 -left-10 w-48 h-48 opacity-40 wrapped-ring" viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="42" stroke="#22ff55" stroke-width="1.5" stroke-dasharray="4 6"/>
+          <circle cx="50" cy="50" r="32" stroke="#8b5cf6" stroke-width="1" stroke-dasharray="2 8"/>
+        </svg>
+
+        <!-- Cerchio tratteggiato grande in basso a destra -->
+        <svg class="absolute -bottom-16 -right-16 w-56 h-56 opacity-40 wrapped-ring" viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="42" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="4 6"/>
+          <circle cx="50" cy="50" r="32" stroke="#22ff55" stroke-width="1" stroke-dasharray="2 8"/>
+        </svg>
+
+        <!-- Stella a 4 punte in alto a destra -->
+        <svg class="absolute top-20 right-6 w-10 h-10 text-[#22ff55] wrapped-star" viewBox="0 0 40 40" fill="currentColor">
+          <path d="M20 0 L23 17 L40 20 L23 23 L20 40 L17 23 L0 20 L17 17 Z"/>
+        </svg>
+
+        <!-- Stella a 4 punte in basso a sinistra -->
+        <svg class="absolute bottom-24 left-4 w-8 h-8 text-[#8b5cf6] wrapped-star" viewBox="0 0 40 40" fill="currentColor" style="animation-delay: 1.2s;">
+          <path d="M20 0 L23 17 L40 20 L23 23 L20 40 L17 23 L0 20 L17 17 Z"/>
+        </svg>
+
+        <!-- Puntinato halftone angolo alto sinistra -->
+        <div class="absolute top-16 left-2 w-24 h-24 halftone-overlay opacity-50 pointer-events-none"></div>
+        <!-- Puntinato halftone angolo basso destra -->
+        <div class="absolute bottom-16 right-2 w-24 h-24 halftone-purple opacity-50 pointer-events-none"></div>
+
+        <!-- Forma fluida ambra/viola in alto -->
+        <svg class="absolute top-0 left-1/3 w-40 h-20 opacity-60 wrapped-orb" viewBox="0 0 100 50" fill="none">
+          <path d="M5,25 Q20,5 50,15 Q80,25 95,15 Q85,40 50,35 Q20,30 5,25 Z" fill="#8b5cf6"/>
+        </svg>
+
+        <!-- Forma fluida verde in basso -->
+        <svg class="absolute bottom-4 left-1/4 w-32 h-16 opacity-50 wrapped-orb" viewBox="0 0 100 50" fill="none" style="animation-delay: 2s;">
+          <path d="M5,25 Q20,5 50,15 Q80,25 95,15 Q85,40 50,35 Q20,30 5,25 Z" fill="#22ff55"/>
+        </svg>
       </div>
 
       <div class="relative z-20 flex flex-col justify-between h-full pt-14 pb-12 px-6">
@@ -542,7 +568,7 @@
         </div>
 
         <div class="text-center my-auto px-2">
-          <p class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white leading-tight">
+          <p class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white leading-tight drop-shadow-[0_4px_16px_rgba(0,0,0,1)]">
             THANKS TO ALL OUR<br/>
             <span class="text-[#22ff55]">CUSTOMERS</span><br/>
             FOR TRUSTING US<br/>
@@ -657,7 +683,6 @@
     // STATE
     // =========================================================================
     const TOTAL_SLIDES = 6;
-    // Slide durations: intro, crew, 513, seminars, world, finale
     const SLIDE_DURATIONS = [5000, 8500, 8000, 5500, 6000, 9000];
 
     let currentSlide = 0;
@@ -919,7 +944,7 @@
     }
 
     // =========================================================================
-    // BOOSTER PACK — animazione automatica all'ingresso in slide 2
+    // BOOSTER PACK — auto animation
     // =========================================================================
     let packOpened = false;
 
@@ -935,25 +960,20 @@
 
       if (!packSealed || !topPart || !bottomPart || !wrapper || !reveal) return;
 
-      // Reset stato
       packSealed.classList.remove('pack-intro');
       topPart.classList.remove('pack-top-cut');
       bottomPart.classList.remove('pack-body-drop');
       reveal.classList.add('hidden');
       reveal.classList.remove('flex', 'reveal-flash');
 
-      // 1. Intro wiggle
       void packSealed.offsetWidth;
       packSealed.classList.add('pack-intro');
 
-      // 2. Al termine intro (0.9s): taglia la parte superiore
       packAnimationTimeout = setTimeout(() => {
         topPart.classList.add('pack-top-cut');
-        // 3. Il corpo cade verso il basso
         bottomPart.classList.add('pack-body-drop');
       }, 900);
 
-      // 4. Al termine: mostra la foto finale con flash
       packAnimationTimeout = setTimeout(() => {
         wrapper.style.opacity = '0';
         setTimeout(() => {
@@ -1035,10 +1055,8 @@
       const pill = document.getElementById('slide-counter-pill');
       if (pill) pill.textContent = `${currentSlide + 1} / ${TOTAL_SLIDES}`;
 
-      // Trigger slide-specific
       if (currentSlide === 1) {
         resetPackAnimation();
-        // piccolo delay per assicurarsi che la slide sia visibile
         setTimeout(playPackAnimation, 150);
       } else {
         resetPackAnimation();
