@@ -186,39 +186,6 @@
     body.clean-record-mode #tap-prev, body.clean-record-mode #tap-next { display: none !important; }
     body.clean-record-mode #story-frame { max-width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; box-shadow: none; }
 
-    #export-overlay {
-      position: fixed; inset: 0; z-index: 9999;
-      background: rgba(0,0,0,0.94);
-      backdrop-filter: blur(8px);
-      display: none; flex-direction: column;
-      align-items: center; justify-content: center;
-      gap: 16px; color: #fff;
-      font-family: 'Inter', sans-serif;
-      text-align: center; padding: 24px;
-    }
-    #export-overlay.visible { display: flex; }
-    #export-overlay .spinner {
-      width: 56px; height: 56px;
-      border: 4px solid rgba(255,255,255,0.15);
-      border-top-color: #22ff55;
-      border-radius: 50%;
-      animation: spin 0.9s linear infinite;
-    }
-    #export-overlay .bar {
-      width: 260px; height: 6px;
-      background: rgba(255,255,255,0.12);
-      border-radius: 999px; overflow: hidden;
-    }
-    #export-overlay .bar > div {
-      height: 100%; width: 0%;
-      background: linear-gradient(90deg, #22ff55, #8b5cf6);
-      transition: width 0.25s linear;
-    }
-    #export-overlay .status {
-      font-size: 12px; color: rgba(255,255,255,0.7);
-      max-width: 320px; line-height: 1.5;
-    }
-
     .wrapped-orb { animation: floatShape 6s ease-in-out infinite; }
     .wrapped-star { animation: pulseShape 3.5s ease-in-out infinite; }
     .wrapped-ring { animation: floatShape 8s ease-in-out infinite reverse; }
@@ -234,15 +201,26 @@
       filter: brightness(0.7) sepia(1) hue-rotate(80deg) saturate(2);
       opacity: 0.85;
     }
+
+    /* FIX: croppa la barra verde/nera in alto della crew-reveal */
+    #crew-reveal {
+      overflow: hidden;
+    }
+    #crew-reveal img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+      transform: scale(1.045);
+      transform-origin: center bottom;
+    }
   </style>
 </head>
 <body>
 
   <div id="story-frame" class="select-none">
 
-    <div id="progress-container" class="absolute top-0 left-0 right-0 z-40 flex gap-1.5 px-3 pt-3 pb-2 bg-gradient-to-b from-black/80 to-transparent ui-chrome"></div>
-
-    <!-- Pulsantiera: solo 3 tasti -->
+    <!-- Pulsantiera: solo 2 tasti -->
     <div class="ui-chrome absolute top-7 right-3 z-40 flex items-center gap-1.5 flex-wrap justify-end">
       <button id="btn-open-media" class="px-3 py-1.5 rounded-full bg-[#22ff55] text-black text-[11px] font-extrabold tracking-tight shadow-lg hover:brightness-110 transition flex items-center gap-1.5">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
@@ -303,7 +281,7 @@
       <div class="relative z-20 flex-1 flex flex-col items-center justify-center px-5 pb-8">
 
         <div id="crew-reveal" class="absolute inset-0 hidden z-40 items-center justify-center bg-black">
-          <img src="crew-reveal.png" alt="The Grind Crew" class="w-full h-full object-contain" draggable="false" />
+          <img src="crew-reveal.png" alt="The Grind Crew" draggable="false" />
         </div>
 
         <div id="booster-pack-wrapper" class="absolute inset-x-8 top-6 bottom-10 z-30 flex flex-col items-center justify-center">
@@ -468,56 +446,56 @@
               <div class="pin-pop absolute" style="transform-origin: bottom center;">
                 <svg width="26" height="34" viewBox="0 0 24 32" fill="none"><path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="#0a0a12"/></svg>
               </div>
-              <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[8px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">CANADA 🇨🇦</div>
+              <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[7px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">CANADA 🇨🇦</div>
             </div>
             <div class="absolute pointer-events-none" style="left: 23.41%; top: 29.39%; opacity: 0;" id="pin-1">
               <div class="ping-ring absolute w-8 h-8 border-2 border-[#22ff55] rounded-full" style="left: 50%; top: 50%;"></div>
               <div class="pin-pop absolute" style="transform-origin: bottom center;">
                 <svg width="26" height="34" viewBox="0 0 24 32" fill="none"><path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="#0a0a12"/></svg>
               </div>
-              <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[8px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">USA 🇺🇸</div>
+              <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[7px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">USA 🇺🇸</div>
             </div>
             <div class="absolute pointer-events-none" style="left: 47.86%; top: 20.48%; opacity: 0;" id="pin-2">
               <div class="ping-ring absolute w-8 h-8 border-2 border-[#22ff55] rounded-full" style="left: 50%; top: 50%;"></div>
               <div class="pin-pop absolute" style="transform-origin: bottom center;">
                 <svg width="26" height="34" viewBox="0 0 24 32" fill="none"><path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="#0a0a12"/></svg>
               </div>
-              <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[8px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">IRELAND 🇮🇪</div>
+              <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[7px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">IRELAND 🇮🇪</div>
             </div>
             <div class="absolute pointer-events-none" style="left: 49.04%; top: 19.24%; opacity: 0;" id="pin-3">
               <div class="ping-ring absolute w-8 h-8 border-2 border-[#22ff55] rounded-full" style="left: 50%; top: 50%;"></div>
               <div class="pin-pop absolute" style="transform-origin: bottom center;">
                 <svg width="26" height="34" viewBox="0 0 24 32" fill="none"><path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="#0a0a12"/></svg>
               </div>
-              <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[8px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">UK 🇬🇧</div>
+              <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[7px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">UK 🇬🇧</div>
             </div>
             <div class="absolute pointer-events-none" style="left: 50.61%; top: 24.32%; opacity: 0;" id="pin-4">
               <div class="ping-ring absolute w-8 h-8 border-2 border-[#22ff55] rounded-full" style="left: 50%; top: 50%;"></div>
               <div class="pin-pop absolute" style="transform-origin: bottom center;">
                 <svg width="26" height="34" viewBox="0 0 24 32" fill="none"><path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="#0a0a12"/></svg>
               </div>
-              <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[8px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">FRANCE 🇫🇷</div>
+              <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[7px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">FRANCE 🇫🇷</div>
             </div>
             <div class="absolute pointer-events-none" style="left: 52.28%; top: 23.99%; opacity: 0;" id="pin-5">
               <div class="ping-ring absolute w-8 h-8 border-2 border-[#22ff55] rounded-full" style="left: 50%; top: 50%;"></div>
               <div class="pin-pop absolute" style="transform-origin: bottom center;">
                 <svg width="26" height="34" viewBox="0 0 24 32" fill="none"><path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="#0a0a12"/></svg>
               </div>
-              <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[8px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">SWITZERLAND 🇨🇭</div>
+              <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[7px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">SWISS 🇨🇭</div>
             </div>
             <div class="absolute pointer-events-none" style="left: 54.16%; top: 24.36%; opacity: 0;" id="pin-6">
               <div class="ping-ring absolute w-8 h-8 border-2 border-[#22ff55] rounded-full" style="left: 50%; top: 50%;"></div>
               <div class="pin-pop absolute" style="transform-origin: bottom center;">
                 <svg width="26" height="34" viewBox="0 0 24 32" fill="none"><path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="#0a0a12"/></svg>
               </div>
-              <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[8px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">SLOVENIA 🇸🇮</div>
+              <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[7px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">SLOVENIA 🇸🇮</div>
             </div>
             <div class="absolute pointer-events-none" style="left: 88.40%; top: 29.89%; opacity: 0;" id="pin-7">
               <div class="ping-ring absolute w-8 h-8 border-2 border-[#22ff55] rounded-full" style="left: 50%; top: 50%;"></div>
               <div class="pin-pop absolute" style="transform-origin: bottom center;">
                 <svg width="26" height="34" viewBox="0 0 24 32" fill="none"><path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="#0a0a12"/></svg>
               </div>
-              <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[8px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">JAPAN 🇯🇵</div>
+              <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[7px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">JAPAN 🇯🇵</div>
             </div>
           </div>
         </div>
@@ -528,7 +506,7 @@
           <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-zinc-950/90 border border-[#22ff55]/40 opacity-0" id="summary-2"><span class="text-sm">🇮🇪</span><span class="text-[8px] font-black text-white uppercase tracking-tight">IRELAND</span></div>
           <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-zinc-950/90 border border-[#22ff55]/40 opacity-0" id="summary-3"><span class="text-sm">🇬🇧</span><span class="text-[8px] font-black text-white uppercase tracking-tight">UK</span></div>
           <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-zinc-950/90 border border-[#22ff55]/40 opacity-0" id="summary-4"><span class="text-sm">🇫🇷</span><span class="text-[8px] font-black text-white uppercase tracking-tight">FRANCE</span></div>
-          <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-zinc-950/90 border border-[#22ff55]/40 opacity-0" id="summary-5"><span class="text-sm">🇨🇭</span><span class="text-[8px] font-black text-white uppercase tracking-tight">SWITZERLAND</span></div>
+          <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-zinc-950/90 border border-[#22ff55]/40 opacity-0" id="summary-5"><span class="text-sm">🇨🇭</span><span class="text-[8px] font-black text-white uppercase tracking-tight">SWISS</span></div>
           <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-zinc-950/90 border border-[#22ff55]/40 opacity-0" id="summary-6"><span class="text-sm">🇸🇮</span><span class="text-[8px] font-black text-white uppercase tracking-tight">SLOVENIA</span></div>
           <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-zinc-950/90 border border-[#22ff55]/40 opacity-0" id="summary-7"><span class="text-sm">🇯🇵</span><span class="text-[8px] font-black text-white uppercase tracking-tight">JAPAN</span></div>
         </div>
@@ -1034,21 +1012,6 @@
     // =========================================================================
     // NAVIGATION
     // =========================================================================
-    function initProgressBars() {
-      const container = document.getElementById('progress-container');
-      container.innerHTML = '';
-      for (let i = 0; i < TOTAL_SLIDES; i++) {
-        const track = document.createElement('div');
-        track.className = 'flex-1 h-1 rounded-full bg-white/25 overflow-hidden cursor-pointer ui-chrome';
-        track.onclick = () => goToSlide(i);
-        const fill = document.createElement('div');
-        fill.id = `prog-fill-${i}`;
-        fill.className = 'h-full bg-[#22ff55] w-0 transition-none';
-        track.appendChild(fill);
-        container.appendChild(track);
-      }
-    }
-
     function goToSlide(index) {
       if (index < 0) index = 0;
       if (index >= TOTAL_SLIDES) index = TOTAL_SLIDES - 1;
@@ -1063,13 +1026,6 @@
       document.querySelectorAll('.slide').forEach((sec, idx) => {
         sec.classList.toggle('active', idx === currentSlide);
       });
-
-      for (let i = 0; i < TOTAL_SLIDES; i++) {
-        const fill = document.getElementById(`prog-fill-${i}`);
-        if (!fill) continue;
-        if (i < currentSlide) fill.style.width = '100%';
-        else fill.style.width = '0%';
-      }
 
       if (currentSlide === 1) {
         resetPackAnimation();
@@ -1127,9 +1083,6 @@
           elapsedBeforePause = 0;
           elapsed = 0;
         }
-        const pct = Math.min(100, (elapsed / duration) * 100);
-        const fill = document.getElementById(`prog-fill-${currentSlide}`);
-        if (fill) fill.style.width = `${pct}%`;
 
         if (elapsed >= duration && currentSlide < TOTAL_SLIDES - 1) {
           goToSlide(currentSlide + 1);
@@ -1159,7 +1112,6 @@
     function toggleCleanMode() {
       document.body.classList.toggle('clean-record-mode');
       if (document.body.classList.contains('clean-record-mode')) {
-        // Riavvia da slide 1 per iniziare la registrazione
         replayAll();
       }
     }
@@ -1185,7 +1137,6 @@
       }
     });
 
-    // Doppio tap per uscire dalla modalità Registra
     let lastTap = 0;
     document.getElementById('story-frame').addEventListener('touchstart', (e) => {
       if (!document.body.classList.contains('clean-record-mode')) return;
@@ -1205,8 +1156,6 @@
     // INIT
     // =========================================================================
     window.addEventListener('DOMContentLoaded', async () => {
-      initProgressBars();
-
       const savedRaw = await loadFromDB('rawWorks');
       const savedCropped = await loadFromDB('croppedWorks');
       if (Array.isArray(savedRaw) && Array.isArray(savedCropped)) {
