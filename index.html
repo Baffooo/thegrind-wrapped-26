@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.min.js"></script>
   <style>
     :root {
       --bg-dark: #09090b;
@@ -96,7 +95,6 @@
       50% { transform: scale(1.15); opacity: 1; }
     }
     
-    /* Mappa: animazioni */
     @keyframes popPin {
       0%   { transform: translate(-50%, -100%) scale(0) rotate(-15deg); opacity: 0; }
       60%  { transform: translate(-50%, -100%) scale(1.25) rotate(5deg); opacity: 1; }
@@ -110,20 +108,10 @@
       0%   { transform: translate(-50%, 0); opacity: 0; filter: blur(2px); }
       100% { transform: translate(-50%, 0); opacity: 1; filter: blur(0); }
     }
-    @keyframes mapGlow {
-      0%, 100% { filter: brightness(1) drop-shadow(0 0 8px rgba(34,255,85,0.3)); }
-      50%      { filter: brightness(1.2) drop-shadow(0 0 16px rgba(34,255,85,0.6)); }
-    }
 
-    .pin-pop {
-      animation: popPin 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-    }
-    .ping-ring {
-      animation: pingRing 1.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-    }
-    .label-pop {
-      animation: fadeUpLabel 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
+    .pin-pop { animation: popPin 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+    .ping-ring { animation: pingRing 1.5s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+    .label-pop { animation: fadeUpLabel 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
     @keyframes packIntroWiggle {
       0%   { transform: translateY(30px) scale(0.85) rotate(0deg); opacity: 0; }
@@ -193,10 +181,10 @@
       filter: drop-shadow(0 6px 18px rgba(0,0,0,0.9));
     }
 
-    body.clean-record-mode .ui-chrome {
-      opacity: 0 !important;
-      pointer-events: none !important;
-    }
+    /* Clean record mode: nasconde TUTTO tranne il contenuto delle slide */
+    body.clean-record-mode .ui-chrome { display: none !important; }
+    body.clean-record-mode #tap-prev, body.clean-record-mode #tap-next { display: none !important; }
+    body.clean-record-mode #story-frame { max-width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; box-shadow: none; }
 
     #export-overlay {
       position: fixed; inset: 0; z-index: 9999;
@@ -239,7 +227,6 @@
     ::-webkit-scrollbar-track { background: #0d0d11; }
     ::-webkit-scrollbar-thumb { background: #2e2e38; border-radius: 999px; }
 
-    /* Mappa 2D: immagine reale del mondo */
     #world-map-img {
       width: 100%;
       height: auto;
@@ -255,17 +242,15 @@
 
     <div id="progress-container" class="absolute top-0 left-0 right-0 z-40 flex gap-1.5 px-3 pt-3 pb-2 bg-gradient-to-b from-black/80 to-transparent ui-chrome"></div>
 
+    <!-- Pulsantiera: solo 3 tasti -->
     <div class="ui-chrome absolute top-7 right-3 z-40 flex items-center gap-1.5 flex-wrap justify-end">
-      <button id="btn-pause-toggle" title="Pausa / Riprendi" class="px-2.5 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-white/90 hover:border-[#22ff55] transition flex items-center gap-1">
-        <span id="pause-icon">❚❚</span>
-      </button>
       <button id="btn-open-media" class="px-3 py-1.5 rounded-full bg-[#22ff55] text-black text-[11px] font-extrabold tracking-tight shadow-lg hover:brightness-110 transition flex items-center gap-1.5">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
         <span>Foto</span>
       </button>
-      <button id="btn-export-video" title="Esporta come video MP4 1080x1920" class="px-3 py-1.5 rounded-full bg-[#8b5cf6] text-white text-[11px] font-extrabold tracking-tight shadow-lg hover:brightness-110 transition flex items-center gap-1.5">
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
-        <span>Esporta</span>
+      <button id="btn-clean-mode" title="Modalità Registrazione (nasconde tutti i pulsanti)" class="px-3 py-1.5 rounded-full bg-[#8b5cf6] text-white text-[11px] font-extrabold tracking-tight shadow-lg hover:brightness-110 transition flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="currentColor"/></svg>
+        <span>Registra</span>
       </button>
     </div>
 
@@ -459,7 +444,7 @@
       </div>
     </section>
 
-    <!-- ============ SLIDE 5 — MAPPA 2D REALISTICA ============ -->
+    <!-- ============ SLIDE 5 — MAPPA 2D ============ -->
     <section class="slide bg-[#09090b]" data-slide="4">
       <div class="absolute inset-0 grid-bg opacity-40 pointer-events-none"></div>
       <div class="absolute inset-0 halftone-overlay opacity-25 pointer-events-none"></div>
@@ -474,151 +459,78 @@
           <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#22ff55] mt-1.5">8 COUNTRIES</p>
         </div>
 
-        <!-- Mappa 2D realistica con pin posizionati -->
         <div class="relative my-3 rounded-2xl border border-white/10 overflow-hidden bg-zinc-950/70 flex-1 flex items-center justify-center">
-          
-          <!-- Contenitore mappa con aspect ratio fisso -->
           <div class="relative w-full" style="aspect-ratio: 2 / 1;">
-            
-            <!-- SVG del mappamondo realistico (world.svg da Simplemaps / Wikimedia) -->
-            <!-- Uso una mappa SVG pubblica con tutti i paesi -->
-            <img 
-              id="world-map-img"
-              src="https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg" 
-              alt="World Map"
-              crossorigin="anonymous"
-            />
+            <img id="world-map-img" src="https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg" alt="World Map" crossorigin="anonymous" />
 
-            <!-- Pin posizionati in percentuale sul contenitore -->
-            <!-- Le coordinate sono calcolate sulla proiezione equirettangolare -->
-            <!-- x = (lng + 180) / 360 * 100% -->
-            <!-- y = (90 - lat) / 180 * 100% -->
-
-            <!-- CANADA: lat 56.13, lng -106.34 → x 20.46%, y 18.82% -->
             <div class="absolute pointer-events-none" style="left: 20.46%; top: 18.82%; opacity: 0;" id="pin-0">
               <div class="ping-ring absolute w-8 h-8 border-2 border-[#22ff55] rounded-full" style="left: 50%; top: 50%;"></div>
               <div class="pin-pop absolute" style="transform-origin: bottom center;">
-                <svg width="26" height="34" viewBox="0 0 24 32" fill="none">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/>
-                  <circle cx="12" cy="12" r="5" fill="#0a0a12"/>
-                </svg>
+                <svg width="26" height="34" viewBox="0 0 24 32" fill="none"><path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="#0a0a12"/></svg>
               </div>
               <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[8px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">CANADA 🇨🇦</div>
             </div>
-
-            <!-- USA: lat 37.09, lng -95.71 → x 23.41%, y 29.39% -->
             <div class="absolute pointer-events-none" style="left: 23.41%; top: 29.39%; opacity: 0;" id="pin-1">
               <div class="ping-ring absolute w-8 h-8 border-2 border-[#22ff55] rounded-full" style="left: 50%; top: 50%;"></div>
               <div class="pin-pop absolute" style="transform-origin: bottom center;">
-                <svg width="26" height="34" viewBox="0 0 24 32" fill="none">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/>
-                  <circle cx="12" cy="12" r="5" fill="#0a0a12"/>
-                </svg>
+                <svg width="26" height="34" viewBox="0 0 24 32" fill="none"><path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="#0a0a12"/></svg>
               </div>
               <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[8px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">USA 🇺🇸</div>
             </div>
-
-            <!-- IRELAND: lat 53.14, lng -7.69 → x 47.86%, y 20.48% -->
             <div class="absolute pointer-events-none" style="left: 47.86%; top: 20.48%; opacity: 0;" id="pin-2">
               <div class="ping-ring absolute w-8 h-8 border-2 border-[#22ff55] rounded-full" style="left: 50%; top: 50%;"></div>
               <div class="pin-pop absolute" style="transform-origin: bottom center;">
-                <svg width="26" height="34" viewBox="0 0 24 32" fill="none">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/>
-                  <circle cx="12" cy="12" r="5" fill="#0a0a12"/>
-                </svg>
+                <svg width="26" height="34" viewBox="0 0 24 32" fill="none"><path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="#0a0a12"/></svg>
               </div>
               <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[8px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">IRELAND 🇮🇪</div>
             </div>
-
-            <!-- UK: lat 55.37, lng -3.43 → x 49.04%, y 19.24% -->
             <div class="absolute pointer-events-none" style="left: 49.04%; top: 19.24%; opacity: 0;" id="pin-3">
               <div class="ping-ring absolute w-8 h-8 border-2 border-[#22ff55] rounded-full" style="left: 50%; top: 50%;"></div>
               <div class="pin-pop absolute" style="transform-origin: bottom center;">
-                <svg width="26" height="34" viewBox="0 0 24 32" fill="none">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/>
-                  <circle cx="12" cy="12" r="5" fill="#0a0a12"/>
-                </svg>
+                <svg width="26" height="34" viewBox="0 0 24 32" fill="none"><path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="#0a0a12"/></svg>
               </div>
               <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[8px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">UK 🇬🇧</div>
             </div>
-
-            <!-- FRANCE: lat 46.22, lng 2.21 → x 50.61%, y 24.32% -->
             <div class="absolute pointer-events-none" style="left: 50.61%; top: 24.32%; opacity: 0;" id="pin-4">
               <div class="ping-ring absolute w-8 h-8 border-2 border-[#22ff55] rounded-full" style="left: 50%; top: 50%;"></div>
               <div class="pin-pop absolute" style="transform-origin: bottom center;">
-                <svg width="26" height="34" viewBox="0 0 24 32" fill="none">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/>
-                  <circle cx="12" cy="12" r="5" fill="#0a0a12"/>
-                </svg>
+                <svg width="26" height="34" viewBox="0 0 24 32" fill="none"><path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="#0a0a12"/></svg>
               </div>
               <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[8px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">FRANCE 🇫🇷</div>
             </div>
-
-            <!-- SWITZERLAND: lat 46.81, lng 8.22 → x 52.28%, y 23.99% -->
             <div class="absolute pointer-events-none" style="left: 52.28%; top: 23.99%; opacity: 0;" id="pin-5">
               <div class="ping-ring absolute w-8 h-8 border-2 border-[#22ff55] rounded-full" style="left: 50%; top: 50%;"></div>
               <div class="pin-pop absolute" style="transform-origin: bottom center;">
-                <svg width="26" height="34" viewBox="0 0 24 32" fill="none">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/>
-                  <circle cx="12" cy="12" r="5" fill="#0a0a12"/>
-                </svg>
+                <svg width="26" height="34" viewBox="0 0 24 32" fill="none"><path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="#0a0a12"/></svg>
               </div>
               <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[8px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">SWITZERLAND 🇨🇭</div>
             </div>
-
-            <!-- SLOVENIA: lat 46.15, lng 14.99 → x 54.16%, y 24.36% -->
             <div class="absolute pointer-events-none" style="left: 54.16%; top: 24.36%; opacity: 0;" id="pin-6">
               <div class="ping-ring absolute w-8 h-8 border-2 border-[#22ff55] rounded-full" style="left: 50%; top: 50%;"></div>
               <div class="pin-pop absolute" style="transform-origin: bottom center;">
-                <svg width="26" height="34" viewBox="0 0 24 32" fill="none">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/>
-                  <circle cx="12" cy="12" r="5" fill="#0a0a12"/>
-                </svg>
+                <svg width="26" height="34" viewBox="0 0 24 32" fill="none"><path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="#0a0a12"/></svg>
               </div>
               <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[8px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">SLOVENIA 🇸🇮</div>
             </div>
-
-            <!-- JAPAN: lat 36.20, lng 138.25 → x 88.40%, y 29.89% -->
             <div class="absolute pointer-events-none" style="left: 88.40%; top: 29.89%; opacity: 0;" id="pin-7">
               <div class="ping-ring absolute w-8 h-8 border-2 border-[#22ff55] rounded-full" style="left: 50%; top: 50%;"></div>
               <div class="pin-pop absolute" style="transform-origin: bottom center;">
-                <svg width="26" height="34" viewBox="0 0 24 32" fill="none">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/>
-                  <circle cx="12" cy="12" r="5" fill="#0a0a12"/>
-                </svg>
+                <svg width="26" height="34" viewBox="0 0 24 32" fill="none"><path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="#0a0a12"/></svg>
               </div>
               <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[8px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">JAPAN 🇯🇵</div>
             </div>
-
           </div>
         </div>
 
-        <!-- Riepilogo paesi -->
         <div class="grid grid-cols-4 gap-2 mt-2 mb-2">
-          <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-zinc-950/90 border border-[#22ff55]/40 opacity-0" id="summary-0">
-            <span class="text-sm">🇨🇦</span><span class="text-[8px] font-black text-white uppercase tracking-tight">CANADA</span>
-          </div>
-          <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-zinc-950/90 border border-[#22ff55]/40 opacity-0" id="summary-1">
-            <span class="text-sm">🇺🇸</span><span class="text-[8px] font-black text-white uppercase tracking-tight">USA</span>
-          </div>
-          <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-zinc-950/90 border border-[#22ff55]/40 opacity-0" id="summary-2">
-            <span class="text-sm">🇮🇪</span><span class="text-[8px] font-black text-white uppercase tracking-tight">IRELAND</span>
-          </div>
-          <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-zinc-950/90 border border-[#22ff55]/40 opacity-0" id="summary-3">
-            <span class="text-sm">🇬🇧</span><span class="text-[8px] font-black text-white uppercase tracking-tight">UK</span>
-          </div>
-          <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-zinc-950/90 border border-[#22ff55]/40 opacity-0" id="summary-4">
-            <span class="text-sm">🇫🇷</span><span class="text-[8px] font-black text-white uppercase tracking-tight">FRANCE</span>
-          </div>
-          <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-zinc-950/90 border border-[#22ff55]/40 opacity-0" id="summary-5">
-            <span class="text-sm">🇨🇭</span><span class="text-[8px] font-black text-white uppercase tracking-tight">SWITZERLAND</span>
-          </div>
-          <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-zinc-950/90 border border-[#22ff55]/40 opacity-0" id="summary-6">
-            <span class="text-sm">🇸🇮</span><span class="text-[8px] font-black text-white uppercase tracking-tight">SLOVENIA</span>
-          </div>
-          <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-zinc-950/90 border border-[#22ff55]/40 opacity-0" id="summary-7">
-            <span class="text-sm">🇯🇵</span><span class="text-[8px] font-black text-white uppercase tracking-tight">JAPAN</span>
-          </div>
+          <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-zinc-950/90 border border-[#22ff55]/40 opacity-0" id="summary-0"><span class="text-sm">🇨🇦</span><span class="text-[8px] font-black text-white uppercase tracking-tight">CANADA</span></div>
+          <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-zinc-950/90 border border-[#22ff55]/40 opacity-0" id="summary-1"><span class="text-sm">🇺🇸</span><span class="text-[8px] font-black text-white uppercase tracking-tight">USA</span></div>
+          <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-zinc-950/90 border border-[#22ff55]/40 opacity-0" id="summary-2"><span class="text-sm">🇮🇪</span><span class="text-[8px] font-black text-white uppercase tracking-tight">IRELAND</span></div>
+          <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-zinc-950/90 border border-[#22ff55]/40 opacity-0" id="summary-3"><span class="text-sm">🇬🇧</span><span class="text-[8px] font-black text-white uppercase tracking-tight">UK</span></div>
+          <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-zinc-950/90 border border-[#22ff55]/40 opacity-0" id="summary-4"><span class="text-sm">🇫🇷</span><span class="text-[8px] font-black text-white uppercase tracking-tight">FRANCE</span></div>
+          <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-zinc-950/90 border border-[#22ff55]/40 opacity-0" id="summary-5"><span class="text-sm">🇨🇭</span><span class="text-[8px] font-black text-white uppercase tracking-tight">SWITZERLAND</span></div>
+          <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-zinc-950/90 border border-[#22ff55]/40 opacity-0" id="summary-6"><span class="text-sm">🇸🇮</span><span class="text-[8px] font-black text-white uppercase tracking-tight">SLOVENIA</span></div>
+          <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-zinc-950/90 border border-[#22ff55]/40 opacity-0" id="summary-7"><span class="text-sm">🇯🇵</span><span class="text-[8px] font-black text-white uppercase tracking-tight">JAPAN</span></div>
         </div>
 
         <div class="text-center mt-1">
@@ -643,7 +555,6 @@
         <svg class="absolute top-0 left-1/3 w-32 h-16 opacity-60 wrapped-orb" viewBox="0 0 100 50" fill="none">
           <path d="M5,25 Q20,5 50,15 Q80,25 95,15 Q85,40 50,35 Q20,30 5,25 Z" fill="#8b5cf6"/>
         </svg>
-
         <svg class="absolute -bottom-16 -right-16 w-48 h-48 opacity-40 wrapped-ring" viewBox="0 0 100 100" fill="none">
           <circle cx="50" cy="50" r="42" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="4 6"/>
           <circle cx="50" cy="50" r="32" stroke="#22ff55" stroke-width="1" stroke-dasharray="2 8"/>
@@ -673,22 +584,13 @@
               THANKS TO ALL OUR <span class="text-[#22ff55]">CUSTOMERS</span><br/>
               FOR TRUSTING US EVERY DAY.
             </p>
-            <p class="mt-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.15em] text-white/80">
-              SEE YOU NEXT YEAR AT
-            </p>
-            <p class="mt-1 text-2xl sm:text-3xl font-black uppercase tracking-tight text-[#8b5cf6] drop-shadow-[0_0_16px_rgba(139,92,246,0.7)]">
-              THE GRIND!
-            </p>
+            <p class="mt-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.15em] text-white/80">SEE YOU NEXT YEAR AT</p>
+            <p class="mt-1 text-2xl sm:text-3xl font-black uppercase tracking-tight text-[#8b5cf6] drop-shadow-[0_0_16px_rgba(139,92,246,0.7)]">THE GRIND!</p>
           </div>
-          
-          <button onclick="replayAll()" class="ui-chrome mt-2 px-4 py-1.5 rounded-full bg-[#22ff55] text-black text-[10px] font-black uppercase tracking-wider hover:brightness-110 transition">↻ Replay</button>
         </div>
       </div>
     </section>
 
-    <div class="ui-chrome absolute bottom-2 left-0 right-0 z-30 flex items-center justify-center pointer-events-none">
-      <span id="slide-counter-pill" class="px-2.5 py-0.5 rounded-full bg-black/60 text-[10px] font-bold tracking-widest text-white/50">1 / 6</span>
-    </div>
   </div>
 
   <!-- ============ MEDIA DRAWER ============ -->
@@ -702,58 +604,44 @@
         <button onclick="closeMediaDrawer()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold">✕</button>
       </div>
 
-      <div class="flex border-b border-white/10 px-5 pt-2 gap-4 text-xs font-extrabold uppercase tracking-wider">
-        <button id="tab-btn-works" onclick="switchDrawerTab('works')" class="pb-2.5 border-b-2 border-[#22ff55] text-[#22ff55]">Lavori</button>
-        <button id="tab-btn-slots" onclick="switchDrawerTab('slots')" class="pb-2.5 border-b-2 border-transparent text-white/50 hover:text-white">Info</button>
-      </div>
-
       <div class="flex-1 overflow-y-auto p-5 space-y-5">
-        <div id="drawer-tab-works" class="space-y-4">
-          <div class="p-4 rounded-2xl bg-zinc-900/90 border border-white/10 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold uppercase text-white">1. Carica Screenshot / Foto Lavori</span>
-              <span id="drawer-works-count" class="text-xs font-bold text-[#22ff55]">0 foto caricate</span>
-            </div>
-            <label class="w-full py-3 rounded-xl bg-[#22ff55] text-black text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer hover:brightness-110 transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-              <span>Aggiungi Foto (anche 20+ insieme)</span>
-              <input type="file" accept="image/*" multiple class="hidden" onchange="handleBatchWorkUpload(event)" />
-            </label>
+        <div class="p-4 rounded-2xl bg-zinc-900/90 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase text-white">1. Carica Screenshot / Foto Lavori</span>
+            <span id="drawer-works-count" class="text-xs font-bold text-[#22ff55]">0 foto caricate</span>
           </div>
-
-          <div class="p-4 rounded-2xl bg-zinc-900/90 border border-white/10 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold uppercase text-white">2. Ritaglio Interfaccia Instagram</span>
-              <button onclick="resetCropSliders()" class="text-[10px] font-bold text-[#a78bfa] hover:underline">Preset iPhone IG</button>
-            </div>
-            <p class="text-[11px] text-white/60 leading-relaxed">Regola i margini per tagliare fuori header e commenti degli screenshot IG:</p>
-            <div class="space-y-2.5 pt-1">
-              <div>
-                <div class="flex justify-between text-[11px] font-semibold mb-1"><span class="text-white/80">Taglio Alto</span><span id="crop-top-val" class="text-[#22ff55] font-bold">19%</span></div>
-                <input id="crop-top-slider" type="range" min="0" max="35" value="19" oninput="updateCropPreview()" class="w-full accent-[#22ff55]" />
-              </div>
-              <div>
-                <div class="flex justify-between text-[11px] font-semibold mb-1"><span class="text-white/80">Taglio Basso</span><span id="crop-bottom-val" class="text-[#22ff55] font-bold">20%</span></div>
-                <input id="crop-bottom-slider" type="range" min="0" max="35" value="20" oninput="updateCropPreview()" class="w-full accent-[#22ff55]" />
-              </div>
-            </div>
-            <button onclick="reapplyCropToAllWorks()" class="w-full py-2.5 rounded-xl bg-[#8b5cf6] text-white text-xs font-extrabold uppercase tracking-wider hover:brightness-110 transition">Applica Ritaglio a Tutte le Foto</button>
-          </div>
-
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold uppercase text-white">Anteprima Foto</span>
-              <button onclick="clearAllWorks()" class="text-[11px] font-bold text-red-400 hover:underline">Svuota Tutto</button>
-            </div>
-            <div id="drawer-works-grid" class="grid grid-cols-4 gap-2"></div>
-          </div>
+          <label class="w-full py-3 rounded-xl bg-[#22ff55] text-black text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer hover:brightness-110 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <span>Aggiungi Foto (anche 20+ insieme)</span>
+            <input type="file" accept="image/*" multiple class="hidden" onchange="handleBatchWorkUpload(event)" />
+          </label>
         </div>
 
-        <div id="drawer-tab-slots" class="hidden space-y-3">
-          <div class="p-3.5 rounded-2xl bg-zinc-900 border border-white/10 text-center">
-            <p class="text-xs font-extrabold uppercase text-white">Assets di base</p>
-            <p class="text-[11px] text-white/50 mt-1">Le foto per le slide (studio, crew, finale) sono già inserite nel codice. Se vuoi modificarle, sostituisci i file <code>.png</code> e <code>.jpg</code> nella cartella.</p>
+        <div class="p-4 rounded-2xl bg-zinc-900/90 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase text-white">2. Ritaglio Interfaccia Instagram</span>
+            <button onclick="resetCropSliders()" class="text-[10px] font-bold text-[#a78bfa] hover:underline">Preset iPhone IG</button>
           </div>
+          <p class="text-[11px] text-white/60 leading-relaxed">Regola i margini per tagliare fuori header e commenti degli screenshot IG:</p>
+          <div class="space-y-2.5 pt-1">
+            <div>
+              <div class="flex justify-between text-[11px] font-semibold mb-1"><span class="text-white/80">Taglio Alto</span><span id="crop-top-val" class="text-[#22ff55] font-bold">19%</span></div>
+              <input id="crop-top-slider" type="range" min="0" max="35" value="19" oninput="updateCropPreview()" class="w-full accent-[#22ff55]" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] font-semibold mb-1"><span class="text-white/80">Taglio Basso</span><span id="crop-bottom-val" class="text-[#22ff55] font-bold">20%</span></div>
+              <input id="crop-bottom-slider" type="range" min="0" max="35" value="20" oninput="updateCropPreview()" class="w-full accent-[#22ff55]" />
+            </div>
+          </div>
+          <button onclick="reapplyCropToAllWorks()" class="w-full py-2.5 rounded-xl bg-[#8b5cf6] text-white text-xs font-extrabold uppercase tracking-wider hover:brightness-110 transition">Applica Ritaglio a Tutte le Foto</button>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase text-white">Anteprima Foto</span>
+            <button onclick="clearAllWorks()" class="text-[11px] font-bold text-red-400 hover:underline">Svuota Tutto</button>
+          </div>
+          <div id="drawer-works-grid" class="grid grid-cols-4 gap-2"></div>
         </div>
       </div>
 
@@ -761,15 +649,6 @@
         <button onclick="closeMediaDrawer()" class="px-5 py-2.5 rounded-full bg-[#22ff55] text-black text-xs font-black uppercase tracking-wider">Fatto</button>
       </div>
     </div>
-  </div>
-
-  <!-- ============ EXPORT OVERLAY ============ -->
-  <div id="export-overlay">
-    <div class="spinner"></div>
-    <div class="text-lg font-black uppercase tracking-wide text-white">Esportazione MP4</div>
-    <div class="status" id="export-status">Inizializzazione encoder...</div>
-    <div class="bar"><div id="export-progress"></div></div>
-    <div class="status text-[11px] text-white/50" id="export-hint">Non chiudere questa finestra</div>
   </div>
 
   <script>
@@ -1072,10 +951,9 @@
     }
 
     // =========================================================================
-    // MAP ANIMATION (2D con pin reali)
+    // MAP ANIMATION
     // =========================================================================
     function playMapAnimation() {
-      // Reset
       for (let i = 0; i < 8; i++) {
         const pin = document.getElementById(`pin-${i}`);
         const summary = document.getElementById(`summary-${i}`);
@@ -1098,7 +976,6 @@
       mapAnimationTimeouts.forEach(t => clearTimeout(t));
       mapAnimationTimeouts = [];
 
-      // Anima i pin in sequenza (500ms tra uno e l'altro)
       for (let i = 0; i < 8; i++) {
         const t = setTimeout(() => {
           const pin = document.getElementById(`pin-${i}`);
@@ -1110,7 +987,6 @@
             const labelEl = pin.querySelector('.label-pop');
             const ringEl = pin.querySelector('.ping-ring');
             
-            // Trigger reflow per riavviare l'animazione
             if (pinEl) {
               void pinEl.offsetWidth;
               pinEl.style.animation = 'popPin 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards';
@@ -1163,7 +1039,7 @@
       container.innerHTML = '';
       for (let i = 0; i < TOTAL_SLIDES; i++) {
         const track = document.createElement('div');
-        track.className = 'flex-1 h-1 rounded-full bg-white/25 overflow-hidden cursor-pointer';
+        track.className = 'flex-1 h-1 rounded-full bg-white/25 overflow-hidden cursor-pointer ui-chrome';
         track.onclick = () => goToSlide(i);
         const fill = document.createElement('div');
         fill.id = `prog-fill-${i}`;
@@ -1182,8 +1058,6 @@
 
       if (isPaused) {
         isPaused = false;
-        const icon = document.getElementById('pause-icon');
-        if (icon) icon.textContent = '❚❚';
       }
 
       document.querySelectorAll('.slide').forEach((sec, idx) => {
@@ -1196,9 +1070,6 @@
         if (i < currentSlide) fill.style.width = '100%';
         else fill.style.width = '0%';
       }
-
-      const pill = document.getElementById('slide-counter-pill');
-      if (pill) pill.textContent = `${currentSlide + 1} / ${TOTAL_SLIDES}`;
 
       if (currentSlide === 1) {
         resetPackAnimation();
@@ -1225,8 +1096,6 @@
       } else {
         stopMapAnimation();
       }
-
-      document.body.classList.remove('clean-record-mode');
     }
 
     function nextSlide() { if (currentSlide < TOTAL_SLIDES - 1) goToSlide(currentSlide + 1); }
@@ -1242,13 +1111,10 @@
     function setPaused(paused) {
       if (isPaused === paused) return;
       isPaused = paused;
-      const icon = document.getElementById('pause-icon');
       if (isPaused) {
         elapsedBeforePause += performance.now() - slideStartTime;
-        if (icon) icon.textContent = '▶';
       } else {
         slideStartTime = performance.now();
-        if (icon) icon.textContent = '❚❚';
       }
     }
 
@@ -1278,7 +1144,6 @@
     function openMediaDrawer(tab = 'works') {
       setPaused(true);
       document.getElementById('media-drawer').classList.remove('hidden');
-      switchDrawerTab(tab);
     }
 
     function closeMediaDrawer() {
@@ -1288,198 +1153,15 @@
       slideStartTime = performance.now();
     }
 
-    function switchDrawerTab(tab) {
-      const isWorks = tab === 'works';
-      document.getElementById('drawer-tab-works').classList.toggle('hidden', !isWorks);
-      document.getElementById('drawer-tab-slots').classList.toggle('hidden', isWorks);
-      const btnWorks = document.getElementById('tab-btn-works');
-      const btnSlots = document.getElementById('tab-btn-slots');
-      btnWorks.className = isWorks
-        ? 'pb-2.5 border-b-2 border-[#22ff55] text-[#22ff55]'
-        : 'pb-2.5 border-b-2 border-transparent text-white/50 hover:text-white';
-      btnSlots.className = !isWorks
-        ? 'pb-2.5 border-b-2 border-[#22ff55] text-[#22ff55]'
-        : 'pb-2.5 border-b-2 border-transparent text-white/50 hover:text-white';
-    }
-
     // =========================================================================
-    // EXPORT VIDEO
+    // CLEAN MODE (Registra)
     // =========================================================================
-    const EXPORT_W = 1080;
-    const EXPORT_H = 1920;
-    const EXPORT_FPS = 30;
-    const FRAME_DURATION_US = 1000000 / EXPORT_FPS;
-
-    function showExportOverlay(msg) {
-      document.getElementById('export-overlay').classList.add('visible');
-      if (msg) document.getElementById('export-status').textContent = msg;
-    }
-    function hideExportOverlay() {
-      document.getElementById('export-overlay').classList.remove('visible');
-    }
-    function setExportProgress(pct) {
-      const bar = document.getElementById('export-progress');
-      if (bar) bar.style.width = `${Math.min(100, pct)}%`;
-    }
-
-    async function captureCurrentSlideToCanvas(frameEl) {
-      const rect = frameEl.getBoundingClientRect();
-      const canvas = await html2canvas(frameEl, {
-        backgroundColor: '#09090b',
-        width: rect.width,
-        height: rect.height,
-        scale: EXPORT_W / rect.width,
-        useCORS: true,
-        logging: false,
-        imageTimeout: 2000,
-        ignoreElements: (element) => {
-          return element.classList && element.classList.contains('ui-chrome');
-        }
-      });
-      return canvas;
-    }
-
-    function waitForPaint() {
-      return new Promise(resolve => {
-        requestAnimationFrame(() => requestAnimationFrame(resolve));
-      });
-    }
-
-    async function exportVideo() {
-      const frame = document.getElementById('story-frame');
-      if (!frame) return;
-
-      if (typeof VideoEncoder === 'undefined') {
-        alert('Il tuo browser non supporta WebCodecs. Usa Chrome 94+ o Safari 16.4+ per esportare in MP4.');
-        return;
+    function toggleCleanMode() {
+      document.body.classList.toggle('clean-record-mode');
+      if (document.body.classList.contains('clean-record-mode')) {
+        // Riavvia da slide 1 per iniziare la registrazione
+        replayAll();
       }
-
-      setPaused(true);
-      resetPackAnimation();
-      stopMapAnimation();
-
-      showExportOverlay('Inizializzazione encoder MP4...');
-      setExportProgress(0);
-
-      const muxer = new Mp4Muxer.Muxer({
-        target: new Mp4Muxer.ArrayBufferTarget(),
-        video: {
-          codec: 'avc',
-          width: EXPORT_W,
-          height: EXPORT_H
-        },
-        fastStart: 'in-memory'
-      });
-
-      let encoderError = null;
-      const encoder = new VideoEncoder({
-        output: (chunk, meta) => {
-          muxer.addVideoChunk(chunk, meta);
-        },
-        error: (e) => {
-          encoderError = e;
-          console.error('VideoEncoder error:', e);
-        }
-      });
-
-      const codecCandidates = ['avc1.42E01E', 'avc1.4D401E', 'avc1.64001E'];
-      let configured = false;
-      for (const codec of codecCandidates) {
-        try {
-          encoder.configure({
-            codec: codec,
-            width: EXPORT_W,
-            height: EXPORT_H,
-            bitrate: 6_000_000,
-            framerate: EXPORT_FPS,
-            format: 'I420'
-          });
-          configured = true;
-          break;
-        } catch (e) {
-          console.warn(`Codec ${codec} non supportato:`, e);
-        }
-      }
-
-      if (!configured) {
-        alert('Impossibile configurare l\'encoder H.264. Il browser non supporta la codifica MP4.');
-        hideExportOverlay();
-        setPaused(false);
-        return;
-      }
-
-      const totalDurationMs = SLIDE_DURATIONS.reduce((a, b) => a + b, 0) + 1000;
-      const totalFrames = Math.floor((totalDurationMs / 1000) * EXPORT_FPS);
-
-      showExportOverlay('Cattura frame in corso...');
-
-      goToSlide(0);
-      await waitForPaint();
-      await new Promise(r => setTimeout(r, 200));
-
-      let lastSlideChangeTime = performance.now();
-      let slideElapsed = 0;
-
-      for (let f = 0; f < totalFrames; f++) {
-        if (encoderError) break;
-
-        const timestamp = Math.floor(f * FRAME_DURATION_US);
-
-        try {
-          const renderedCanvas = await captureCurrentSlideToCanvas(frame);
-          
-          const videoFrame = new VideoFrame(renderedCanvas, {
-            timestamp: timestamp,
-            duration: Math.floor(FRAME_DURATION_US),
-            format: 'I420'
-          });
-
-          encoder.encode(videoFrame, { keyFrame: f % 30 === 0 });
-          videoFrame.close();
-        } catch (e) {
-          console.warn('Frame capture error:', e);
-        }
-
-        const pct = Math.round((f / totalFrames) * 100);
-        setExportProgress(pct);
-        document.getElementById('export-status').textContent =
-          `Codifica frame ${f + 1} / ${totalFrames} (${pct}%)`;
-
-        const now = performance.now();
-        const realElapsed = now - lastSlideChangeTime;
-        slideElapsed += realElapsed;
-        lastSlideChangeTime = now;
-
-        if (slideElapsed >= SLIDE_DURATIONS[currentSlide] && currentSlide < TOTAL_SLIDES - 1) {
-          const overflow = slideElapsed - SLIDE_DURATIONS[currentSlide];
-          slideElapsed = overflow;
-          goToSlide(currentSlide + 1);
-          await waitForPaint();
-        }
-
-        await new Promise(r => setTimeout(r, 1000 / EXPORT_FPS / 2));
-      }
-
-      document.getElementById('export-status').textContent = 'Finalizzazione MP4...';
-      await encoder.flush();
-      muxer.finalize();
-
-      const { buffer } = muxer.target;
-      const blob = new Blob([buffer], { type: 'video/mp4' });
-      const url = URL.createObjectURL(blob);
-
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `TheGrind_2YearsWrapped_${Date.now()}.mp4`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-
-      setTimeout(() => {
-        URL.revokeObjectURL(url);
-        hideExportOverlay();
-        setPaused(true);
-      }, 1500);
     }
 
     // =========================================================================
@@ -1487,9 +1169,8 @@
     // =========================================================================
     document.getElementById('tap-next').addEventListener('click', nextSlide);
     document.getElementById('tap-prev').addEventListener('click', prevSlide);
-    document.getElementById('btn-pause-toggle').addEventListener('click', () => setPaused(!isPaused));
     document.getElementById('btn-open-media').addEventListener('click', () => openMediaDrawer('works'));
-    document.getElementById('btn-export-video').addEventListener('click', exportVideo);
+    document.getElementById('btn-clean-mode').addEventListener('click', toggleCleanMode);
 
     document.addEventListener('keydown', (e) => {
       if (!document.getElementById('media-drawer').classList.contains('hidden')) {
@@ -1499,7 +1180,25 @@
       if (e.key === 'ArrowRight') nextSlide();
       else if (e.key === 'ArrowLeft') prevSlide();
       else if (e.key === ' ') { e.preventDefault(); setPaused(!isPaused); }
-      else if (e.key === 'Escape') document.body.classList.remove('clean-record-mode');
+      else if (e.key === 'Escape') {
+        document.body.classList.remove('clean-record-mode');
+      }
+    });
+
+    // Doppio tap per uscire dalla modalità Registra
+    let lastTap = 0;
+    document.getElementById('story-frame').addEventListener('touchstart', (e) => {
+      if (!document.body.classList.contains('clean-record-mode')) return;
+      const now = Date.now();
+      if (now - lastTap < 400) {
+        document.body.classList.remove('clean-record-mode');
+      }
+      lastTap = now;
+    });
+    document.getElementById('story-frame').addEventListener('dblclick', () => {
+      if (document.body.classList.contains('clean-record-mode')) {
+        document.body.classList.remove('clean-record-mode');
+      }
     });
 
     // =========================================================================
@@ -1523,7 +1222,5 @@
       slideStartTime = performance.now();
     });
   </script>
-
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 </body>
 </html>
