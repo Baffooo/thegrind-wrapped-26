@@ -223,7 +223,7 @@
 
   <div id="story-frame" class="select-none">
 
-    <div id="progress-container" class="absolute top-0 left-0 right-0 z-40 flex gap-1.5 px-3 pt-3 pb-2 bg-gradient-to-b from-black/80 to-transparent"></div>
+    <div id="progress-container" class="absolute top-0 left-0 right-0 z-40 flex gap-1.5 px-3 pt-3 pb-2 bg-gradient-to-b from-black/80 to-transparent ui-chrome"></div>
 
     <div class="ui-chrome absolute top-7 right-3 z-40 flex items-center gap-1.5 flex-wrap justify-end">
       <button id="btn-pause-toggle" title="Pausa / Riprendi" class="px-2.5 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-white/90 hover:border-[#22ff55] transition flex items-center gap-1">
@@ -378,9 +378,8 @@
       </div>
     </section>
 
-    <!-- ============ SLIDE 4 — SEMINARS (ornamentata) ============ -->
+    <!-- ============ SLIDE 4 — SEMINARS ============ -->
     <section class="slide bg-[#09090b]" data-slide="3">
-      <!-- Sfondo e ornamenti di riempimento -->
       <div class="absolute inset-0 grid-bg opacity-70 pointer-events-none"></div>
       <div class="absolute inset-0 halftone-purple opacity-50 pointer-events-none"></div>
       
@@ -404,7 +403,6 @@
         </div>
 
         <div class="flex flex-col gap-6 my-auto relative">
-          <!-- Linea decorativa verticale che unisce le card -->
           <div class="absolute left-1/2 top-10 bottom-10 w-0.5 bg-gradient-to-b from-transparent via-white/20 to-transparent -translate-x-1/2 pointer-events-none z-0"></div>
 
           <div class="relative rounded-3xl bg-zinc-950/95 border-2 border-[#22ff55] p-6 shadow-[6px_6px_0px_#8b5cf6] z-10">
@@ -860,7 +858,7 @@
     }
 
     // =========================================================================
-    // NUMBER ANIMATION (Rallentata per la slide 4)
+    // NUMBER ANIMATION
     // =========================================================================
     function animateNumber(el, target, durationMs = 950) {
       if (!el) return;
@@ -942,7 +940,7 @@
     }
 
     // =========================================================================
-    // MAP FLAGS ANIMATION (Velocizzata)
+    // MAP FLAGS ANIMATION
     // =========================================================================
     function playMapAnimation() {
       const flags = document.querySelectorAll('[id^="flag-"]');
@@ -952,7 +950,6 @@
       mapAnimationTimeouts = [];
 
       flags.forEach((flag, index) => {
-        // Velocizzato: 200ms di distanza tra una bandiera e l'altra (era 400ms)
         const delay = index * 200 + 100; 
         const t = setTimeout(() => {
           flag.classList.add('flag-pop');
@@ -1030,7 +1027,6 @@
       }
 
       if (currentSlide === 3) {
-        // Rallentato: da 700ms a 1800ms
         animateNumber(document.getElementById('counter-group-sem'), 8, 1800);
         animateNumber(document.getElementById('counter-one-sem'), 6, 1800);
       }
@@ -1118,7 +1114,7 @@
     }
 
     // =========================================================================
-    // EXPORT VIDEO
+    // EXPORT VIDEO (FIX MP4 + FIX UI)
     // =========================================================================
     const EXPORT_W = 1080;
     const EXPORT_H = 1920;
@@ -1136,6 +1132,7 @@
       if (bar) bar.style.width = `${Math.min(100, pct)}%`;
     }
 
+    // Cattura frame con html2canvas, ESCLUDENDO tutti gli elementi .ui-chrome
     async function captureFrameToCanvas(frameEl) {
       if (typeof html2canvas === 'undefined') throw new Error('html2canvas non caricato');
       const rect = frameEl.getBoundingClientRect();
@@ -1144,6 +1141,10 @@
         width: rect.width, height: rect.height,
         scale: EXPORT_W / rect.width,
         useCORS: true, logging: false, imageTimeout: 2000,
+        // FIX FONDAMENTALE: ignora qualsiasi elemento con classe ui-chrome
+        ignoreElements: (element) => {
+          return element.classList && element.classList.contains('ui-chrome');
+        }
       });
     }
 
@@ -1156,6 +1157,8 @@
       goToSlide(0);
       showExportOverlay('Preparazione registrazione...');
       setExportProgress(0);
+      
+      // Doppia sicurezza: nascondi anche via CSS
       document.body.classList.add('clean-record-mode');
       await new Promise(r => setTimeout(r, 300));
 
@@ -1168,16 +1171,37 @@
 
       const stream = outCanvas.captureStream(EXPORT_FPS);
 
-      let mime = 'video/webm;codecs=vp9';
-      if (MediaRecorder.isTypeSupported('video/mp4;codecs=avc1')) mime = 'video/mp4;codecs=avc1';
-      else if (MediaRecorder.isTypeSupported('video/mp4')) mime = 'video/mp4';
-      else if (!MediaRecorder.isTypeSupported('video/webm;codecs=vp9')) mime = 'video/webm';
+      // FIX FORMATO: prova prima MP4 (H.264 + AAC) che è il formato nativo per iOS/Instagram
+      const supportedMimes = [
+        'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+        'video/mp4;codecs=avc1',
+        'video/mp4',
+        'video/webm;codecs=vp9',
+        'video/webm;codecs=vp8',
+        'video/webm'
+      ];
+      
+      let selectedMime = '';
+      for (const m of supportedMimes) {
+        if (MediaRecorder.isTypeSupported(m)) {
+          selectedMime = m;
+          break;
+        }
+      }
+      
+      console.log('MIME selezionato per export:', selectedMime);
 
       let recorder;
       try {
-        recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 8_000_000 });
+        // FIX: usa mimeType (corretto), non mime
+        recorder = new MediaRecorder(stream, { 
+          mimeType: selectedMime,
+          videoBitsPerSecond: 8_000_000 // 8 Mbps per qualità IG
+        });
       } catch (err) {
+        console.error('Errore MediaRecorder, fallback:', err);
         recorder = new MediaRecorder(stream);
+        selectedMime = recorder.mimeType || 'video/webm';
       }
 
       const chunks = [];
@@ -1236,7 +1260,7 @@
       document.getElementById('export-status').textContent = 'Finalizzazione file...';
       setExportProgress(100);
 
-      const finalMime = recorder.mimeType || mime;
+      const finalMime = recorder.mimeType || selectedMime;
       const finalExt = finalMime.includes('mp4') ? 'mp4' : 'webm';
       const blob = new Blob(chunks, { type: finalMime });
       const url = URL.createObjectURL(blob);
@@ -1255,9 +1279,10 @@
         setPaused(true);
       }, 1200);
 
+      // Avvisa solo se NON è MP4
       if (finalExt !== 'mp4') {
         setTimeout(() => {
-          alert('Esportato in WebM. Instagram richiede MP4: converti con CloudConvert o ffmpeg.');
+          alert('Il tuo browser non supporta la registrazione diretta in MP4. Il file è stato salvato in WebM.\n\nPer Instagram: converti il file con CloudConvert o ffmpeg, oppure prova l\'export da Chrome/Safari aggiornati.');
         }, 800);
       }
     }
