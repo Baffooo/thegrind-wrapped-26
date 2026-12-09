@@ -227,18 +227,7 @@
     ::-webkit-scrollbar-track { background: #0d0d11; }
     ::-webkit-scrollbar-thumb { background: #2e2e38; border-radius: 999px; }
 
-    #globe-canvas {
-      width: 100%; height: 100%; display: block;
-    }
-    
-    /* Effetto ping sulla bandiera */
-    @keyframes pingRing {
-      0% { transform: scale(0.2); opacity: 1; border-width: 4px; }
-      100% { transform: scale(2.5); opacity: 0; border-width: 1px; }
-    }
-    .ping-ring {
-      animation: pingRing 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
+    #globe-canvas { width: 100%; height: 100%; display: block; }
   </style>
 </head>
 <body>
@@ -680,12 +669,12 @@
     // Three.js globe
     let globeScene, globeCamera, globeRenderer, globeGroup, globeAnimationId;
     let globeFlags = [];
+    let globeSphereRef = null;
     let globeCurrentRotation = { x: 0, y: 0 };
     let globeTargetRotation = { x: 0, y: 0 };
-    let globeIntroRotation = 0;
     let globeIsAnimating = false;
-    let globeAnimationProgress = 0;
-    let globeStartTime = 0;
+    let globeAutoRotate = false;
+    let globeAutoRotateSpeed = 0.0005;
 
     const DB_NAME = 'TheGrindWrappedDB_v1';
     const STORE_NAME = 'mediaStore';
@@ -978,10 +967,10 @@
     }
 
     // =========================================================================
-    // THREE.JS REAL GLOBE WITH EARTH TEXTURE
+    // THREE.JS REAL GLOBE — FIX MATEMATICA
     // =========================================================================
     
-    // Funzione per convertire lat/lng in coordinate sulla sfera
+    // Converte lat/lng in coordinate 3D sulla sfera (allineate con la texture equirettangolare)
     function latLngToVector3(lat, lng, radius) {
       const phi = (90 - lat) * (Math.PI / 180);
       const theta = (lng + 180) * (Math.PI / 180);
@@ -991,14 +980,20 @@
       return new THREE.Vector3(x, y, z);
     }
 
-    // Calcola la rotazione necessaria per centrare un paese
+    // Calcola la rotazione del globo per portare il punto (lat,lng) 
+    // ESATTAMENTE davanti alla camera (che guarda da +Z verso -Z)
+    // In Three.js la camera è su z positivo e guarda verso l'origine.
+    // Un punto è frontale quando la sua posizione ruotata ha x=0, y=0, z>0.
     function getRotationForCountry(country) {
-      const phi = (90 - country.lat) * (Math.PI / 180);
-      const theta = (country.lng + 180) * (Math.PI / 180);
-      // La rotazione Y per portare la longitudine al centro dello schermo
-      const rotY = -(Math.PI / 2) - theta;
-      // La rotazione X per inclinare verso la latitudine
-      const rotX = phi - (Math.PI / 2);
+      // Angolo di rotazione Y: porta la longitudine a 0 (fronte)
+      // theta = (lng + 180) * PI/180. Quando il globo è ruotato di -theta + PI/2,
+      // il punto si trova sul fronte.
+      const rotY = -((country.lng + 180) * Math.PI / 180) - Math.PI / 2;
+      
+      // Angolo di rotazione X: porta la latitudine a 0 (equatore al centro)
+      // phi = (90 - lat) * PI/180. Ruotando di (phi - PI/2) portiamo il punto all'equatore
+      const rotX = (country.lat * Math.PI / 180);
+      
       return { rotX, rotY };
     }
 
@@ -1025,22 +1020,22 @@
       globeGroup = new THREE.Group();
       globeScene.add(globeGroup);
 
-      // Sfera del mondo con texture NASA (caricata da CDN)
+      // Sfera del mondo con texture NASA
       const sphereGeo = new THREE.SphereGeometry(1, 64, 64);
       
-      // Texture della Terra (NASA Blue Marble via unpkg.com)
       const textureLoader = new THREE.TextureLoader();
       textureLoader.setCrossOrigin('anonymous');
       
-      // Usiamo una texture earth da CDN pubblico affidabile
       textureLoader.load(
         'https://unpkg.com/three-globe/example/img/earth-dark.jpg',
         (texture) => {
-          texture.colorSpace = THREE.SRGBColorSpace || THREE.sRGBEncoding;
+          if (THREE.SRGBColorSpace) texture.colorSpace = THREE.SRGBColorSpace;
+          else if (THREE.sRGBEncoding) texture.encoding = THREE.sRGBEncoding;
+          
           const sphereMat = new THREE.MeshPhongMaterial({
             map: texture,
-            shininess: 10,
-            specular: new THREE.Color(0x222222)
+            shininess: 5,
+            specular: new THREE.Color(0x111111)
           });
           const sphere = new THREE.Mesh(sphereGeo, sphereMat);
           globeGroup.add(sphere);
@@ -1049,7 +1044,6 @@
         undefined,
         (err) => {
           console.warn('Texture Earth non caricata, uso fallback', err);
-          // Fallback: sfera viola
           const sphereMat = new THREE.MeshPhongMaterial({
             color: 0x1e1b4b,
             shininess: 15,
@@ -1057,29 +1051,30 @@
           });
           const sphere = new THREE.Mesh(sphereGeo, sphereMat);
           globeGroup.add(sphere);
+          globeSphereRef = sphere;
         }
       );
 
       // Atmosfera
-      const atmoGeo = new THREE.SphereGeometry(1.15, 64, 64);
+      const atmoGeo = new THREE.SphereGeometry(1.08, 64, 64);
       const atmoMat = new THREE.MeshBasicMaterial({
         color: 0x8b5cf6,
         transparent: true,
-        opacity: 0.12,
+        opacity: 0.15,
         side: THREE.BackSide
       });
       const atmo = new THREE.Mesh(atmoGeo, atmoMat);
       globeGroup.add(atmo);
 
-      // Luci (necessarie per MeshPhongMaterial)
-      const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+      // Luci
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
       globeScene.add(ambientLight);
       
-      const directionalLight = new THREE.DirectionalLight(0xffffff, 1.2);
+      const directionalLight = new THREE.DirectionalLight(0xffffff, 1.1);
       directionalLight.position.set(5, 3, 5);
       globeScene.add(directionalLight);
       
-      const directionalLight2 = new THREE.DirectionalLight(0x8b5cf6, 0.5);
+      const directionalLight2 = new THREE.DirectionalLight(0x8b5cf6, 0.4);
       directionalLight2.position.set(-5, -3, 5);
       globeScene.add(directionalLight2);
 
@@ -1094,7 +1089,6 @@
         canvasFlag.height = 128;
         const ctx = canvasFlag.getContext('2d');
         
-        // Cerchio nero
         ctx.beginPath();
         ctx.arc(64, 64, 56, 0, Math.PI * 2);
         ctx.fillStyle = 'rgba(0,0,0,0.95)';
@@ -1103,7 +1097,6 @@
         ctx.lineWidth = 6;
         ctx.stroke();
         
-        // Emoji bandiera
         ctx.font = '64px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
@@ -1119,11 +1112,11 @@
         const sprite = new THREE.Sprite(spriteMat);
         sprite.position.copy(pos);
         sprite.scale.set(0.28, 0.28, 1);
-        sprite.userData = { country, index: idx, basePosition: pos.clone(), currentScale: 0 };
+        sprite.userData = { country, index: idx, basePosition: pos.clone(), currentScale: 0, targetOpacity: 0, targetScale: 0 };
         globeGroup.add(sprite);
         globeFlags.push(sprite);
 
-        // Perno (linea verticale dal globo alla bandierina)
+        // Perno
         const pinGeo = new THREE.BufferGeometry().setFromPoints([
           new THREE.Vector3(pos.x * 0.98, pos.y * 0.98, pos.z * 0.98),
           pos.clone().multiplyScalar(1.12)
@@ -1139,10 +1132,8 @@
         sprite.userData.pin = pin;
       });
 
-      // Start animation loop
       animateGlobe();
 
-      // Resize handler
       window.addEventListener('resize', () => {
         const w = container.clientWidth;
         const h = container.clientHeight;
@@ -1157,32 +1148,30 @@
       
       if (!globeGroup) return;
 
-      // Interpolazione fluida della rotazione
       if (globeIsAnimating) {
-        globeCurrentRotation.x += (globeTargetRotation.x - globeCurrentRotation.x) * 0.1;
-        globeCurrentRotation.y += (globeTargetRotation.y - globeCurrentRotation.y) * 0.1;
+        // Interpolazione fluida della rotazione
+        globeCurrentRotation.x += (globeTargetRotation.x - globeCurrentRotation.x) * 0.06;
+        globeCurrentRotation.y += (globeTargetRotation.y - globeCurrentRotation.y) * 0.06;
+      } else if (globeAutoRotate) {
+        globeCurrentRotation.y += globeAutoRotateSpeed;
       }
       
       globeGroup.rotation.x = globeCurrentRotation.x;
       globeGroup.rotation.y = globeCurrentRotation.y;
 
-      // Anima le bandiere
-      globeFlags.forEach((sprite, idx) => {
+      globeFlags.forEach((sprite) => {
         const target = sprite.userData.targetOpacity || 0;
         const current = sprite.material.opacity;
         sprite.material.opacity = current + (target - current) * 0.15;
         
-        // Scala pop
         const targetScale = sprite.userData.targetScale || 0;
         const currentScale = sprite.userData.currentScale || 0;
         sprite.userData.currentScale = currentScale + (targetScale - currentScale) * 0.18;
         const baseScale = 0.28;
         sprite.scale.set(baseScale * sprite.userData.currentScale, baseScale * sprite.userData.currentScale, 1);
 
-        // Anima pin
         if (sprite.userData.pin) {
-          const pinTarget = sprite.userData.targetOpacity || 0;
-          sprite.userData.pin.material.opacity = pinTarget * 0.6;
+          sprite.userData.pin.material.opacity = target * 0.6;
         }
       });
 
@@ -1190,7 +1179,6 @@
     }
 
     function animateGlobeFlags() {
-      // Reset
       globeFlags.forEach(s => {
         s.userData.targetOpacity = 0;
         s.userData.targetScale = 0;
@@ -1204,32 +1192,36 @@
       mapAnimationTimeouts.forEach(t => clearTimeout(t));
       mapAnimationTimeouts = [];
 
-      // Appare una bandiera alla volta, con camera che si posiziona sul paese
+      // Per ogni paese: ruota il globo per portarlo in fronte, poi mostra la bandiera
       globeFlags.forEach((sprite, idx) => {
-        const delay = idx * 1000 + 500;
+        const delay = idx * 1200 + 400;
         const t = setTimeout(() => {
           const country = COUNTRIES[idx];
-          
-          // Calcola rotazione target per centrare il paese
           const rot = getRotationForCountry(country);
           
-          // Aggiungi un offset di rotazione progressivo (globo gira un po' tra un paese e l'altro)
-          globeTargetRotation.x = rot.rotX;
-          globeTargetRotation.y = rot.rotY + (idx * 0.05);
-          globeIsAnimating = true;
+          // Se il target Y è molto distante dalla posizione corrente, 
+          // ruota nella direzione più breve (evita giri completi)
+          let targetY = rot.rotY;
+          let currentY = globeCurrentRotation.y;
+          while (targetY - currentY > Math.PI) targetY -= 2 * Math.PI;
+          while (targetY - currentY < -Math.PI) targetY += 2 * Math.PI;
           
-          // Dopo la rotazione (circa 600ms), mostra bandiera
+          globeTargetRotation.x = rot.rotX;
+          globeTargetRotation.y = targetY;
+          globeIsAnimating = true;
+          globeAutoRotate = false;
+          
+          // Dopo la rotazione, mostra la bandiera
           setTimeout(() => {
+            globeIsAnimating = false;
             sprite.userData.targetOpacity = 1;
             sprite.userData.targetScale = 1;
             
-            // Mostra label in primo piano
             const focusLabel = document.getElementById('globe-focus-label');
             document.getElementById('globe-focus-flag').textContent = country.flag;
             document.getElementById('globe-focus-name').textContent = country.name;
             focusLabel.style.opacity = '1';
             
-            // Mostra summary
             const summary = document.getElementById(`summary-${idx}`);
             if (summary) {
               summary.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
@@ -1257,6 +1249,7 @@
       const label = document.getElementById('globe-focus-label');
       if (label) label.style.opacity = '0';
       globeIsAnimating = false;
+      globeAutoRotate = false;
     }
 
     // =========================================================================
@@ -1327,14 +1320,17 @@
         if (!globeScene) {
           setTimeout(() => {
             initGlobe();
-            setTimeout(animateGlobeFlags, 500);
+            // Imposta rotazione iniziale che mostra l'Atlantico
+            globeCurrentRotation = { x: 0.4, y: -Math.PI / 2 };
+            globeTargetRotation = { x: 0.4, y: -Math.PI / 2 };
+            globeAutoRotate = true;
+            setTimeout(animateGlobeFlags, 600);
           }, 200);
         } else {
-          // Reset rotazione iniziale
-          globeCurrentRotation = { x: 0, y: 0 };
-          globeTargetRotation = { x: 0, y: 0 };
-          globeIsAnimating = true;
-          setTimeout(animateGlobeFlags, 500);
+          globeCurrentRotation = { x: 0.4, y: -Math.PI / 2 };
+          globeTargetRotation = { x: 0.4, y: -Math.PI / 2 };
+          globeAutoRotate = true;
+          setTimeout(animateGlobeFlags, 600);
         }
       } else {
         stopGlobeAnimation();
