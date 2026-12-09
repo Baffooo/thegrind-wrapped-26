@@ -95,13 +95,21 @@
       50% { transform: scale(1.15); opacity: 1; }
     }
     
+    /* Animazione Bandierine + Label Mappa */
     @keyframes popFlag {
       0%   { transform: scale(0) rotate(-20deg); opacity: 0; filter: brightness(3); }
       60%  { transform: scale(1.2) rotate(5deg); opacity: 1; filter: brightness(1.5); }
       100% { transform: scale(1) rotate(0deg); opacity: 1; filter: brightness(1); }
     }
+    @keyframes fadeUpLabel {
+      0%   { transform: translateY(8px); opacity: 0; filter: blur(2px); }
+      100% { transform: translateY(0); opacity: 1; filter: blur(0); }
+    }
     .flag-pop {
-      animation: popFlag 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      animation: popFlag 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    .label-pop {
+      animation: fadeUpLabel 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes packIntroWiggle {
@@ -431,7 +439,20 @@
 
     <!-- ============ SLIDE 5 — WORLD MAP ============ -->
     <section class="slide bg-[#09090b]" data-slide="4">
-      <div class="absolute inset-0 halftone-overlay opacity-60 pointer-events-none"></div>
+      <!-- Sfondo e ornamenti Wrapped -->
+      <div class="absolute inset-0 grid-bg opacity-70 pointer-events-none"></div>
+      <div class="absolute inset-0 halftone-overlay opacity-40 pointer-events-none"></div>
+      
+      <div class="absolute -right-12 top-16 w-48 h-48 rounded-full border-[12px] border-[#8b5cf6]/20 pointer-events-none wrapped-ring"></div>
+      <div class="absolute -left-16 bottom-24 w-56 h-56 rounded-full border-[16px] border-[#22ff55]/15 pointer-events-none wrapped-ring" style="animation-delay: 1s;"></div>
+
+      <svg class="absolute top-24 left-4 w-8 h-8 text-[#22ff55] opacity-50 wrapped-star" viewBox="0 0 40 40" fill="currentColor">
+        <path d="M20 0 L23 17 L40 20 L23 23 L20 40 L17 23 L0 20 L17 17 Z"/>
+      </svg>
+      <svg class="absolute bottom-20 right-6 w-10 h-10 text-[#8b5cf6] opacity-50 wrapped-star" viewBox="0 0 40 40" fill="currentColor" style="animation-delay: 1.8s;">
+        <path d="M20 0 L23 17 L40 20 L23 23 L20 40 L17 23 L0 20 L17 17 Z"/>
+      </svg>
+
       <div class="relative z-20 flex flex-col justify-between h-full pt-16 pb-10 px-6">
         <div class="text-center">
           <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-[#8b5cf6]">GLOBAL REACH</p>
@@ -476,14 +497,54 @@
               <circle cx="185" cy="68" r="3.5" fill="#ffffff"/>
             </svg>
 
-            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 15.5%; top: 28%;" id="flag-0">🇨🇦</div>
-            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 18%; top: 36%;" id="flag-1">🇺🇸</div>
-            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 44%; top: 23%;" id="flag-2">🇮🇪</div>
-            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 47%; top: 25%;" id="flag-3">🇬🇧</div>
-            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 49%; top: 30%;" id="flag-4">🇫🇷</div>
-            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 51.5%; top: 29%;" id="flag-5">🇨🇭</div>
-            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 54%; top: 32%;" id="flag-6">🇸🇮</div>
-            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 82%; top: 34%;" id="flag-7">🇯🇵</div>
+            <!-- Bandiere e Label -->
+            <!-- Canada -->
+            <div class="absolute flex flex-col items-center z-20 opacity-0" style="left: 15.5%; top: 28%;" id="marker-0">
+              <div class="w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)]" id="flag-0">🇨🇦</div>
+              <span class="text-[9px] font-black text-white bg-black/80 px-1 rounded uppercase tracking-tighter mt-1 whitespace-nowrap opacity-0" id="label-0">CANADA</span>
+            </div>
+            
+            <!-- USA -->
+            <div class="absolute flex flex-col items-center z-20 opacity-0" style="left: 18%; top: 36%;" id="marker-1">
+              <div class="w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)]" id="flag-1">🇺🇸</div>
+              <span class="text-[9px] font-black text-white bg-black/80 px-1 rounded uppercase tracking-tighter mt-1 whitespace-nowrap opacity-0" id="label-1">USA</span>
+            </div>
+
+            <!-- Irlanda -->
+            <div class="absolute flex flex-col items-center z-20 opacity-0" style="left: 44%; top: 23%;" id="marker-2">
+              <div class="w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)]" id="flag-2">🇮🇪</div>
+              <span class="text-[9px] font-black text-white bg-black/80 px-1 rounded uppercase tracking-tighter mt-1 whitespace-nowrap opacity-0" id="label-2">IRELAND</span>
+            </div>
+
+            <!-- UK -->
+            <div class="absolute flex flex-col items-center z-20 opacity-0" style="left: 47%; top: 25%;" id="marker-3">
+              <div class="w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)]" id="flag-3">🇬🇧</div>
+              <span class="text-[9px] font-black text-white bg-black/80 px-1 rounded uppercase tracking-tighter mt-1 whitespace-nowrap opacity-0" id="label-3">UK</span>
+            </div>
+
+            <!-- Francia -->
+            <div class="absolute flex flex-col items-center z-20 opacity-0" style="left: 49%; top: 30%;" id="marker-4">
+              <div class="w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)]" id="flag-4">🇫🇷</div>
+              <span class="text-[9px] font-black text-white bg-black/80 px-1 rounded uppercase tracking-tighter mt-1 whitespace-nowrap opacity-0" id="label-4">FRANCE</span>
+            </div>
+
+            <!-- Svizzera -->
+            <div class="absolute flex flex-col items-center z-20 opacity-0" style="left: 51.5%; top: 29%;" id="marker-5">
+              <div class="w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)]" id="flag-5">🇨🇭</div>
+              <span class="text-[9px] font-black text-white bg-black/80 px-1 rounded uppercase tracking-tighter mt-1 whitespace-nowrap opacity-0" id="label-5">SWITZERLAND</span>
+            </div>
+
+            <!-- Slovenia -->
+            <div class="absolute flex flex-col items-center z-20 opacity-0" style="left: 54%; top: 32%;" id="marker-6">
+              <div class="w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)]" id="flag-6">🇸🇮</div>
+              <span class="text-[9px] font-black text-white bg-black/80 px-1 rounded uppercase tracking-tighter mt-1 whitespace-nowrap opacity-0" id="label-6">SLOVENIA</span>
+            </div>
+
+            <!-- Giappone -->
+            <div class="absolute flex flex-col items-center z-20 opacity-0" style="left: 82%; top: 34%;" id="marker-7">
+              <div class="w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)]" id="flag-7">🇯🇵</div>
+              <span class="text-[9px] font-black text-white bg-black/80 px-1 rounded uppercase tracking-tighter mt-1 whitespace-nowrap opacity-0" id="label-7">JAPAN</span>
+            </div>
 
             <div class="absolute w-4 h-4 rounded-full bg-[#8b5cf6] border-2 border-white shadow-[0_0_15px_rgba(139,92,246,0.8)] z-10" style="left: 51.5%; top: 30.9%;"></div>
           </div>
@@ -645,7 +706,7 @@
     // STATE
     // =========================================================================
     const TOTAL_SLIDES = 6;
-    const SLIDE_DURATIONS = [5000, 8500, 8000, 5500, 6500, 9000];
+    const SLIDE_DURATIONS = [5000, 8500, 8000, 5500, 7000, 9000];
 
     let currentSlide = 0;
     let isPaused = false;
@@ -940,20 +1001,43 @@
     }
 
     // =========================================================================
-    // MAP FLAGS ANIMATION
+    // MAP FLAGS + LABELS ANIMATION
     // =========================================================================
     function playMapAnimation() {
-      const flags = document.querySelectorAll('[id^="flag-"]');
-      flags.forEach(f => f.classList.remove('flag-pop'));
+      const markers = document.querySelectorAll('[id^="marker-"]');
+      
+      // Reset iniziale
+      markers.forEach(m => {
+        m.classList.remove('flag-pop');
+        m.style.opacity = '0';
+        const label = m.querySelector('[id^="label-"]');
+        if (label) {
+          label.classList.remove('label-pop');
+          label.style.opacity = '0';
+        }
+      });
 
       mapAnimationTimeouts.forEach(t => clearTimeout(t));
       mapAnimationTimeouts = [];
 
-      flags.forEach((flag, index) => {
-        const delay = index * 200 + 100; 
+      markers.forEach((marker, index) => {
+        // Velocità calibrata: 300ms di distanza (via di mezzo tra 400 e 200)
+        const delay = index * 300 + 200; 
+        
         const t = setTimeout(() => {
-          flag.classList.add('flag-pop');
+          marker.classList.add('flag-pop');
+          marker.style.opacity = '1';
+          
+          // Label appare subito dopo la bandierina
+          const label = marker.querySelector('[id^="label-"]');
+          if (label) {
+            setTimeout(() => {
+              label.classList.add('label-pop');
+              label.style.opacity = '1';
+            }, 100);
+          }
         }, delay);
+        
         mapAnimationTimeouts.push(t);
       });
     }
@@ -961,9 +1045,15 @@
     function resetMapAnimation() {
       mapAnimationTimeouts.forEach(t => clearTimeout(t));
       mapAnimationTimeouts = [];
-      document.querySelectorAll('[id^="flag-"]').forEach(f => {
-        f.classList.remove('flag-pop');
-        f.style.opacity = '0';
+      
+      document.querySelectorAll('[id^="marker-"]').forEach(m => {
+        m.classList.remove('flag-pop');
+        m.style.opacity = '0';
+        const label = m.querySelector('[id^="label-"]');
+        if (label) {
+          label.classList.remove('label-pop');
+          label.style.opacity = '0';
+        }
       });
     }
 
@@ -1114,7 +1204,7 @@
     }
 
     // =========================================================================
-    // EXPORT VIDEO (FIX MP4 + FIX UI)
+    // EXPORT VIDEO
     // =========================================================================
     const EXPORT_W = 1080;
     const EXPORT_H = 1920;
@@ -1132,7 +1222,6 @@
       if (bar) bar.style.width = `${Math.min(100, pct)}%`;
     }
 
-    // Cattura frame con html2canvas, ESCLUDENDO tutti gli elementi .ui-chrome
     async function captureFrameToCanvas(frameEl) {
       if (typeof html2canvas === 'undefined') throw new Error('html2canvas non caricato');
       const rect = frameEl.getBoundingClientRect();
@@ -1141,7 +1230,6 @@
         width: rect.width, height: rect.height,
         scale: EXPORT_W / rect.width,
         useCORS: true, logging: false, imageTimeout: 2000,
-        // FIX FONDAMENTALE: ignora qualsiasi elemento con classe ui-chrome
         ignoreElements: (element) => {
           return element.classList && element.classList.contains('ui-chrome');
         }
@@ -1158,7 +1246,6 @@
       showExportOverlay('Preparazione registrazione...');
       setExportProgress(0);
       
-      // Doppia sicurezza: nascondi anche via CSS
       document.body.classList.add('clean-record-mode');
       await new Promise(r => setTimeout(r, 300));
 
@@ -1171,7 +1258,6 @@
 
       const stream = outCanvas.captureStream(EXPORT_FPS);
 
-      // FIX FORMATO: prova prima MP4 (H.264 + AAC) che è il formato nativo per iOS/Instagram
       const supportedMimes = [
         'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
         'video/mp4;codecs=avc1',
@@ -1188,15 +1274,12 @@
           break;
         }
       }
-      
-      console.log('MIME selezionato per export:', selectedMime);
 
       let recorder;
       try {
-        // FIX: usa mimeType (corretto), non mime
         recorder = new MediaRecorder(stream, { 
           mimeType: selectedMime,
-          videoBitsPerSecond: 8_000_000 // 8 Mbps per qualità IG
+          videoBitsPerSecond: 8_000_000
         });
       } catch (err) {
         console.error('Errore MediaRecorder, fallback:', err);
@@ -1279,7 +1362,6 @@
         setPaused(true);
       }, 1200);
 
-      // Avvisa solo se NON è MP4
       if (finalExt !== 'mp4') {
         setTimeout(() => {
           alert('Il tuo browser non supporta la registrazione diretta in MP4. Il file è stato salvato in WebM.\n\nPer Instagram: converti il file con CloudConvert o ffmpeg, oppure prova l\'export da Chrome/Safari aggiornati.');
