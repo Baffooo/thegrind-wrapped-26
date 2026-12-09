@@ -94,8 +94,16 @@
       0%, 100% { transform: scale(1); opacity: 0.6; }
       50% { transform: scale(1.15); opacity: 1; }
     }
+    
+    @keyframes popFlag {
+      0%   { transform: scale(0) rotate(-20deg); opacity: 0; filter: brightness(3); }
+      60%  { transform: scale(1.2) rotate(5deg); opacity: 1; filter: brightness(1.5); }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; filter: brightness(1); }
+    }
+    .flag-pop {
+      animation: popFlag 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
 
-    /* ===== Animazione bustina automatica ===== */
     @keyframes packIntroWiggle {
       0%   { transform: translateY(30px) scale(0.85) rotate(0deg); opacity: 0; }
       30%  { transform: translateY(0) scale(1.02) rotate(-3deg); opacity: 1; }
@@ -202,16 +210,9 @@
       max-width: 320px; line-height: 1.5;
     }
 
-    /* Ornamenti Wrapped per slide finale */
-    .wrapped-orb {
-      animation: floatShape 6s ease-in-out infinite;
-    }
-    .wrapped-star {
-      animation: pulseShape 3.5s ease-in-out infinite;
-    }
-    .wrapped-ring {
-      animation: floatShape 8s ease-in-out infinite reverse;
-    }
+    .wrapped-orb { animation: floatShape 6s ease-in-out infinite; }
+    .wrapped-star { animation: pulseShape 3.5s ease-in-out infinite; }
+    .wrapped-ring { animation: floatShape 8s ease-in-out infinite reverse; }
 
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: #0d0d11; }
@@ -244,21 +245,8 @@
     <!-- ============ SLIDE 1 ============ -->
     <section class="slide active" data-slide="0">
       <div class="absolute inset-0 bg-[#09090b]">
-        <img id="img-studio-bg" src="" alt="The Grind Studio" class="hidden w-full h-full object-cover object-center" />
-        <div id="studio-fallback-bg" class="w-full h-full grid-bg halftone-overlay flex flex-col items-center justify-center p-6">
-          <div class="w-full max-w-[260px] aspect-[3/4] rounded-2xl border-2 border-dashed border-white/25 bg-white/[0.03] flex flex-col items-center justify-center text-center p-5 gap-3">
-            <div class="w-11 h-11 rounded-full bg-[#22ff55]/15 border border-[#22ff55]/40 flex items-center justify-center text-[#22ff55]">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
-            </div>
-            <p class="text-xs font-bold uppercase tracking-wider text-white/90">Foto Studio</p>
-            <p class="text-[11px] text-white/55 leading-relaxed">Carica la foto del bancone dello studio</p>
-            <label class="ui-chrome relative z-40 mt-1 px-3.5 py-2 rounded-full bg-[#22ff55] text-black text-xs font-extrabold cursor-pointer hover:brightness-110 transition" style="pointer-events:auto;">
-              Seleziona Foto
-              <input type="file" accept="image/*" class="hidden" onchange="handleSingleSlotUpload(event, 'studio')" />
-            </label>
-          </div>
-        </div>
-        <div class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/30 to-black/90 pointer-events-none"></div>
+        <img src="studio-bg.jpg" alt="The Grind Studio" class="w-full h-full object-cover object-center" />
+        <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/90 pointer-events-none"></div>
       </div>
 
       <svg class="absolute top-14 left-0 w-24 h-24 text-[#22ff55] opacity-80 pointer-events-none" viewBox="0 0 100 100" fill="none">
@@ -305,14 +293,12 @@
 
         <div id="booster-pack-wrapper" class="absolute inset-x-8 top-6 bottom-10 z-30 flex flex-col items-center justify-center">
           <div id="pack-sealed" class="relative w-full max-w-[270px] h-full max-h-[440px] flex flex-col">
-
             <div id="pack-top-part" class="relative flex flex-col">
               <div class="silver-crimp h-6 rounded-t-sm"></div>
               <div class="silver-pack h-24 rounded-b-none flex items-start justify-center pt-3">
                 <span class="text-[9px] font-black tracking-widest text-zinc-700 uppercase">THE GRIND · 2Y</span>
               </div>
             </div>
-
             <div id="pack-bottom-part" class="silver-pack flex-1 rounded-b-sm flex flex-col items-center justify-between p-5 text-center">
               <div class="my-auto flex flex-col items-center -rotate-6">
                 <div class="w-44 bg-transparent">
@@ -324,7 +310,6 @@
                 <div class="silver-crimp h-5 w-full rounded-sm"></div>
               </div>
             </div>
-
           </div>
         </div>
 
@@ -439,151 +424,125 @@
           <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#22ff55] mt-1.5">8 COUNTRIES</p>
         </div>
 
-        <div class="relative my-3 py-3 px-2 rounded-2xl bg-zinc-950/80 border border-white/10">
-          <div class="relative w-full aspect-[360/200]">
-            <svg viewBox="0 0 360 200" class="absolute inset-0 w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-              <path d="M30,55 Q25,45 40,38 L70,32 Q85,30 100,38 L118,45 Q120,52 112,60 L100,70 Q92,78 85,88 L75,95 Q68,88 62,75 L45,68 Z" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-              <path d="M95,105 Q105,102 115,108 L122,122 Q120,135 112,148 L105,158 Q100,152 98,140 L92,125 Q90,115 95,105 Z" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-              <path d="M160,50 Q162,42 175,40 L195,40 Q205,45 208,55 L205,65 Q198,70 188,68 L178,70 Q168,66 162,58 Z" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-              <path d="M162,78 Q175,75 195,78 L205,88 Q208,102 202,118 L195,135 Q185,140 175,135 L168,120 Q160,102 162,88 Z" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-              <path d="M212,42 Q230,35 260,36 L290,40 Q305,48 310,58 L305,72 Q295,82 275,82 L255,80 Q235,78 220,68 L212,55 Z" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-              <path d="M280,115 Q295,112 305,120 L308,132 Q302,142 290,140 L282,132 Z" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-
-              <g stroke="rgba(34,255,85,0.08)" stroke-width="0.5">
-                <line x1="0" y1="50" x2="360" y2="50"/>
-                <line x1="0" y1="100" x2="360" y2="100"/>
-                <line x1="0" y1="150" x2="360" y2="150"/>
-                <line x1="90" y1="0" x2="90" y2="200"/>
-                <line x1="180" y1="0" x2="180" y2="200"/>
-                <line x1="270" y1="0" x2="270" y2="200"/>
+        <div class="relative my-auto py-3 px-2 rounded-2xl bg-zinc-950/80 border border-white/10">
+          <div class="relative w-full aspect-[360/220]">
+            <svg viewBox="0 0 360 220" class="absolute inset-0 w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+              <g stroke="rgba(255,255,255,0.04)" stroke-width="0.5">
+                <line x1="0" y1="55" x2="360" y2="55"/>
+                <line x1="0" y1="110" x2="360" y2="110"/>
+                <line x1="0" y1="165" x2="360" y2="165"/>
+                <line x1="90" y1="0" x2="90" y2="220"/>
+                <line x1="180" y1="0" x2="180" y2="220"/>
+                <line x1="270" y1="0" x2="270" y2="220"/>
               </g>
 
-              <g stroke="#8b5cf6" stroke-width="1" stroke-dasharray="3 3" opacity="0.75" fill="none">
-                <path d="M65,55 Q120,25 185,58"/>
-                <path d="M68,68 Q125,40 185,58"/>
-                <path d="M300,60 Q240,30 185,58"/>
-                <path d="M165,45 Q175,50 185,58"/>
-                <path d="M300,120 Q250,90 185,58"/>
+              <path d="M30,65 Q25,55 40,48 L70,42 Q85,40 100,48 L118,55 Q120,62 112,70 L100,80 Q92,88 85,98 L75,105 Q68,98 62,85 L45,78 Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+              <path d="M95,115 Q105,112 115,118 L122,132 Q120,145 112,158 L105,168 Q100,162 98,150 L92,135 Q90,125 95,115 Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+              <path d="M160,60 Q162,52 175,50 L195,50 Q205,55 208,65 L205,75 Q198,80 188,78 L178,80 Q168,76 162,68 Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+              <path d="M162,88 Q175,85 195,88 L205,98 Q208,112 202,128 L195,145 Q185,150 175,145 L168,130 Q160,112 162,98 Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+              <path d="M212,52 Q230,45 260,46 L290,50 Q305,58 310,68 L305,82 Q295,92 275,92 L255,90 Q235,88 220,78 L212,65 Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+              <path d="M280,125 Q295,122 305,130 L308,142 Q302,152 290,150 L282,142 Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+
+              <g stroke="#8b5cf6" stroke-width="1" stroke-dasharray="4 4" opacity="0.6" fill="none">
+                <path d="M65,65 Q120,35 185,68" id="arc-can"/>
+                <path d="M68,78 Q125,50 185,68" id="arc-usa"/>
+                <path d="M300,70 Q240,40 185,68" id="arc-jap"/>
+                <path d="M165,55 Q175,60 185,68" id="arc-ire"/>
+                <path d="M170,60 Q178,64 185,68" id="arc-uk"/>
+                <path d="M178,62 Q182,65 185,68" id="arc-fra"/>
+                <path d="M181,62 Q183,65 185,68" id="arc-swiss"/>
+                <path d="M188,65 Q187,66 185,68" id="arc-slo"/>
               </g>
 
-              <circle cx="185" cy="58" r="9" fill="#8b5cf6" fill-opacity="0.35">
-                <animate attributeName="r" values="7;11;7" dur="2.2s" repeatCount="indefinite"/>
-                <animate attributeName="fill-opacity" values="0.5;0.15;0.5" dur="2.2s" repeatCount="indefinite"/>
+              <circle cx="185" cy="68" r="8" fill="#8b5cf6" fill-opacity="0.4">
+                <animate attributeName="r" values="6;12;6" dur="2.5s" repeatCount="indefinite"/>
+                <animate attributeName="fill-opacity" values="0.6;0.1;0.6" dur="2.5s" repeatCount="indefinite"/>
               </circle>
-              <circle cx="185" cy="58" r="3.5" fill="#ffffff"/>
+              <circle cx="185" cy="68" r="3.5" fill="#ffffff"/>
             </svg>
 
-            <div class="absolute" style="left: 15%; top: 25%;">
-              <div class="w-7 h-7 rounded-full bg-black/85 border border-[#22ff55]/70 flex items-center justify-center text-sm shadow-[0_0_8px_rgba(34,255,85,0.5)]">🇨🇦</div>
-            </div>
-            <div class="absolute" style="left: 17%; top: 38%;">
-              <div class="w-7 h-7 rounded-full bg-black/85 border border-[#22ff55]/70 flex items-center justify-center text-sm shadow-[0_0_8px_rgba(34,255,85,0.5)]">🇺🇸</div>
-            </div>
-            <div class="absolute" style="left: 42%; top: 22%;">
-              <div class="w-7 h-7 rounded-full bg-black/85 border border-[#22ff55]/70 flex items-center justify-center text-sm shadow-[0_0_8px_rgba(34,255,85,0.5)]">🇮🇪</div>
-            </div>
-            <div class="absolute" style="left: 46%; top: 24%;">
-              <div class="w-7 h-7 rounded-full bg-black/85 border border-[#22ff55]/70 flex items-center justify-center text-sm shadow-[0_0_8px_rgba(34,255,85,0.5)]">🇬🇧</div>
-            </div>
-            <div class="absolute" style="left: 48.5%; top: 30%;">
-              <div class="w-7 h-7 rounded-full bg-black/85 border border-[#22ff55]/70 flex items-center justify-center text-sm shadow-[0_0_8px_rgba(34,255,85,0.5)]">🇫🇷</div>
-            </div>
-            <div class="absolute" style="left: 51%; top: 28%;">
-              <div class="w-7 h-7 rounded-full bg-black/85 border border-[#22ff55]/70 flex items-center justify-center text-sm shadow-[0_0_8px_rgba(34,255,85,0.5)]">🇨🇭</div>
-            </div>
-            <div class="absolute" style="left: 55%; top: 31%;">
-              <div class="w-7 h-7 rounded-full bg-black/85 border border-[#22ff55]/70 flex items-center justify-center text-sm shadow-[0_0_8px_rgba(34,255,85,0.5)]">🇸🇮</div>
-            </div>
-            <div class="absolute" style="left: 81%; top: 32%;">
-              <div class="w-7 h-7 rounded-full bg-black/85 border border-[#22ff55]/70 flex items-center justify-center text-sm shadow-[0_0_8px_rgba(34,255,85,0.5)]">🇯🇵</div>
-            </div>
+            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 15.5%; top: 28%; animation-delay: 0.2s;" id="flag-0">🇨🇦</div>
+            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 18%; top: 36%; animation-delay: 0.6s;" id="flag-1">🇺🇸</div>
+            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 44%; top: 23%; animation-delay: 1.0s;" id="flag-2">🇮🇪</div>
+            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 47%; top: 25%; animation-delay: 1.4s;" id="flag-3">🇬🇧</div>
+            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 49%; top: 30%; animation-delay: 1.8s;" id="flag-4">🇫🇷</div>
+            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 51.5%; top: 29%; animation-delay: 2.2s;" id="flag-5">🇨🇭</div>
+            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 54%; top: 32%; animation-delay: 2.6s;" id="flag-6">🇸🇮</div>
+            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 82%; top: 34%; animation-delay: 3.0s;" id="flag-7">🇯🇵</div>
+
+            <div class="absolute w-4 h-4 rounded-full bg-[#8b5cf6] border-2 border-white shadow-[0_0_15px_rgba(139,92,246,0.8)] z-10" style="left: 51.5%; top: 30.9%;"></div>
           </div>
         </div>
 
         <div class="text-center">
-          <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-white/50">EUROPE · ASIA · NORTH AMERICA · OCEANIA</p>
+          <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-white/50">EUROPE · ASIA · NORTH AMERICA</p>
         </div>
       </div>
     </section>
 
-    <!-- ============ SLIDE 6 — FINALE (orizzontale con ornamenti Wrapped) ============ -->
+    <!-- ============ SLIDE 6 — FINALE (foto orizzontale intera, bande sopra/sotto) ============ -->
     <section class="slide bg-[#09090b]" data-slide="5">
-      <!-- Foto di gruppo di sfondo (orizzontale) -->
-      <div class="absolute inset-0 bg-zinc-950 overflow-hidden">
-        <img id="img-group-bg" src="crew-finale.png" alt="The Grind Crew Group" class="w-full h-full object-cover object-center" />
-        <!-- Fallback se la foto non c'è -->
-        <div id="group-fallback-bg" class="absolute inset-0 hidden w-full h-full grid-bg halftone-purple flex flex-col items-center justify-center p-6">
-          <div class="w-full max-w-[260px] rounded-2xl border-2 border-dashed border-[#8b5cf6]/50 bg-black/60 p-5 text-center flex flex-col items-center gap-2.5">
-            <p class="text-xs font-extrabold uppercase tracking-wider text-white">Foto di Gruppo Finale</p>
-            <p class="text-[11px] text-white/60">Salva la foto come <code>crew-finale.png</code> nella stessa cartella</p>
-          </div>
-        </div>
-
-        <!-- Overlay scuro per leggibilità testo -->
-        <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/55 to-black/95 pointer-events-none"></div>
-
-        <!-- ===== ORNAMENTI SPOTIFY WRAPPED ===== -->
-        <!-- Cerchio tratteggiato grande in alto a sinistra -->
-        <svg class="absolute -top-10 -left-10 w-48 h-48 opacity-40 wrapped-ring" viewBox="0 0 100 100" fill="none">
+      <!-- Sfondo con ornamenti Wrapped riempitivi -->
+      <div class="absolute inset-0 grid-bg overflow-hidden pointer-events-none">
+        <div class="absolute top-0 left-0 w-full h-1/2 halftone-purple opacity-30"></div>
+        <div class="absolute bottom-0 left-0 w-full h-1/2 halftone-overlay opacity-30"></div>
+        
+        <!-- Ornamenti top band -->
+        <svg class="absolute -top-10 -left-10 w-40 h-40 opacity-40 wrapped-ring" viewBox="0 0 100 100" fill="none">
           <circle cx="50" cy="50" r="42" stroke="#22ff55" stroke-width="1.5" stroke-dasharray="4 6"/>
           <circle cx="50" cy="50" r="32" stroke="#8b5cf6" stroke-width="1" stroke-dasharray="2 8"/>
         </svg>
-
-        <!-- Cerchio tratteggiato grande in basso a destra -->
-        <svg class="absolute -bottom-16 -right-16 w-56 h-56 opacity-40 wrapped-ring" viewBox="0 0 100 100" fill="none">
-          <circle cx="50" cy="50" r="42" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="4 6"/>
-          <circle cx="50" cy="50" r="32" stroke="#22ff55" stroke-width="1" stroke-dasharray="2 8"/>
-        </svg>
-
-        <!-- Stella a 4 punte in alto a destra -->
-        <svg class="absolute top-20 right-6 w-10 h-10 text-[#22ff55] wrapped-star" viewBox="0 0 40 40" fill="currentColor">
+        <svg class="absolute top-10 right-0 w-12 h-12 text-[#22ff55] wrapped-star" viewBox="0 0 40 40" fill="currentColor">
           <path d="M20 0 L23 17 L40 20 L23 23 L20 40 L17 23 L0 20 L17 17 Z"/>
         </svg>
-
-        <!-- Stella a 4 punte in basso a sinistra -->
-        <svg class="absolute bottom-24 left-4 w-8 h-8 text-[#8b5cf6] wrapped-star" viewBox="0 0 40 40" fill="currentColor" style="animation-delay: 1.2s;">
-          <path d="M20 0 L23 17 L40 20 L23 23 L20 40 L17 23 L0 20 L17 17 Z"/>
-        </svg>
-
-        <!-- Puntinato halftone angolo alto sinistra -->
-        <div class="absolute top-16 left-2 w-24 h-24 halftone-overlay opacity-50 pointer-events-none"></div>
-        <!-- Puntinato halftone angolo basso destra -->
-        <div class="absolute bottom-16 right-2 w-24 h-24 halftone-purple opacity-50 pointer-events-none"></div>
-
-        <!-- Forma fluida ambra/viola in alto -->
-        <svg class="absolute top-0 left-1/3 w-40 h-20 opacity-60 wrapped-orb" viewBox="0 0 100 50" fill="none">
+        <svg class="absolute top-0 left-1/3 w-32 h-16 opacity-60 wrapped-orb" viewBox="0 0 100 50" fill="none">
           <path d="M5,25 Q20,5 50,15 Q80,25 95,15 Q85,40 50,35 Q20,30 5,25 Z" fill="#8b5cf6"/>
         </svg>
 
-        <!-- Forma fluida verde in basso -->
-        <svg class="absolute bottom-4 left-1/4 w-32 h-16 opacity-50 wrapped-orb" viewBox="0 0 100 50" fill="none" style="animation-delay: 2s;">
+        <!-- Ornamenti bottom band -->
+        <svg class="absolute -bottom-16 -right-16 w-48 h-48 opacity-40 wrapped-ring" viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="42" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="4 6"/>
+          <circle cx="50" cy="50" r="32" stroke="#22ff55" stroke-width="1" stroke-dasharray="2 8"/>
+        </svg>
+        <svg class="absolute bottom-10 left-4 w-8 h-8 text-[#8b5cf6] wrapped-star" viewBox="0 0 40 40" fill="currentColor" style="animation-delay: 1.2s;">
+          <path d="M20 0 L23 17 L40 20 L23 23 L20 40 L17 23 L0 20 L17 17 Z"/>
+        </svg>
+        <svg class="absolute bottom-0 right-1/4 w-36 h-18 opacity-50 wrapped-orb" viewBox="0 0 100 50" fill="none" style="animation-delay: 2s;">
           <path d="M5,25 Q20,5 50,15 Q80,25 95,15 Q85,40 50,35 Q20,30 5,25 Z" fill="#22ff55"/>
         </svg>
       </div>
 
-      <div class="relative z-20 flex flex-col justify-between h-full pt-14 pb-12 px-6">
+      <div class="relative z-20 flex flex-col justify-between h-full pt-12 pb-10 px-6">
+        
+        <!-- TOP BAND: Logo e titolo -->
         <div class="flex flex-col items-center">
-          <div class="w-32"><img src="grind-logo.png" alt="The Grind" class="grind-logo" /></div>
-          <span class="text-[10px] font-extrabold uppercase tracking-[0.24em] text-[#22ff55] mt-1">2 YEARS WRAPPED</span>
+          <div class="w-32 mb-1"><img src="grind-logo.png" alt="The Grind" class="grind-logo" /></div>
+          <span class="text-[10px] font-extrabold uppercase tracking-[0.24em] text-[#22ff55]">2 YEARS WRAPPED</span>
         </div>
 
-        <div class="text-center my-auto px-2">
-          <p class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white leading-tight drop-shadow-[0_4px_16px_rgba(0,0,0,1)]">
-            THANKS TO ALL OUR<br/>
-            <span class="text-[#22ff55]">CUSTOMERS</span><br/>
-            FOR TRUSTING US<br/>
-            EVERY DAY.
-          </p>
-          <p class="mt-4 text-sm sm:text-base font-bold uppercase tracking-[0.15em] text-white/80">
-            SEE YOU NEXT YEAR AT
-          </p>
-          <p class="mt-1 text-3xl sm:text-4xl font-black uppercase tracking-tight text-[#8b5cf6] drop-shadow-[0_0_16px_rgba(139,92,246,0.7)]">
-            THE GRIND!
-          </p>
+        <!-- FOTO CENTRALE: interamente visibile, riempie la larghezza -->
+        <div class="relative my-auto w-full rounded-2xl overflow-hidden border-2 border-white/20 shadow-[0_0_30px_rgba(0,0,0,0.8)]">
+          <img src="crew-finale.png" alt="The Grind Crew Group" class="w-full h-auto object-contain block" />
+          <!-- Sottile gradiente sui bordi della foto per fonderla con il nero -->
+          <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/30 pointer-events-none"></div>
         </div>
 
-        <div class="text-center">
-          <button onclick="replayAll()" class="ui-chrome px-4 py-2 rounded-full bg-[#22ff55] text-black text-[11px] font-black uppercase tracking-wider hover:brightness-110 transition">↻ Replay</button>
+        <!-- BOTTOM BAND: Copy ringraziamento e replay -->
+        <div class="flex flex-col items-center text-center gap-3">
+          <div>
+            <p class="text-lg sm:text-xl font-black uppercase tracking-tight text-white leading-tight drop-shadow-[0_4px_16px_rgba(0,0,0,1)]">
+              THANKS TO ALL OUR <span class="text-[#22ff55]">CUSTOMERS</span><br/>
+              FOR TRUSTING US EVERY DAY.
+            </p>
+            <p class="mt-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.15em] text-white/80">
+              SEE YOU NEXT YEAR AT
+            </p>
+            <p class="mt-1 text-2xl sm:text-3xl font-black uppercase tracking-tight text-[#8b5cf6] drop-shadow-[0_0_16px_rgba(139,92,246,0.7)]">
+              THE GRIND!
+            </p>
+          </div>
+          
+          <button onclick="replayAll()" class="ui-chrome mt-2 px-4 py-1.5 rounded-full bg-[#22ff55] text-black text-[10px] font-black uppercase tracking-wider hover:brightness-110 transition">↻ Replay</button>
         </div>
       </div>
     </section>
@@ -606,7 +565,7 @@
 
       <div class="flex border-b border-white/10 px-5 pt-2 gap-4 text-xs font-extrabold uppercase tracking-wider">
         <button id="tab-btn-works" onclick="switchDrawerTab('works')" class="pb-2.5 border-b-2 border-[#22ff55] text-[#22ff55]">Lavori</button>
-        <button id="tab-btn-slots" onclick="switchDrawerTab('slots')" class="pb-2.5 border-b-2 border-transparent text-white/50 hover:text-white">Studio & Finale</button>
+        <button id="tab-btn-slots" onclick="switchDrawerTab('slots')" class="pb-2.5 border-b-2 border-transparent text-white/50 hover:text-white">Info</button>
       </div>
 
       <div class="flex-1 overflow-y-auto p-5 space-y-5">
@@ -652,13 +611,9 @@
         </div>
 
         <div id="drawer-tab-slots" class="hidden space-y-3">
-          <div class="p-3.5 rounded-2xl bg-zinc-900 border border-white/10 flex items-center justify-between gap-3">
-            <div><p class="text-xs font-extrabold uppercase text-white">Slide 1 · Foto Studio</p><p id="status-slot-studio" class="text-[11px] text-white/50">Non caricata</p></div>
-            <label class="px-3 py-2 rounded-xl bg-[#22ff55] text-black text-xs font-extrabold cursor-pointer">Carica<input type="file" accept="image/*" class="hidden" onchange="handleSingleSlotUpload(event, 'studio')" /></label>
-          </div>
-          <div class="p-3.5 rounded-2xl bg-zinc-900 border border-white/10 flex items-center justify-between gap-3">
-            <div><p class="text-xs font-extrabold uppercase text-white">Slide 6 · Foto Gruppo</p><p id="status-slot-group" class="text-[11px] text-white/50">Non caricata</p></div>
-            <label class="px-3 py-2 rounded-xl bg-[#8b5cf6] text-white text-xs font-extrabold cursor-pointer">Carica<input type="file" accept="image/*" class="hidden" onchange="handleSingleSlotUpload(event, 'group')" /></label>
+          <div class="p-3.5 rounded-2xl bg-zinc-900 border border-white/10 text-center">
+            <p class="text-xs font-extrabold uppercase text-white">Assets di base</p>
+            <p class="text-[11px] text-white/50 mt-1">Le foto per le slide (studio, crew, finale) sono già inserite nel codice. Se vuoi modificarle, sostituisci i file <code>.png</code> e <code>.jpg</code> nella cartella.</p>
           </div>
         </div>
       </div>
@@ -683,7 +638,7 @@
     // STATE
     // =========================================================================
     const TOTAL_SLIDES = 6;
-    const SLIDE_DURATIONS = [5000, 8500, 8000, 5500, 6000, 9000];
+    const SLIDE_DURATIONS = [5000, 8500, 8000, 5500, 6500, 9000];
 
     let currentSlide = 0;
     let isPaused = false;
@@ -697,6 +652,7 @@
     let rapidTimer = null;
     let rapidSpeedMs = 220;
     let packAnimationTimeout = null;
+    let mapAnimationTimeouts = [];
 
     const DB_NAME = 'TheGrindWrappedDB_v1';
     const STORE_NAME = 'mediaStore';
@@ -865,40 +821,6 @@
       }
     }
 
-    async function handleSingleSlotUpload(event, slotName) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      const dataUrl = await fileToDataURL(file);
-      await saveToDB(`slot_${slotName}`, dataUrl);
-      applySingleSlot(slotName, dataUrl);
-      event.target.value = '';
-
-      elapsedBeforePause = 0;
-      slideStartTime = performance.now();
-      if (isPaused) setPaused(false);
-    }
-
-    function applySingleSlot(slotName, dataUrl) {
-      if (!dataUrl) return;
-      if (slotName === 'studio') {
-        const img = document.getElementById('img-studio-bg');
-        if (!img) return;
-        img.src = dataUrl;
-        img.classList.remove('hidden');
-        document.getElementById('studio-fallback-bg')?.classList.add('hidden');
-        const st = document.getElementById('status-slot-studio');
-        if (st) { st.textContent = 'Caricata ✓'; st.classList.add('text-[#22ff55]'); }
-      } else if (slotName === 'group') {
-        const img = document.getElementById('img-group-bg');
-        if (!img) return;
-        img.src = dataUrl;
-        img.classList.remove('hidden');
-        document.getElementById('group-fallback-bg')?.classList.add('hidden');
-        const st = document.getElementById('status-slot-group');
-        if (st) { st.textContent = 'Caricata ✓'; st.classList.add('text-[#22ff55]'); }
-      }
-    }
-
     // =========================================================================
     // RAPID SLIDESHOW
     // =========================================================================
@@ -944,7 +866,7 @@
     }
 
     // =========================================================================
-    // BOOSTER PACK — auto animation
+    // BOOSTER PACK
     // =========================================================================
     let packOpened = false;
 
@@ -1011,6 +933,34 @@
     }
 
     // =========================================================================
+    // MAP FLAGS ANIMATION
+    // =========================================================================
+    function playMapAnimation() {
+      const flags = document.querySelectorAll('[id^="flag-"]');
+      flags.forEach(f => f.classList.remove('flag-pop'));
+
+      mapAnimationTimeouts.forEach(t => clearTimeout(t));
+      mapAnimationTimeouts = [];
+
+      flags.forEach((flag, index) => {
+        const delay = index * 400 + 200; 
+        const t = setTimeout(() => {
+          flag.classList.add('flag-pop');
+        }, delay);
+        mapAnimationTimeouts.push(t);
+      });
+    }
+
+    function resetMapAnimation() {
+      mapAnimationTimeouts.forEach(t => clearTimeout(t));
+      mapAnimationTimeouts = [];
+      document.querySelectorAll('[id^="flag-"]').forEach(f => {
+        f.classList.remove('flag-pop');
+        f.style.opacity = '0';
+      });
+    }
+
+    // =========================================================================
     // NAVIGATION
     // =========================================================================
     function initProgressBars() {
@@ -1074,6 +1024,13 @@
         animateNumber(document.getElementById('counter-one-sem'), 6, 700);
       }
 
+      if (currentSlide === 4) {
+        resetMapAnimation();
+        setTimeout(playMapAnimation, 300);
+      } else {
+        resetMapAnimation();
+      }
+
       document.body.classList.remove('clean-record-mode');
     }
 
@@ -1082,6 +1039,7 @@
 
     function replayAll() {
       resetPackAnimation();
+      resetMapAnimation();
       goToSlide(0);
       setPaused(false);
     }
@@ -1183,6 +1141,7 @@
       if (!frame) return;
       setPaused(true);
       resetPackAnimation();
+      resetMapAnimation();
       goToSlide(0);
       showExportOverlay('Preparazione registrazione...');
       setExportProgress(0);
@@ -1325,9 +1284,6 @@
         croppedWorkDataUrls = savedCropped;
       }
       renderWorksUI();
-
-      applySingleSlot('studio', await loadFromDB('slot_studio'));
-      applySingleSlot('group', await loadFromDB('slot_group'));
 
       goToSlide(0);
       rafId = requestAnimationFrame(progressLoop);
