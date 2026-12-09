@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-  <!-- mp4-muxer per esportazione MP4 nativa -->
   <script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     :root {
       --bg-dark: #09090b;
@@ -226,6 +226,11 @@
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: #0d0d11; }
     ::-webkit-scrollbar-thumb { background: #2e2e38; border-radius: 999px; }
+
+    /* Globe canvas */
+    #globe-canvas {
+      width: 100%; height: 100%; display: block;
+    }
   </style>
 </head>
 <body>
@@ -438,20 +443,13 @@
       </div>
     </section>
 
-    <!-- ============ SLIDE 5 — WORLD MAP (zoom Europa/Atlantico) ============ -->
+    <!-- ============ SLIDE 5 — 3D GLOBE MAP ============ -->
     <section class="slide bg-[#09090b]" data-slide="4">
-      <div class="absolute inset-0 grid-bg opacity-70 pointer-events-none"></div>
-      <div class="absolute inset-0 halftone-overlay opacity-40 pointer-events-none"></div>
+      <div class="absolute inset-0 grid-bg opacity-40 pointer-events-none"></div>
+      <div class="absolute inset-0 halftone-overlay opacity-30 pointer-events-none"></div>
       
       <div class="absolute -right-12 top-16 w-48 h-48 rounded-full border-[12px] border-[#8b5cf6]/20 pointer-events-none wrapped-ring"></div>
       <div class="absolute -left-16 bottom-24 w-56 h-56 rounded-full border-[16px] border-[#22ff55]/15 pointer-events-none wrapped-ring" style="animation-delay: 1s;"></div>
-
-      <svg class="absolute top-24 left-4 w-8 h-8 text-[#22ff55] opacity-50 wrapped-star" viewBox="0 0 40 40" fill="currentColor">
-        <path d="M20 0 L23 17 L40 20 L23 23 L20 40 L17 23 L0 20 L17 17 Z"/>
-      </svg>
-      <svg class="absolute bottom-20 right-6 w-10 h-10 text-[#8b5cf6] opacity-50 wrapped-star" viewBox="0 0 40 40" fill="currentColor" style="animation-delay: 1.8s;">
-        <path d="M20 0 L23 17 L40 20 L23 23 L20 40 L17 23 L0 20 L17 17 Z"/>
-      </svg>
 
       <div class="relative z-20 flex flex-col h-full pt-16 pb-8 px-5">
         <div class="text-center">
@@ -460,96 +458,14 @@
           <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#22ff55] mt-1.5">8 COUNTRIES</p>
         </div>
 
-        <!-- Mappa con ZOOM su Europa/Atlantico (posizioni distanziate) -->
-        <div class="relative my-3 flex-1 rounded-2xl bg-zinc-950/80 border border-white/10 overflow-hidden min-h-[280px]">
-          <div class="relative w-full h-full">
-            <!-- SVG: mappa zoommata su Europa e Atlantico -->
-            <svg viewBox="0 0 400 300" class="absolute inset-0 w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-              <!-- Griglia -->
-              <g stroke="rgba(255,255,255,0.04)" stroke-width="0.5">
-                <line x1="0" y1="75" x2="400" y2="75"/>
-                <line x1="0" y1="150" x2="400" y2="150"/>
-                <line x1="0" y1="225" x2="400" y2="225"/>
-                <line x1="100" y1="0" x2="100" y2="300"/>
-                <line x1="200" y1="0" x2="200" y2="300"/>
-                <line x1="300" y1="0" x2="300" y2="300"/>
-              </g>
-
-              <!-- Nord America (sinistra, ingrandito) -->
-              <path d="M40,70 Q35,55 55,45 L100,38 Q130,36 150,48 L175,58 Q180,70 168,82 L150,95 Q140,105 130,120 L115,130 Q105,120 95,105 L70,95 Z" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.20)" stroke-width="1.2"/>
-              
-              <!-- Sud America (parziale, in basso a sinistra) -->
-              <path d="M140,160 Q155,155 170,165 L180,185 Q178,205 168,225 L158,240 Q150,235 145,220 L135,195 Q130,175 140,160 Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
-
-              <!-- Europa (centro-destra, ingrandita) -->
-              <path d="M230,80 Q235,65 255,60 L290,58 Q315,65 325,80 L320,100 Q308,112 290,110 L270,115 Q250,110 238,98 Z" fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
-              
-              <!-- Africa (parziale, in basso) -->
-              <path d="M250,150 Q270,145 295,150 L310,165 Q315,185 305,205 L290,220 Q275,218 265,205 L255,185 Q248,168 250,150 Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
-
-              <!-- Asia (destra, parziale) -->
-              <path d="M340,70 Q360,60 385,65 L395,85 Q390,105 370,110 L350,100 Q338,88 340,70 Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
-
-              <!-- Hub Italia (centro Europa, leggermente spostato) -->
-              <circle cx="265" cy="88" r="10" fill="#8b5cf6" fill-opacity="0.4">
-                <animate attributeName="r" values="8;14;8" dur="2.5s" repeatCount="indefinite"/>
-                <animate attributeName="fill-opacity" values="0.6;0.1;0.6" dur="2.5s" repeatCount="indefinite"/>
-              </circle>
-              <circle cx="265" cy="88" r="4" fill="#ffffff"/>
-            </svg>
-
-            <!-- BANDIERE: posizioni distanziate e leggibili -->
-            <!-- Canada -->
-            <div class="absolute flex flex-col items-center z-20 opacity-0" style="left: 12%; top: 22%;" id="marker-0">
-              <div class="w-9 h-9 rounded-full bg-black/95 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_14px_rgba(34,255,85,0.7)]" id="flag-0">🇨🇦</div>
-              <span class="text-[9px] font-black text-white bg-black/90 px-1.5 py-0.5 rounded uppercase tracking-tight mt-1 whitespace-nowrap opacity-0 border border-white/20" id="label-0">CANADA</span>
-            </div>
-            
-            <!-- USA -->
-            <div class="absolute flex flex-col items-center z-20 opacity-0" style="left: 18%; top: 42%;" id="marker-1">
-              <div class="w-9 h-9 rounded-full bg-black/95 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_14px_rgba(34,255,85,0.7)]" id="flag-1">🇺🇸</div>
-              <span class="text-[9px] font-black text-white bg-black/90 px-1.5 py-0.5 rounded uppercase tracking-tight mt-1 whitespace-nowrap opacity-0 border border-white/20" id="label-1">USA</span>
-            </div>
-
-            <!-- Irlanda -->
-            <div class="absolute flex flex-col items-center z-20 opacity-0" style="left: 52%; top: 26%;" id="marker-2">
-              <div class="w-9 h-9 rounded-full bg-black/95 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_14px_rgba(34,255,85,0.7)]" id="flag-2">🇮🇪</div>
-              <span class="text-[9px] font-black text-white bg-black/90 px-1.5 py-0.5 rounded uppercase tracking-tight mt-1 whitespace-nowrap opacity-0 border border-white/20" id="label-2">IRELAND</span>
-            </div>
-
-            <!-- UK -->
-            <div class="absolute flex flex-col items-center z-20 opacity-0" style="left: 58%; top: 28%;" id="marker-3">
-              <div class="w-9 h-9 rounded-full bg-black/95 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_14px_rgba(34,255,85,0.7)]" id="flag-3">🇬🇧</div>
-              <span class="text-[9px] font-black text-white bg-black/90 px-1.5 py-0.5 rounded uppercase tracking-tight mt-1 whitespace-nowrap opacity-0 border border-white/20" id="label-3">UK</span>
-            </div>
-
-            <!-- Francia -->
-            <div class="absolute flex flex-col items-center z-20 opacity-0" style="left: 60%; top: 42%;" id="marker-4">
-              <div class="w-9 h-9 rounded-full bg-black/95 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_14px_rgba(34,255,85,0.7)]" id="flag-4">🇫🇷</div>
-              <span class="text-[9px] font-black text-white bg-black/90 px-1.5 py-0.5 rounded uppercase tracking-tight mt-1 whitespace-nowrap opacity-0 border border-white/20" id="label-4">FRANCE</span>
-            </div>
-
-            <!-- Svizzera -->
-            <div class="absolute flex flex-col items-center z-20 opacity-0" style="left: 66%; top: 38%;" id="marker-5">
-              <div class="w-9 h-9 rounded-full bg-black/95 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_14px_rgba(34,255,85,0.7)]" id="flag-5">🇨🇭</div>
-              <span class="text-[9px] font-black text-white bg-black/90 px-1.5 py-0.5 rounded uppercase tracking-tight mt-1 whitespace-nowrap opacity-0 border border-white/20" id="label-5">SWITZERLAND</span>
-            </div>
-
-            <!-- Slovenia -->
-            <div class="absolute flex flex-col items-center z-20 opacity-0" style="left: 72%; top: 44%;" id="marker-6">
-              <div class="w-9 h-9 rounded-full bg-black/95 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_14px_rgba(34,255,85,0.7)]" id="flag-6">🇸🇮</div>
-              <span class="text-[9px] font-black text-white bg-black/90 px-1.5 py-0.5 rounded uppercase tracking-tight mt-1 whitespace-nowrap opacity-0 border border-white/20" id="label-6">SLOVENIA</span>
-            </div>
-
-            <!-- Giappone (destra) -->
-            <div class="absolute flex flex-col items-center z-20 opacity-0" style="left: 88%; top: 36%;" id="marker-7">
-              <div class="w-9 h-9 rounded-full bg-black/95 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_14px_rgba(34,255,85,0.7)]" id="flag-7">🇯🇵</div>
-              <span class="text-[9px] font-black text-white bg-black/90 px-1.5 py-0.5 rounded uppercase tracking-tight mt-1 whitespace-nowrap opacity-0 border border-white/20" id="label-7">JAPAN</span>
-            </div>
-          </div>
+        <!-- Globo 3D -->
+        <div class="relative flex-1 my-3 rounded-2xl border border-white/10 overflow-hidden min-h-[320px]">
+          <canvas id="globe-canvas"></canvas>
+          <!-- Overlay labels -->
+          <div id="globe-labels" class="absolute inset-0 pointer-events-none"></div>
         </div>
 
-        <!-- Riepilogo bandiere fuori mappa (appare in sequenza) -->
+        <!-- Riepilogo paesi -->
         <div class="grid grid-cols-4 gap-2 mt-2 mb-2">
           <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-zinc-950/90 border border-[#22ff55]/40 opacity-0" id="summary-0">
             <span class="text-sm">🇨🇦</span><span class="text-[8px] font-black text-white uppercase tracking-tight">CANADA</span>
@@ -733,7 +649,7 @@
     // STATE
     // =========================================================================
     const TOTAL_SLIDES = 6;
-    const SLIDE_DURATIONS = [5000, 8500, 8000, 5500, 7500, 9000];
+    const SLIDE_DURATIONS = [5000, 8500, 8000, 5500, 9500, 9000];
 
     let currentSlide = 0;
     let isPaused = false;
@@ -749,8 +665,26 @@
     let packAnimationTimeout = null;
     let mapAnimationTimeouts = [];
 
+    // Three.js globe
+    let globeScene, globeCamera, globeRenderer, globeGroup, globeAnimationId;
+    let globeFlags = [];
+    let globeAnimating = false;
+    let globePaused = false;
+
     const DB_NAME = 'TheGrindWrappedDB_v1';
     const STORE_NAME = 'mediaStore';
+
+    // Paesi con coordinate reali
+    const COUNTRIES = [
+      { name: 'CANADA', flag: '🇨🇦', lat: 56.13, lng: -106.34 },
+      { name: 'USA', flag: '🇺🇸', lat: 37.09, lng: -95.71 },
+      { name: 'IRELAND', flag: '🇮🇪', lat: 53.14, lng: -7.69 },
+      { name: 'UK', flag: '🇬🇧', lat: 55.37, lng: -3.43 },
+      { name: 'FRANCE', flag: '🇫🇷', lat: 46.22, lng: 2.21 },
+      { name: 'SWITZERLAND', flag: '🇨🇭', lat: 46.81, lng: 8.22 },
+      { name: 'SLOVENIA', flag: '🇸🇮', lat: 46.15, lng: 14.99 },
+      { name: 'JAPAN', flag: '🇯🇵', lat: 36.20, lng: 138.25 }
+    ];
 
     function openDB() {
       return new Promise((resolve, reject) => {
@@ -1028,79 +962,251 @@
     }
 
     // =========================================================================
-    // MAP FLAGS + LABELS + SUMMARY ANIMATION
+    // THREE.JS 3D GLOBE
     // =========================================================================
-    function playMapAnimation() {
-      const markers = document.querySelectorAll('[id^="marker-"]');
-      const summaries = document.querySelectorAll('[id^="summary-"]');
+    function latLngToVector3(lat, lng, radius) {
+      const phi = (90 - lat) * (Math.PI / 180);
+      const theta = (lng + 180) * (Math.PI / 180);
+      const x = -(radius * Math.sin(phi) * Math.cos(theta));
+      const z = radius * Math.sin(phi) * Math.sin(theta);
+      const y = radius * Math.cos(phi);
+      return new THREE.Vector3(x, y, z);
+    }
+
+    function initGlobe() {
+      const canvas = document.getElementById('globe-canvas');
+      const container = canvas.parentElement;
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+
+      globeScene = new THREE.Scene();
       
-      markers.forEach(m => {
-        m.classList.remove('flag-pop');
-        m.style.opacity = '0';
-        const label = m.querySelector('[id^="label-"]');
-        if (label) {
-          label.classList.remove('label-pop');
-          label.style.opacity = '0';
+      globeCamera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+      globeCamera.position.z = 3.2;
+
+      globeRenderer = new THREE.WebGLRenderer({
+        canvas: canvas,
+        alpha: true,
+        antialias: true,
+        preserveDrawingBuffer: true
+      });
+      globeRenderer.setSize(width, height);
+      globeRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      globeGroup = new THREE.Group();
+      globeScene.add(globeGroup);
+
+      // Sfera base
+      const sphereGeo = new THREE.SphereGeometry(1, 64, 64);
+      const sphereMat = new THREE.MeshBasicMaterial({
+        color: 0x0a0a12,
+        transparent: true,
+        opacity: 0.95
+      });
+      const sphere = new THREE.Mesh(sphereGeo, sphereMat);
+      globeGroup.add(sphere);
+
+      // Wireframe verde
+      const wireGeo = new THREE.SphereGeometry(1.001, 32, 32);
+      const wireMat = new THREE.MeshBasicMaterial({
+        color: 0x22ff55,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.08
+      });
+      const wire = new THREE.Mesh(wireGeo, wireMat);
+      globeGroup.add(wire);
+
+      // Punti sulla superficie (continenti stilizzati)
+      const dotGeometry = new THREE.BufferGeometry();
+      const positions = [];
+      const dotCount = 2500;
+      
+      for (let i = 0; i < dotCount; i++) {
+        const phi = Math.acos(2 * Math.random() - 1);
+        const theta = 2 * Math.PI * Math.random();
+        const r = 1.005;
+        const x = r * Math.sin(phi) * Math.cos(theta);
+        const y = r * Math.cos(phi);
+        const z = r * Math.sin(phi) * Math.sin(theta);
+        positions.push(x, y, z);
+      }
+      
+      dotGeometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      const dotMaterial = new THREE.PointsMaterial({
+        color: 0x8b5cf6,
+        size: 0.018,
+        transparent: true,
+        opacity: 0.7
+      });
+      const dots = new THREE.Points(dotGeometry, dotMaterial);
+      globeGroup.add(dots);
+
+      // Bagliore atmosfera
+      const atmoGeo = new THREE.SphereGeometry(1.15, 64, 64);
+      const atmoMat = new THREE.MeshBasicMaterial({
+        color: 0x8b5cf6,
+        transparent: true,
+        opacity: 0.08,
+        side: THREE.BackSide
+      });
+      const atmo = new THREE.Mesh(atmoGeo, atmoMat);
+      globeGroup.add(atmo);
+
+      // Crea sprite bandiere
+      globeFlags = [];
+      COUNTRIES.forEach((country, idx) => {
+        const pos = latLngToVector3(country.lat, country.lng, 1.08);
+        
+        // Sprite bandiera
+        const canvasFlag = document.createElement('canvas');
+        canvasFlag.width = 128;
+        canvasFlag.height = 128;
+        const ctx = canvasFlag.getContext('2d');
+        
+        // Cerchio nero
+        ctx.beginPath();
+        ctx.arc(64, 64, 56, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(0,0,0,0.95)';
+        ctx.fill();
+        ctx.strokeStyle = '#22ff55';
+        ctx.lineWidth = 6;
+        ctx.stroke();
+        
+        // Emoji bandiera
+        ctx.font = '64px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(country.flag, 64, 68);
+
+        const texture = new THREE.CanvasTexture(canvasFlag);
+        const spriteMat = new THREE.SpriteMaterial({
+          map: texture,
+          transparent: true,
+          opacity: 0,
+          depthTest: false
+        });
+        const sprite = new THREE.Sprite(spriteMat);
+        sprite.position.copy(pos);
+        sprite.scale.set(0.22, 0.22, 1);
+        sprite.userData = { country, index: idx, basePosition: pos.clone(), currentScale: 0 };
+        globeGroup.add(sprite);
+        globeFlags.push(sprite);
+
+        // Perno (linea verticale dal globo alla bandierina)
+        const pinGeo = new THREE.BufferGeometry().setFromPoints([
+          new THREE.Vector3(pos.x * 0.98, pos.y * 0.98, pos.z * 0.98),
+          pos.clone().multiplyScalar(1.12)
+        ]);
+        const pinMat = new THREE.LineBasicMaterial({
+          color: 0x22ff55,
+          transparent: true,
+          opacity: 0
+        });
+        const pin = new THREE.Line(pinGeo, pinMat);
+        pin.userData = { index: idx };
+        globeGroup.add(pin);
+        sprite.userData.pin = pin;
+      });
+
+      // Luce ambientale
+      globeScene.add(new THREE.AmbientLight(0xffffff, 1));
+
+      // Start animation loop
+      animateGlobe();
+
+      // Resize handler
+      window.addEventListener('resize', () => {
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        globeCamera.aspect = w / h;
+        globeCamera.updateProjectionMatrix();
+        globeRenderer.setSize(w, h);
+      });
+    }
+
+    function animateGlobe() {
+      globeAnimationId = requestAnimationFrame(animateGlobe);
+      
+      if (!globeGroup) return;
+
+      // Rotazione automatica continua
+      if (!globePaused) {
+        globeGroup.rotation.y += 0.003;
+      }
+
+      // Anima le bandiere in base al timer
+      globeFlags.forEach((sprite, idx) => {
+        const target = sprite.userData.targetOpacity || 0;
+        const current = sprite.material.opacity;
+        sprite.material.opacity = current + (target - current) * 0.1;
+        
+        // Scala pop
+        const targetScale = sprite.userData.targetScale || 0;
+        const currentScale = sprite.userData.currentScale || 0;
+        sprite.userData.currentScale = currentScale + (targetScale - currentScale) * 0.15;
+        sprite.scale.set(0.22 * sprite.userData.currentScale, 0.22 * sprite.userData.currentScale, 1);
+
+        // Anima pin
+        if (sprite.userData.pin) {
+          const pinTarget = sprite.userData.targetOpacity || 0;
+          sprite.userData.pin.material.opacity = pinTarget * 0.6;
         }
       });
-      summaries.forEach(s => {
-        s.style.opacity = '0';
-        s.style.transform = 'scale(0.9)';
-        s.style.transition = 'none';
+
+      globeRenderer.render(globeScene, globeCamera);
+    }
+
+    function animateGlobeFlags() {
+      // Reset
+      globeFlags.forEach(s => {
+        s.userData.targetOpacity = 0;
+        s.userData.targetScale = 0;
       });
 
       mapAnimationTimeouts.forEach(t => clearTimeout(t));
       mapAnimationTimeouts = [];
 
-      markers.forEach((marker, index) => {
-        const delay = index * 500 + 300;
-        
+      // Appare una bandiera alla volta
+      globeFlags.forEach((sprite, idx) => {
+        const delay = idx * 800 + 500;
         const t = setTimeout(() => {
-          // Bandiera sulla mappa
-          marker.classList.add('flag-pop');
-          marker.style.opacity = '1';
+          sprite.userData.targetOpacity = 1;
+          sprite.userData.targetScale = 1;
           
-          // Label sulla mappa (dopo 100ms)
-          const label = marker.querySelector('[id^="label-"]');
-          if (label) {
-            setTimeout(() => {
-              label.classList.add('label-pop');
-              label.style.opacity = '1';
-            }, 100);
-          }
-
-          // Riepilogo fuori mappa (dopo 200ms)
-          const summary = document.getElementById(`summary-${index}`);
+          // Pausa la rotazione quando appare ogni bandiera (per 1s)
+          globePaused = true;
+          
+          // Mostra summary
+          const summary = document.getElementById(`summary-${idx}`);
           if (summary) {
-            setTimeout(() => {
-              summary.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-              summary.style.opacity = '1';
-              summary.style.transform = 'scale(1)';
-            }, 200);
+            summary.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+            summary.style.opacity = '1';
+            summary.style.transform = 'scale(1)';
           }
+          
+          // Riprendi rotazione dopo 1s
+          setTimeout(() => {
+            globePaused = false;
+          }, 800);
         }, delay);
         
         mapAnimationTimeouts.push(t);
       });
     }
 
-    function resetMapAnimation() {
+    function stopGlobeAnimation() {
       mapAnimationTimeouts.forEach(t => clearTimeout(t));
       mapAnimationTimeouts = [];
-      
-      document.querySelectorAll('[id^="marker-"]').forEach(m => {
-        m.classList.remove('flag-pop');
-        m.style.opacity = '0';
-        const label = m.querySelector('[id^="label-"]');
-        if (label) {
-          label.classList.remove('label-pop');
-          label.style.opacity = '0';
-        }
+      globeFlags.forEach(s => {
+        s.userData.targetOpacity = 0;
+        s.userData.targetScale = 0;
       });
       document.querySelectorAll('[id^="summary-"]').forEach(s => {
         s.style.opacity = '0';
         s.style.transform = 'scale(0.9)';
       });
+      globePaused = false;
     }
 
     // =========================================================================
@@ -1168,10 +1274,17 @@
       }
 
       if (currentSlide === 4) {
-        resetMapAnimation();
-        setTimeout(playMapAnimation, 400);
+        // Init globe se non ancora fatto
+        if (!globeScene) {
+          setTimeout(() => {
+            initGlobe();
+            setTimeout(animateGlobeFlags, 300);
+          }, 100);
+        } else {
+          setTimeout(animateGlobeFlags, 300);
+        }
       } else {
-        resetMapAnimation();
+        stopGlobeAnimation();
       }
 
       document.body.classList.remove('clean-record-mode');
@@ -1182,7 +1295,7 @@
 
     function replayAll() {
       resetPackAnimation();
-      resetMapAnimation();
+      stopGlobeAnimation();
       goToSlide(0);
       setPaused(false);
     }
@@ -1251,12 +1364,12 @@
     }
 
     // =========================================================================
-    // EXPORT VIDEO — WebCodecs + mp4-muxer (VERO MP4, NIENTE REGISTRAZIONE)
+    // EXPORT VIDEO — WebCodecs + mp4-muxer
     // =========================================================================
     const EXPORT_W = 1080;
     const EXPORT_H = 1920;
     const EXPORT_FPS = 30;
-    const FRAME_DURATION_US = 1000000 / EXPORT_FPS; // microsecondi
+    const FRAME_DURATION_US = 1000000 / EXPORT_FPS;
 
     function showExportOverlay(msg) {
       document.getElementById('export-overlay').classList.add('visible');
@@ -1270,7 +1383,6 @@
       if (bar) bar.style.width = `${Math.min(100, pct)}%`;
     }
 
-    // Cattura un frame della slide corrente come canvas (escludendo UI)
     async function captureCurrentSlideToCanvas(frameEl) {
       const rect = frameEl.getBoundingClientRect();
       const canvas = await html2canvas(frameEl, {
@@ -1282,14 +1394,12 @@
         logging: false,
         imageTimeout: 2000,
         ignoreElements: (element) => {
-          // Escludi TUTTA la UI (pulsanti, progress, drawer)
           return element.classList && element.classList.contains('ui-chrome');
         }
       });
       return canvas;
     }
 
-    // Attende che le animazioni CSS siano stabili per un frame
     function waitForPaint() {
       return new Promise(resolve => {
         requestAnimationFrame(() => requestAnimationFrame(resolve));
@@ -1300,7 +1410,6 @@
       const frame = document.getElementById('story-frame');
       if (!frame) return;
 
-      // Verifica supporto WebCodecs
       if (typeof VideoEncoder === 'undefined') {
         alert('Il tuo browser non supporta WebCodecs. Usa Chrome 94+ o Safari 16.4+ per esportare in MP4.');
         return;
@@ -1308,12 +1417,11 @@
 
       setPaused(true);
       resetPackAnimation();
-      resetMapAnimation();
+      stopGlobeAnimation();
 
       showExportOverlay('Inizializzazione encoder MP4...');
       setExportProgress(0);
 
-      // Setup Muxer MP4
       const muxer = new Mp4Muxer.Muxer({
         target: new Mp4Muxer.ArrayBufferTarget(),
         video: {
@@ -1324,7 +1432,6 @@
         fastStart: 'in-memory'
       });
 
-      // Setup VideoEncoder (H.264)
       let encoderError = null;
       const encoder = new VideoEncoder({
         output: (chunk, meta) => {
@@ -1336,13 +1443,7 @@
         }
       });
 
-      // Prova codec H.264 compatibili con Instagram
-      const codecCandidates = [
-        'avc1.42E01E', // Baseline
-        'avc1.4D401E', // Main
-        'avc1.64001E'  // High
-      ];
-      
+      const codecCandidates = ['avc1.42E01E', 'avc1.4D401E', 'avc1.64001E'];
       let configured = false;
       for (const codec of codecCandidates) {
         try {
@@ -1368,57 +1469,43 @@
         return;
       }
 
-      // Calcola durata totale e numero di frame
       const totalDurationMs = SLIDE_DURATIONS.reduce((a, b) => a + b, 0) + 1000;
       const totalFrames = Math.floor((totalDurationMs / 1000) * EXPORT_FPS);
 
       showExportOverlay('Cattura frame in corso...');
 
-      // Forza slide 1
       goToSlide(0);
       await waitForPaint();
       await new Promise(r => setTimeout(r, 200));
 
-      let frameIndex = 0;
-      let slideIndex = 0;
-      let slideElapsed = 0;
       let lastSlideChangeTime = performance.now();
+      let slideElapsed = 0;
 
-      // Loop di cattura frame-by-frame
       for (let f = 0; f < totalFrames; f++) {
-        if (encoderError) {
-          console.error('Encoder error, stop:', encoderError);
-          break;
-        }
+        if (encoderError) break;
 
-        // Calcola timestamp in microsecondi
         const timestamp = Math.floor(f * FRAME_DURATION_US);
 
-        // Cattura frame corrente
         try {
           const renderedCanvas = await captureCurrentSlideToCanvas(frame);
           
-          // Crea VideoFrame dal canvas
           const videoFrame = new VideoFrame(renderedCanvas, {
             timestamp: timestamp,
             duration: Math.floor(FRAME_DURATION_US),
             format: 'I420'
           });
 
-          // Codifica
           encoder.encode(videoFrame, { keyFrame: f % 30 === 0 });
           videoFrame.close();
         } catch (e) {
           console.warn('Frame capture error:', e);
         }
 
-        // Aggiorna progresso
         const pct = Math.round((f / totalFrames) * 100);
         setExportProgress(pct);
         document.getElementById('export-status').textContent =
           `Codifica frame ${f + 1} / ${totalFrames} (${pct}%)`;
 
-        // Avanza lo stato delle slide in base al tempo trascorso
         const now = performance.now();
         const realElapsed = now - lastSlideChangeTime;
         slideElapsed += realElapsed;
@@ -1431,16 +1518,13 @@
           await waitForPaint();
         }
 
-        // Piccolo delay per non bloccare il browser
         await new Promise(r => setTimeout(r, 1000 / EXPORT_FPS / 2));
       }
 
-      // Flush encoder
       document.getElementById('export-status').textContent = 'Finalizzazione MP4...';
       await encoder.flush();
       muxer.finalize();
 
-      // Genera blob e scarica
       const { buffer } = muxer.target;
       const blob = new Blob([buffer], { type: 'video/mp4' });
       const url = URL.createObjectURL(blob);
@@ -1501,7 +1585,6 @@
     });
   </script>
 
-  <!-- html2canvas per catturare i frame -->
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 </body>
 </html>
