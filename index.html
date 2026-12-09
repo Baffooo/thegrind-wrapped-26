@@ -9,7 +9,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     :root {
       --bg-dark: #09090b;
@@ -97,17 +96,30 @@
       50% { transform: scale(1.15); opacity: 1; }
     }
     
-    @keyframes popFlag {
-      0%   { transform: scale(0) rotate(-20deg); opacity: 0; filter: brightness(3); }
-      60%  { transform: scale(1.3) rotate(5deg); opacity: 1; filter: brightness(1.5); }
-      100% { transform: scale(1) rotate(0deg); opacity: 1; filter: brightness(1); }
+    /* Mappa: animazioni */
+    @keyframes popPin {
+      0%   { transform: translate(-50%, -100%) scale(0) rotate(-15deg); opacity: 0; }
+      60%  { transform: translate(-50%, -100%) scale(1.25) rotate(5deg); opacity: 1; }
+      100% { transform: translate(-50%, -100%) scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes pingRing {
+      0% { transform: translate(-50%, -50%) scale(0.2); opacity: 1; border-width: 3px; }
+      100% { transform: translate(-50%, -50%) scale(2.8); opacity: 0; border-width: 0.5px; }
     }
     @keyframes fadeUpLabel {
-      0%   { transform: translateY(8px); opacity: 0; filter: blur(2px); }
-      100% { transform: translateY(0); opacity: 1; filter: blur(0); }
+      0%   { transform: translate(-50%, 0); opacity: 0; filter: blur(2px); }
+      100% { transform: translate(-50%, 0); opacity: 1; filter: blur(0); }
     }
-    .flag-pop {
-      animation: popFlag 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    @keyframes mapGlow {
+      0%, 100% { filter: brightness(1) drop-shadow(0 0 8px rgba(34,255,85,0.3)); }
+      50%      { filter: brightness(1.2) drop-shadow(0 0 16px rgba(34,255,85,0.6)); }
+    }
+
+    .pin-pop {
+      animation: popPin 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    .ping-ring {
+      animation: pingRing 1.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
     }
     .label-pop {
       animation: fadeUpLabel 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -227,7 +239,14 @@
     ::-webkit-scrollbar-track { background: #0d0d11; }
     ::-webkit-scrollbar-thumb { background: #2e2e38; border-radius: 999px; }
 
-    #globe-canvas { width: 100%; height: 100%; display: block; }
+    /* Mappa 2D: immagine reale del mondo */
+    #world-map-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: brightness(0.7) sepia(1) hue-rotate(80deg) saturate(2);
+      opacity: 0.85;
+    }
   </style>
 </head>
 <body>
@@ -440,10 +459,10 @@
       </div>
     </section>
 
-    <!-- ============ SLIDE 5 — REAL 3D GLOBE MAP ============ -->
+    <!-- ============ SLIDE 5 — MAPPA 2D REALISTICA ============ -->
     <section class="slide bg-[#09090b]" data-slide="4">
       <div class="absolute inset-0 grid-bg opacity-40 pointer-events-none"></div>
-      <div class="absolute inset-0 halftone-overlay opacity-30 pointer-events-none"></div>
+      <div class="absolute inset-0 halftone-overlay opacity-25 pointer-events-none"></div>
       
       <div class="absolute -right-12 top-16 w-48 h-48 rounded-full border-[12px] border-[#8b5cf6]/20 pointer-events-none wrapped-ring"></div>
       <div class="absolute -left-16 bottom-24 w-56 h-56 rounded-full border-[16px] border-[#22ff55]/15 pointer-events-none wrapped-ring" style="animation-delay: 1s;"></div>
@@ -455,14 +474,122 @@
           <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#22ff55] mt-1.5">8 COUNTRIES</p>
         </div>
 
-        <!-- Globo 3D con vera mappa -->
-        <div class="relative flex-1 my-3 rounded-2xl border border-white/10 overflow-hidden min-h-[320px] bg-black">
-          <canvas id="globe-canvas"></canvas>
-          <!-- Overlay per mostrare il nome del paese in primo piano -->
-          <div id="globe-focus-label" class="absolute bottom-4 left-0 right-0 text-center pointer-events-none opacity-0 transition-opacity duration-300">
-            <span class="inline-block px-4 py-1.5 rounded-full bg-black/80 border border-[#22ff55]/60 text-[#22ff55] text-xs font-black uppercase tracking-widest shadow-lg">
-              <span id="globe-focus-flag">🇨🇦</span> <span id="globe-focus-name">CANADA</span>
-            </span>
+        <!-- Mappa 2D realistica con pin posizionati -->
+        <div class="relative my-3 rounded-2xl border border-white/10 overflow-hidden bg-zinc-950/70 flex-1 flex items-center justify-center">
+          
+          <!-- Contenitore mappa con aspect ratio fisso -->
+          <div class="relative w-full" style="aspect-ratio: 2 / 1;">
+            
+            <!-- SVG del mappamondo realistico (world.svg da Simplemaps / Wikimedia) -->
+            <!-- Uso una mappa SVG pubblica con tutti i paesi -->
+            <img 
+              id="world-map-img"
+              src="https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg" 
+              alt="World Map"
+              crossorigin="anonymous"
+            />
+
+            <!-- Pin posizionati in percentuale sul contenitore -->
+            <!-- Le coordinate sono calcolate sulla proiezione equirettangolare -->
+            <!-- x = (lng + 180) / 360 * 100% -->
+            <!-- y = (90 - lat) / 180 * 100% -->
+
+            <!-- CANADA: lat 56.13, lng -106.34 → x 20.46%, y 18.82% -->
+            <div class="absolute pointer-events-none" style="left: 20.46%; top: 18.82%; opacity: 0;" id="pin-0">
+              <div class="ping-ring absolute w-8 h-8 border-2 border-[#22ff55] rounded-full" style="left: 50%; top: 50%;"></div>
+              <div class="pin-pop absolute" style="transform-origin: bottom center;">
+                <svg width="26" height="34" viewBox="0 0 24 32" fill="none">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/>
+                  <circle cx="12" cy="12" r="5" fill="#0a0a12"/>
+                </svg>
+              </div>
+              <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[8px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">CANADA 🇨🇦</div>
+            </div>
+
+            <!-- USA: lat 37.09, lng -95.71 → x 23.41%, y 29.39% -->
+            <div class="absolute pointer-events-none" style="left: 23.41%; top: 29.39%; opacity: 0;" id="pin-1">
+              <div class="ping-ring absolute w-8 h-8 border-2 border-[#22ff55] rounded-full" style="left: 50%; top: 50%;"></div>
+              <div class="pin-pop absolute" style="transform-origin: bottom center;">
+                <svg width="26" height="34" viewBox="0 0 24 32" fill="none">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/>
+                  <circle cx="12" cy="12" r="5" fill="#0a0a12"/>
+                </svg>
+              </div>
+              <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[8px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">USA 🇺🇸</div>
+            </div>
+
+            <!-- IRELAND: lat 53.14, lng -7.69 → x 47.86%, y 20.48% -->
+            <div class="absolute pointer-events-none" style="left: 47.86%; top: 20.48%; opacity: 0;" id="pin-2">
+              <div class="ping-ring absolute w-8 h-8 border-2 border-[#22ff55] rounded-full" style="left: 50%; top: 50%;"></div>
+              <div class="pin-pop absolute" style="transform-origin: bottom center;">
+                <svg width="26" height="34" viewBox="0 0 24 32" fill="none">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/>
+                  <circle cx="12" cy="12" r="5" fill="#0a0a12"/>
+                </svg>
+              </div>
+              <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[8px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">IRELAND 🇮🇪</div>
+            </div>
+
+            <!-- UK: lat 55.37, lng -3.43 → x 49.04%, y 19.24% -->
+            <div class="absolute pointer-events-none" style="left: 49.04%; top: 19.24%; opacity: 0;" id="pin-3">
+              <div class="ping-ring absolute w-8 h-8 border-2 border-[#22ff55] rounded-full" style="left: 50%; top: 50%;"></div>
+              <div class="pin-pop absolute" style="transform-origin: bottom center;">
+                <svg width="26" height="34" viewBox="0 0 24 32" fill="none">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/>
+                  <circle cx="12" cy="12" r="5" fill="#0a0a12"/>
+                </svg>
+              </div>
+              <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[8px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">UK 🇬🇧</div>
+            </div>
+
+            <!-- FRANCE: lat 46.22, lng 2.21 → x 50.61%, y 24.32% -->
+            <div class="absolute pointer-events-none" style="left: 50.61%; top: 24.32%; opacity: 0;" id="pin-4">
+              <div class="ping-ring absolute w-8 h-8 border-2 border-[#22ff55] rounded-full" style="left: 50%; top: 50%;"></div>
+              <div class="pin-pop absolute" style="transform-origin: bottom center;">
+                <svg width="26" height="34" viewBox="0 0 24 32" fill="none">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/>
+                  <circle cx="12" cy="12" r="5" fill="#0a0a12"/>
+                </svg>
+              </div>
+              <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[8px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">FRANCE 🇫🇷</div>
+            </div>
+
+            <!-- SWITZERLAND: lat 46.81, lng 8.22 → x 52.28%, y 23.99% -->
+            <div class="absolute pointer-events-none" style="left: 52.28%; top: 23.99%; opacity: 0;" id="pin-5">
+              <div class="ping-ring absolute w-8 h-8 border-2 border-[#22ff55] rounded-full" style="left: 50%; top: 50%;"></div>
+              <div class="pin-pop absolute" style="transform-origin: bottom center;">
+                <svg width="26" height="34" viewBox="0 0 24 32" fill="none">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/>
+                  <circle cx="12" cy="12" r="5" fill="#0a0a12"/>
+                </svg>
+              </div>
+              <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[8px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">SWITZERLAND 🇨🇭</div>
+            </div>
+
+            <!-- SLOVENIA: lat 46.15, lng 14.99 → x 54.16%, y 24.36% -->
+            <div class="absolute pointer-events-none" style="left: 54.16%; top: 24.36%; opacity: 0;" id="pin-6">
+              <div class="ping-ring absolute w-8 h-8 border-2 border-[#22ff55] rounded-full" style="left: 50%; top: 50%;"></div>
+              <div class="pin-pop absolute" style="transform-origin: bottom center;">
+                <svg width="26" height="34" viewBox="0 0 24 32" fill="none">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/>
+                  <circle cx="12" cy="12" r="5" fill="#0a0a12"/>
+                </svg>
+              </div>
+              <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[8px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">SLOVENIA 🇸🇮</div>
+            </div>
+
+            <!-- JAPAN: lat 36.20, lng 138.25 → x 88.40%, y 29.89% -->
+            <div class="absolute pointer-events-none" style="left: 88.40%; top: 29.89%; opacity: 0;" id="pin-7">
+              <div class="ping-ring absolute w-8 h-8 border-2 border-[#22ff55] rounded-full" style="left: 50%; top: 50%;"></div>
+              <div class="pin-pop absolute" style="transform-origin: bottom center;">
+                <svg width="26" height="34" viewBox="0 0 24 32" fill="none">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20c0-6.63-5.37-12-12-12z" fill="#22ff55" stroke="#0a0a12" stroke-width="1.5"/>
+                  <circle cx="12" cy="12" r="5" fill="#0a0a12"/>
+                </svg>
+              </div>
+              <div class="label-pop absolute whitespace-nowrap px-1.5 py-0.5 rounded bg-black/90 border border-[#22ff55]/60 text-[8px] font-black text-white uppercase tracking-tight" style="left: 50%; bottom: -18px; opacity: 0;">JAPAN 🇯🇵</div>
+            </div>
+
           </div>
         </div>
 
@@ -650,7 +777,7 @@
     // STATE
     // =========================================================================
     const TOTAL_SLIDES = 6;
-    const SLIDE_DURATIONS = [5000, 8500, 8000, 5500, 11000, 9000];
+    const SLIDE_DURATIONS = [5000, 8500, 8000, 5500, 9500, 9000];
 
     let currentSlide = 0;
     let isPaused = false;
@@ -666,30 +793,8 @@
     let packAnimationTimeout = null;
     let mapAnimationTimeouts = [];
 
-    // Three.js globe
-    let globeScene, globeCamera, globeRenderer, globeGroup, globeAnimationId;
-    let globeFlags = [];
-    let globeSphereRef = null;
-    let globeCurrentRotation = { x: 0, y: 0 };
-    let globeTargetRotation = { x: 0, y: 0 };
-    let globeIsAnimating = false;
-    let globeAutoRotate = false;
-    let globeAutoRotateSpeed = 0.0005;
-
     const DB_NAME = 'TheGrindWrappedDB_v1';
     const STORE_NAME = 'mediaStore';
-
-    // Paesi con coordinate reali
-    const COUNTRIES = [
-      { name: 'CANADA', flag: '🇨🇦', lat: 56.13, lng: -106.34 },
-      { name: 'USA', flag: '🇺🇸', lat: 37.09, lng: -95.71 },
-      { name: 'IRELAND', flag: '🇮🇪', lat: 53.14, lng: -7.69 },
-      { name: 'UK', flag: '🇬🇧', lat: 55.37, lng: -3.43 },
-      { name: 'FRANCE', flag: '🇫🇷', lat: 46.22, lng: 2.21 },
-      { name: 'SWITZERLAND', flag: '🇨🇭', lat: 46.81, lng: 8.22 },
-      { name: 'SLOVENIA', flag: '🇸🇮', lat: 46.15, lng: 14.99 },
-      { name: 'JAPAN', flag: '🇯🇵', lat: 36.20, lng: 138.25 }
-    ];
 
     function openDB() {
       return new Promise((resolve, reject) => {
@@ -967,289 +1072,87 @@
     }
 
     // =========================================================================
-    // THREE.JS REAL GLOBE — FIX MATEMATICA
+    // MAP ANIMATION (2D con pin reali)
     // =========================================================================
-    
-    // Converte lat/lng in coordinate 3D sulla sfera (allineate con la texture equirettangolare)
-    function latLngToVector3(lat, lng, radius) {
-      const phi = (90 - lat) * (Math.PI / 180);
-      const theta = (lng + 180) * (Math.PI / 180);
-      const x = -(radius * Math.sin(phi) * Math.cos(theta));
-      const z = radius * Math.sin(phi) * Math.sin(theta);
-      const y = radius * Math.cos(phi);
-      return new THREE.Vector3(x, y, z);
-    }
-
-    // Calcola la rotazione del globo per portare il punto (lat,lng) 
-    // ESATTAMENTE davanti alla camera (che guarda da +Z verso -Z)
-    // In Three.js la camera è su z positivo e guarda verso l'origine.
-    // Un punto è frontale quando la sua posizione ruotata ha x=0, y=0, z>0.
-    function getRotationForCountry(country) {
-      // Angolo di rotazione Y: porta la longitudine a 0 (fronte)
-      // theta = (lng + 180) * PI/180. Quando il globo è ruotato di -theta + PI/2,
-      // il punto si trova sul fronte.
-      const rotY = -((country.lng + 180) * Math.PI / 180) - Math.PI / 2;
-      
-      // Angolo di rotazione X: porta la latitudine a 0 (equatore al centro)
-      // phi = (90 - lat) * PI/180. Ruotando di (phi - PI/2) portiamo il punto all'equatore
-      const rotX = (country.lat * Math.PI / 180);
-      
-      return { rotX, rotY };
-    }
-
-    function initGlobe() {
-      const canvas = document.getElementById('globe-canvas');
-      const container = canvas.parentElement;
-      const width = container.clientWidth;
-      const height = container.clientHeight;
-
-      globeScene = new THREE.Scene();
-      
-      globeCamera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
-      globeCamera.position.z = 3.2;
-
-      globeRenderer = new THREE.WebGLRenderer({
-        canvas: canvas,
-        alpha: true,
-        antialias: true,
-        preserveDrawingBuffer: true
-      });
-      globeRenderer.setSize(width, height);
-      globeRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-      globeGroup = new THREE.Group();
-      globeScene.add(globeGroup);
-
-      // Sfera del mondo con texture NASA
-      const sphereGeo = new THREE.SphereGeometry(1, 64, 64);
-      
-      const textureLoader = new THREE.TextureLoader();
-      textureLoader.setCrossOrigin('anonymous');
-      
-      textureLoader.load(
-        'https://unpkg.com/three-globe/example/img/earth-dark.jpg',
-        (texture) => {
-          if (THREE.SRGBColorSpace) texture.colorSpace = THREE.SRGBColorSpace;
-          else if (THREE.sRGBEncoding) texture.encoding = THREE.sRGBEncoding;
-          
-          const sphereMat = new THREE.MeshPhongMaterial({
-            map: texture,
-            shininess: 5,
-            specular: new THREE.Color(0x111111)
-          });
-          const sphere = new THREE.Mesh(sphereGeo, sphereMat);
-          globeGroup.add(sphere);
-          globeSphereRef = sphere;
-        },
-        undefined,
-        (err) => {
-          console.warn('Texture Earth non caricata, uso fallback', err);
-          const sphereMat = new THREE.MeshPhongMaterial({
-            color: 0x1e1b4b,
-            shininess: 15,
-            specular: new THREE.Color(0x222222)
-          });
-          const sphere = new THREE.Mesh(sphereGeo, sphereMat);
-          globeGroup.add(sphere);
-          globeSphereRef = sphere;
+    function playMapAnimation() {
+      // Reset
+      for (let i = 0; i < 8; i++) {
+        const pin = document.getElementById(`pin-${i}`);
+        const summary = document.getElementById(`summary-${i}`);
+        if (pin) {
+          pin.style.opacity = '0';
+          const pinEl = pin.querySelector('.pin-pop');
+          const labelEl = pin.querySelector('.label-pop');
+          const ringEl = pin.querySelector('.ping-ring');
+          if (pinEl) pinEl.style.animation = 'none';
+          if (labelEl) { labelEl.style.animation = 'none'; labelEl.style.opacity = '0'; }
+          if (ringEl) ringEl.style.animation = 'none';
         }
-      );
-
-      // Atmosfera
-      const atmoGeo = new THREE.SphereGeometry(1.08, 64, 64);
-      const atmoMat = new THREE.MeshBasicMaterial({
-        color: 0x8b5cf6,
-        transparent: true,
-        opacity: 0.15,
-        side: THREE.BackSide
-      });
-      const atmo = new THREE.Mesh(atmoGeo, atmoMat);
-      globeGroup.add(atmo);
-
-      // Luci
-      const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
-      globeScene.add(ambientLight);
-      
-      const directionalLight = new THREE.DirectionalLight(0xffffff, 1.1);
-      directionalLight.position.set(5, 3, 5);
-      globeScene.add(directionalLight);
-      
-      const directionalLight2 = new THREE.DirectionalLight(0x8b5cf6, 0.4);
-      directionalLight2.position.set(-5, -3, 5);
-      globeScene.add(directionalLight2);
-
-      // Crea sprite bandiere
-      globeFlags = [];
-      COUNTRIES.forEach((country, idx) => {
-        const pos = latLngToVector3(country.lat, country.lng, 1.02);
-        
-        // Sprite bandiera
-        const canvasFlag = document.createElement('canvas');
-        canvasFlag.width = 128;
-        canvasFlag.height = 128;
-        const ctx = canvasFlag.getContext('2d');
-        
-        ctx.beginPath();
-        ctx.arc(64, 64, 56, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(0,0,0,0.95)';
-        ctx.fill();
-        ctx.strokeStyle = '#22ff55';
-        ctx.lineWidth = 6;
-        ctx.stroke();
-        
-        ctx.font = '64px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(country.flag, 64, 68);
-
-        const texture = new THREE.CanvasTexture(canvasFlag);
-        const spriteMat = new THREE.SpriteMaterial({
-          map: texture,
-          transparent: true,
-          opacity: 0,
-          depthTest: false
-        });
-        const sprite = new THREE.Sprite(spriteMat);
-        sprite.position.copy(pos);
-        sprite.scale.set(0.28, 0.28, 1);
-        sprite.userData = { country, index: idx, basePosition: pos.clone(), currentScale: 0, targetOpacity: 0, targetScale: 0 };
-        globeGroup.add(sprite);
-        globeFlags.push(sprite);
-
-        // Perno
-        const pinGeo = new THREE.BufferGeometry().setFromPoints([
-          new THREE.Vector3(pos.x * 0.98, pos.y * 0.98, pos.z * 0.98),
-          pos.clone().multiplyScalar(1.12)
-        ]);
-        const pinMat = new THREE.LineBasicMaterial({
-          color: 0x22ff55,
-          transparent: true,
-          opacity: 0
-        });
-        const pin = new THREE.Line(pinGeo, pinMat);
-        pin.userData = { index: idx };
-        globeGroup.add(pin);
-        sprite.userData.pin = pin;
-      });
-
-      animateGlobe();
-
-      window.addEventListener('resize', () => {
-        const w = container.clientWidth;
-        const h = container.clientHeight;
-        globeCamera.aspect = w / h;
-        globeCamera.updateProjectionMatrix();
-        globeRenderer.setSize(w, h);
-      });
-    }
-
-    function animateGlobe() {
-      globeAnimationId = requestAnimationFrame(animateGlobe);
-      
-      if (!globeGroup) return;
-
-      if (globeIsAnimating) {
-        // Interpolazione fluida della rotazione
-        globeCurrentRotation.x += (globeTargetRotation.x - globeCurrentRotation.x) * 0.06;
-        globeCurrentRotation.y += (globeTargetRotation.y - globeCurrentRotation.y) * 0.06;
-      } else if (globeAutoRotate) {
-        globeCurrentRotation.y += globeAutoRotateSpeed;
+        if (summary) {
+          summary.style.opacity = '0';
+          summary.style.transform = 'scale(0.9)';
+          summary.style.transition = 'none';
+        }
       }
-      
-      globeGroup.rotation.x = globeCurrentRotation.x;
-      globeGroup.rotation.y = globeCurrentRotation.y;
-
-      globeFlags.forEach((sprite) => {
-        const target = sprite.userData.targetOpacity || 0;
-        const current = sprite.material.opacity;
-        sprite.material.opacity = current + (target - current) * 0.15;
-        
-        const targetScale = sprite.userData.targetScale || 0;
-        const currentScale = sprite.userData.currentScale || 0;
-        sprite.userData.currentScale = currentScale + (targetScale - currentScale) * 0.18;
-        const baseScale = 0.28;
-        sprite.scale.set(baseScale * sprite.userData.currentScale, baseScale * sprite.userData.currentScale, 1);
-
-        if (sprite.userData.pin) {
-          sprite.userData.pin.material.opacity = target * 0.6;
-        }
-      });
-
-      globeRenderer.render(globeScene, globeCamera);
-    }
-
-    function animateGlobeFlags() {
-      globeFlags.forEach(s => {
-        s.userData.targetOpacity = 0;
-        s.userData.targetScale = 0;
-      });
-      document.querySelectorAll('[id^="summary-"]').forEach(s => {
-        s.style.opacity = '0';
-        s.style.transform = 'scale(0.9)';
-      });
-      document.getElementById('globe-focus-label').style.opacity = '0';
 
       mapAnimationTimeouts.forEach(t => clearTimeout(t));
       mapAnimationTimeouts = [];
 
-      // Per ogni paese: ruota il globo per portarlo in fronte, poi mostra la bandiera
-      globeFlags.forEach((sprite, idx) => {
-        const delay = idx * 1200 + 400;
+      // Anima i pin in sequenza (500ms tra uno e l'altro)
+      for (let i = 0; i < 8; i++) {
         const t = setTimeout(() => {
-          const country = COUNTRIES[idx];
-          const rot = getRotationForCountry(country);
+          const pin = document.getElementById(`pin-${i}`);
+          const summary = document.getElementById(`summary-${i}`);
           
-          // Se il target Y è molto distante dalla posizione corrente, 
-          // ruota nella direzione più breve (evita giri completi)
-          let targetY = rot.rotY;
-          let currentY = globeCurrentRotation.y;
-          while (targetY - currentY > Math.PI) targetY -= 2 * Math.PI;
-          while (targetY - currentY < -Math.PI) targetY += 2 * Math.PI;
-          
-          globeTargetRotation.x = rot.rotX;
-          globeTargetRotation.y = targetY;
-          globeIsAnimating = true;
-          globeAutoRotate = false;
-          
-          // Dopo la rotazione, mostra la bandiera
-          setTimeout(() => {
-            globeIsAnimating = false;
-            sprite.userData.targetOpacity = 1;
-            sprite.userData.targetScale = 1;
+          if (pin) {
+            pin.style.opacity = '1';
+            const pinEl = pin.querySelector('.pin-pop');
+            const labelEl = pin.querySelector('.label-pop');
+            const ringEl = pin.querySelector('.ping-ring');
             
-            const focusLabel = document.getElementById('globe-focus-label');
-            document.getElementById('globe-focus-flag').textContent = country.flag;
-            document.getElementById('globe-focus-name').textContent = country.name;
-            focusLabel.style.opacity = '1';
-            
-            const summary = document.getElementById(`summary-${idx}`);
-            if (summary) {
+            // Trigger reflow per riavviare l'animazione
+            if (pinEl) {
+              void pinEl.offsetWidth;
+              pinEl.style.animation = 'popPin 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards';
+            }
+            if (ringEl) {
+              void ringEl.offsetWidth;
+              ringEl.style.animation = 'pingRing 1.5s cubic-bezier(0.16, 1, 0.3, 1) infinite';
+            }
+            if (labelEl) {
+              setTimeout(() => {
+                void labelEl.offsetWidth;
+                labelEl.style.animation = 'fadeUpLabel 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards';
+                labelEl.style.opacity = '1';
+              }, 150);
+            }
+          }
+          
+          if (summary) {
+            setTimeout(() => {
               summary.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
               summary.style.opacity = '1';
               summary.style.transform = 'scale(1)';
-            }
-          }, 700);
-        }, delay);
+            }, 200);
+          }
+        }, i * 500 + 300);
         
         mapAnimationTimeouts.push(t);
-      });
+      }
     }
 
-    function stopGlobeAnimation() {
+    function stopMapAnimation() {
       mapAnimationTimeouts.forEach(t => clearTimeout(t));
       mapAnimationTimeouts = [];
-      globeFlags.forEach(s => {
-        s.userData.targetOpacity = 0;
-        s.userData.targetScale = 0;
-      });
-      document.querySelectorAll('[id^="summary-"]').forEach(s => {
-        s.style.opacity = '0';
-        s.style.transform = 'scale(0.9)';
-      });
-      const label = document.getElementById('globe-focus-label');
-      if (label) label.style.opacity = '0';
-      globeIsAnimating = false;
-      globeAutoRotate = false;
+      for (let i = 0; i < 8; i++) {
+        const pin = document.getElementById(`pin-${i}`);
+        const summary = document.getElementById(`summary-${i}`);
+        if (pin) pin.style.opacity = '0';
+        if (summary) {
+          summary.style.opacity = '0';
+          summary.style.transform = 'scale(0.9)';
+        }
+      }
     }
 
     // =========================================================================
@@ -1317,23 +1220,10 @@
       }
 
       if (currentSlide === 4) {
-        if (!globeScene) {
-          setTimeout(() => {
-            initGlobe();
-            // Imposta rotazione iniziale che mostra l'Atlantico
-            globeCurrentRotation = { x: 0.4, y: -Math.PI / 2 };
-            globeTargetRotation = { x: 0.4, y: -Math.PI / 2 };
-            globeAutoRotate = true;
-            setTimeout(animateGlobeFlags, 600);
-          }, 200);
-        } else {
-          globeCurrentRotation = { x: 0.4, y: -Math.PI / 2 };
-          globeTargetRotation = { x: 0.4, y: -Math.PI / 2 };
-          globeAutoRotate = true;
-          setTimeout(animateGlobeFlags, 600);
-        }
+        stopMapAnimation();
+        setTimeout(playMapAnimation, 300);
       } else {
-        stopGlobeAnimation();
+        stopMapAnimation();
       }
 
       document.body.classList.remove('clean-record-mode');
@@ -1344,7 +1234,7 @@
 
     function replayAll() {
       resetPackAnimation();
-      stopGlobeAnimation();
+      stopMapAnimation();
       goToSlide(0);
       setPaused(false);
     }
@@ -1413,7 +1303,7 @@
     }
 
     // =========================================================================
-    // EXPORT VIDEO — WebCodecs + mp4-muxer
+    // EXPORT VIDEO
     // =========================================================================
     const EXPORT_W = 1080;
     const EXPORT_H = 1920;
@@ -1466,7 +1356,7 @@
 
       setPaused(true);
       resetPackAnimation();
-      stopGlobeAnimation();
+      stopMapAnimation();
 
       showExportOverlay('Inizializzazione encoder MP4...');
       setExportProgress(0);
