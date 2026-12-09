@@ -70,8 +70,6 @@
         0 0 28px rgba(34,255,85,0.45);
     }
 
-    .wrapped-card-border { box-shadow: 4px 4px 0px #8b5cf6, -2px -2px 0px #22ff55; }
-
     .slide {
       position: absolute; inset: 0;
       display: none; flex-direction: column;
@@ -87,58 +85,82 @@
       0%, 100% { filter: drop-shadow(0 0 10px rgba(34,255,85,0.4)); }
       50% { filter: drop-shadow(0 0 22px rgba(34,255,85,0.85)); }
     }
-    @keyframes tearTop {
-      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(-130%) rotate(-8deg); opacity: 0; }
-    }
-    @keyframes tearBottom {
-      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(130%) rotate(4deg); opacity: 0; }
-    }
-    @keyframes cardPopIn {
-      0% { opacity: 0; transform: scale(0.82) translateY(24px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    @keyframes rapidFlashIn {
-      0% { transform: scale(1.06); opacity: 0.75; }
-      100% { transform: scale(1); opacity: 1; }
-    }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .animate-float { animation: floatSlow 4.5s ease-in-out infinite; }
-    .animate-glow { animation: pulseGlow 2.8s ease-in-out infinite; }
-    .pack-torn-top { animation: tearTop 0.65s cubic-bezier(0.22,1,0.36,1) forwards; }
-    .pack-torn-bottom { animation: tearBottom 0.75s cubic-bezier(0.22,1,0.36,1) forwards; }
-    .crew-card-reveal { animation: cardPopIn 0.55s cubic-bezier(0.16,1,0.3,1) backwards; }
-    .rapid-photo-enter { animation: rapidFlashIn 0.14s cubic-bezier(0.16,1,0.3,1) forwards; }
+    /* Strappo pacchetto: alto e basso si separano verso l'esterno */
+    @keyframes packTearTop {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+      60%  { transform: translateY(-40%) rotate(-6deg); opacity: 0.9; }
+      100% { transform: translateY(-140%) rotate(-14deg); opacity: 0; }
+    }
+    @keyframes packTearBottom {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+      60%  { transform: translateY(35%) rotate(4deg); opacity: 0.9; }
+      100% { transform: translateY(140%) rotate(12deg); opacity: 0; }
+    }
+    @keyframes revealFlash {
+      0%   { opacity: 0; transform: scale(0.94); filter: brightness(1.6); }
+      40%  { opacity: 1; transform: scale(1);    filter: brightness(1.15); }
+      100% { opacity: 1; transform: scale(1);    filter: brightness(1); }
+    }
+    @keyframes shimmerSweep {
+      0%   { transform: translateX(-120%) skewX(-18deg); }
+      100% { transform: translateX(220%)  skewX(-18deg); }
+    }
+    @keyframes packPulse {
+      0%, 100% { transform: scale(1) rotate(-1deg); }
+      50%      { transform: scale(1.03) rotate(1deg); }
+    }
 
-    .foil-pack {
+    .pack-top-torn    { animation: packTearTop    0.9s cubic-bezier(0.22,1,0.36,1) forwards; }
+    .pack-bottom-torn { animation: packTearBottom 0.9s cubic-bezier(0.22,1,0.36,1) forwards; }
+    .reveal-flash     { animation: revealFlash    0.65s cubic-bezier(0.16,1,0.3,1) forwards; }
+    .pack-breathe     { animation: packPulse      3s ease-in-out infinite; }
+
+    /* Effetto argento metallico per il pacchetto */
+    .silver-pack {
       background:
-        linear-gradient(135deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.02) 35%, rgba(139,92,246,0.22) 50%, rgba(34,255,85,0.18) 70%, rgba(255,255,255,0.12) 100%),
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 6px),
-        #121216;
-      border: 1px solid rgba(255,255,255,0.22);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.85), inset 0 0 30px rgba(139,92,246,0.2);
+        linear-gradient(135deg, #f4f4f5 0%, #d4d4d8 18%, #a1a1aa 34%, #e4e4e7 50%, #71717a 68%, #d4d4d8 84%, #f4f4f5 100%),
+        #d4d4d8;
+      border: 1px solid rgba(255,255,255,0.6);
+      box-shadow:
+        0 24px 60px rgba(0,0,0,0.85),
+        inset 0 2px 8px rgba(255,255,255,0.85),
+        inset 0 -8px 20px rgba(0,0,0,0.35);
+      position: relative;
+      overflow: hidden;
     }
-    .foil-crimp {
-      background-image: repeating-linear-gradient(90deg,
-        rgba(255,255,255,0.18) 0px, rgba(255,255,255,0.18) 3px,
-        rgba(0,0,0,0.6) 3px, rgba(0,0,0,0.6) 6px);
-    }
-    .holo-card {
-      background: linear-gradient(155deg, #16161d 0%, #0d0d12 100%);
-      position: relative; overflow: hidden;
-    }
-    .holo-card::after {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(125deg, transparent 30%, rgba(34,255,85,0.12) 48%, rgba(139,92,246,0.16) 54%, transparent 70%);
+    .silver-pack::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.85) 48%, transparent 62%);
+      animation: shimmerSweep 3.2s ease-in-out infinite;
       pointer-events: none;
+      mix-blend-mode: screen;
+    }
+    .silver-crimp {
+      background-image: repeating-linear-gradient(90deg,
+        rgba(255,255,255,0.85) 0px, rgba(255,255,255,0.85) 2px,
+        rgba(80,80,90,0.85) 2px, rgba(80,80,90,0.85) 4px,
+        rgba(180,180,190,0.85) 4px, rgba(180,180,190,0.85) 6px);
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.4), inset 0 -2px 4px rgba(0,0,0,0.4);
+    }
+    /* Bordo strappato (zigzag) del pacchetto */
+    .torn-edge {
+      height: 14px;
+      background:
+        linear-gradient(135deg, transparent 50%, #d4d4d8 50%) 0 0 / 10px 10px repeat-x,
+        linear-gradient(45deg,  transparent 50%, #a1a1aa 50%) 0 0 / 10px 10px repeat-x;
     }
 
+    /* Logo The Grind come "sticker" sul pacchetto */
     .grind-logo {
       mix-blend-mode: lighten;
-      display: block; width: 100%; height: auto;
-      filter: drop-shadow(0 6px 18px rgba(0,0,0,0.9));
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.6));
     }
 
     body.clean-record-mode .ui-chrome {
@@ -254,70 +276,74 @@
       </div>
     </section>
 
-    <!-- ============ SLIDE 2 ============ -->
+    <!-- ============ SLIDE 2 — CREW ============ -->
     <section class="slide bg-[#09090b] grid-bg" data-slide="1">
       <div class="absolute inset-0 halftone-purple opacity-60 pointer-events-none"></div>
+
+      <!-- Header -->
       <div class="relative z-20 pt-14 px-5 text-center">
         <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-[#22ff55]">THE GRIND CREW</p>
         <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white mt-0.5">RESIDENT ARTISTS</h2>
       </div>
 
       <div class="relative z-20 flex-1 flex flex-col items-center justify-center px-5 pb-8">
-        <div id="crew-cards-grid" class="w-full grid grid-cols-2 gap-3 opacity-0 pointer-events-none transition-opacity duration-300">
-          <div class="holo-card rounded-2xl border border-[#22ff55]/60 p-2.5 flex flex-col justify-between shadow-[3px_3px_0px_#22ff55]">
-            <div class="flex items-center justify-between text-[9px] font-extrabold uppercase tracking-wider text-[#22ff55] mb-1.5"><span>01 · FOUNDER</span><span>★</span></div>
-            <div class="relative w-full aspect-[4/5] rounded-xl bg-zinc-900 overflow-hidden border border-white/10 mb-2 flex items-center justify-center">
-              <img id="crew-img-0" src="" alt="Claudia Bindi" class="hidden w-full h-full object-cover" />
-              <div id="crew-placeholder-0" class="flex flex-col items-center justify-center text-center p-2"><span class="text-lg font-black text-white/30">CB</span><span class="text-[9px] text-white/40 mt-0.5">Portrait</span></div>
-              <label class="ui-chrome absolute bottom-1.5 right-1.5 z-40 w-6 h-6 rounded-full bg-black/80 border border-white/25 flex items-center justify-center text-white text-xs cursor-pointer hover:bg-[#22ff55] hover:text-black transition">+<input type="file" accept="image/*" class="hidden" onchange="handleCrewUpload(event, 0)" /></label>
-            </div>
-            <div><p class="text-xs font-black uppercase tracking-tight text-white leading-tight">Claudia Bindi</p><p class="text-[10px] font-medium text-white/60 truncate">@claudiabinditattoo</p></div>
-          </div>
-          <div class="holo-card rounded-2xl border border-[#8b5cf6]/70 p-2.5 flex flex-col justify-between shadow-[3px_3px_0px_#8b5cf6]">
-            <div class="flex items-center justify-between text-[9px] font-extrabold uppercase tracking-wider text-[#a78bfa] mb-1.5"><span>02 · RESIDENT</span><span>★</span></div>
-            <div class="relative w-full aspect-[4/5] rounded-xl bg-zinc-900 overflow-hidden border border-white/10 mb-2 flex items-center justify-center">
-              <img id="crew-img-1" src="" alt="Posco Losco" class="hidden w-full h-full object-cover" />
-              <div id="crew-placeholder-1" class="flex flex-col items-center justify-center text-center p-2"><span class="text-lg font-black text-white/30">PL</span><span class="text-[9px] text-white/40 mt-0.5">Portrait</span></div>
-              <label class="ui-chrome absolute bottom-1.5 right-1.5 z-40 w-6 h-6 rounded-full bg-black/80 border border-white/25 flex items-center justify-center text-white text-xs cursor-pointer hover:bg-[#22ff55] hover:text-black transition">+<input type="file" accept="image/*" class="hidden" onchange="handleCrewUpload(event, 1)" /></label>
-            </div>
-            <div><p class="text-xs font-black uppercase tracking-tight text-white leading-tight">Posco Losco</p><p class="text-[10px] font-medium text-white/60 truncate">@posco_losco_tats</p></div>
-          </div>
-          <div class="holo-card rounded-2xl border border-[#8b5cf6]/70 p-2.5 flex flex-col justify-between shadow-[3px_3px_0px_#8b5cf6]">
-            <div class="flex items-center justify-between text-[9px] font-extrabold uppercase tracking-wider text-[#a78bfa] mb-1.5"><span>03 · RESIDENT</span><span>★</span></div>
-            <div class="relative w-full aspect-[4/5] rounded-xl bg-zinc-900 overflow-hidden border border-white/10 mb-2 flex items-center justify-center">
-              <img id="crew-img-2" src="" alt="Egodì" class="hidden w-full h-full object-cover" />
-              <div id="crew-placeholder-2" class="flex flex-col items-center justify-center text-center p-2"><span class="text-lg font-black text-white/30">EG</span><span class="text-[9px] text-white/40 mt-0.5">Portrait</span></div>
-              <label class="ui-chrome absolute bottom-1.5 right-1.5 z-40 w-6 h-6 rounded-full bg-black/80 border border-white/25 flex items-center justify-center text-white text-xs cursor-pointer hover:bg-[#22ff55] hover:text-black transition">+<input type="file" accept="image/*" class="hidden" onchange="handleCrewUpload(event, 2)" /></label>
-            </div>
-            <div><p class="text-xs font-black uppercase tracking-tight text-white leading-tight">Egodì</p><p class="text-[10px] font-medium text-white/60 truncate">@egodi.ink</p></div>
-          </div>
-          <div class="holo-card rounded-2xl border border-[#22ff55]/60 p-2.5 flex flex-col justify-between shadow-[3px_3px_0px_#22ff55]">
-            <div class="flex items-center justify-between text-[9px] font-extrabold uppercase tracking-wider text-[#22ff55] mb-1.5"><span>04 · RESIDENT</span><span>★</span></div>
-            <div class="relative w-full aspect-[4/5] rounded-xl bg-zinc-900 overflow-hidden border border-white/10 mb-2 flex items-center justify-center">
-              <img id="crew-img-3" src="" alt="Davide Saba" class="hidden w-full h-full object-cover" />
-              <div id="crew-placeholder-3" class="flex flex-col items-center justify-center text-center p-2"><span class="text-lg font-black text-white/30">DS</span><span class="text-[9px] text-white/40 mt-0.5">Portrait</span></div>
-              <label class="ui-chrome absolute bottom-1.5 right-1.5 z-40 w-6 h-6 rounded-full bg-black/80 border border-white/25 flex items-center justify-center text-white text-xs cursor-pointer hover:bg-[#22ff55] hover:text-black transition">+<input type="file" accept="image/*" class="hidden" onchange="handleCrewUpload(event, 3)" /></label>
-            </div>
-            <div><p class="text-xs font-black uppercase tracking-tight text-white leading-tight">Davide Saba</p><p class="text-[10px] font-medium text-white/60 truncate">@davdiesaba</p></div>
-          </div>
+
+        <!-- ============ REVEAL FINALE (foto completa con card) ============ -->
+        <div id="crew-reveal" class="absolute inset-0 hidden z-40 items-center justify-center bg-black">
+          <img
+            src="crew-reveal.png"
+            alt="The Grind Crew"
+            class="w-full h-full object-contain"
+            draggable="false"
+          />
         </div>
 
-        <div id="booster-pack-wrapper" class="absolute inset-x-8 top-6 bottom-10 z-30 flex flex-col items-center justify-center cursor-pointer" onclick="openBoosterPack()">
-          <div id="pack-top-strip" class="w-full max-w-[260px] h-11 foil-pack foil-crimp rounded-t-xl border-b-2 border-dashed border-[#22ff55] flex items-center justify-between px-3">
-            <span class="text-[9px] font-black tracking-widest text-[#22ff55]">TEAR HERE ✂</span>
-            <span class="text-[9px] font-bold text-white/60">EDITION 01</span>
-          </div>
-          <div id="pack-bottom-body" class="w-full max-w-[260px] flex-1 max-h-[380px] foil-pack rounded-b-xl flex flex-col items-center justify-between p-5 text-center relative overflow-hidden">
-            <div class="w-full flex justify-between text-[9px] font-bold tracking-widest text-white/50 uppercase"><span>4 CARDS</span><span>2024–2026</span></div>
-            <div class="my-auto flex flex-col items-center">
-              <div class="w-40 mb-3"><img src="grind-logo.png" alt="The Grind" class="grind-logo" /></div>
-              <span class="px-3 py-1 rounded-full bg-[#22ff55] text-black text-[11px] font-black uppercase tracking-wider animate-pulse">TAP TO OPEN PACK</span>
+        <!-- ============ PACCHETTO ARGENTO (stato iniziale) ============ -->
+        <div id="booster-pack-wrapper" class="absolute inset-x-8 top-6 bottom-10 z-30 flex flex-col items-center justify-center cursor-pointer pack-breathe" onclick="openBoosterPack()">
+
+          <!-- Busta sigillata -->
+          <div id="pack-sealed" class="relative w-full max-w-[270px] h-full max-h-[440px] flex flex-col">
+
+            <!-- Crimp superiore -->
+            <div class="silver-crimp h-6 rounded-t-sm"></div>
+
+            <!-- Corpo busta -->
+            <div class="silver-pack flex-1 rounded-b-sm flex flex-col items-center justify-between p-5 text-center">
+
+              <!-- Etichetta alta -->
+              <div class="w-full flex justify-between text-[9px] font-black tracking-widest text-zinc-700 uppercase">
+                <span>THE GRIND</span>
+                <span>2Y · 2024–2026</span>
+              </div>
+
+              <!-- Logo sticker centrale -->
+              <div class="my-auto flex flex-col items-center -rotate-6">
+                <div class="w-44 bg-transparent">
+                  <img src="grind-logo.png" alt="The Grind" class="grind-logo" style="mix-blend-mode: normal; filter: drop-shadow(0 3px 0 #000) drop-shadow(0 0 2px #fff);" />
+                </div>
+              </div>
+
+              <!-- Tap hint + crimp inferiore -->
+              <div class="w-full flex flex-col items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-black text-[#22ff55] text-[10px] font-black uppercase tracking-[0.2em] animate-pulse">
+                  TAP TO OPEN PACK
+                </span>
+                <div class="silver-crimp h-5 w-full rounded-sm"></div>
+              </div>
+
             </div>
-            <div class="w-full h-5 foil-crimp rounded opacity-70"></div>
+
+            <!-- Bordo strappato superiore/inferiore (visibile in animazione) -->
+            <div class="absolute top-0 left-0 right-0 torn-edge opacity-70 pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 right-0 torn-edge opacity-70 pointer-events-none" style="transform: rotate(180deg);"></div>
           </div>
+
         </div>
 
-        <button id="btn-reset-pack" onclick="resetBoosterPack()" class="ui-chrome hidden relative z-40 mt-2.5 text-[10px] font-bold uppercase tracking-widest text-white/50 hover:text-[#22ff55] transition">↻ Riapri Bustina</button>
+        <!-- Bottone riapertura -->
+        <button id="btn-reset-pack" onclick="resetBoosterPack()" class="ui-chrome hidden absolute bottom-2 z-50 text-[10px] font-bold uppercase tracking-widest text-white/50 hover:text-[#22ff55] transition">
+          ↻ Riapri Bustina
+        </button>
       </div>
     </section>
 
@@ -566,7 +592,7 @@
 
       <div class="flex border-b border-white/10 px-5 pt-2 gap-4 text-xs font-extrabold uppercase tracking-wider">
         <button id="tab-btn-works" onclick="switchDrawerTab('works')" class="pb-2.5 border-b-2 border-[#22ff55] text-[#22ff55]">Lavori</button>
-        <button id="tab-btn-slots" onclick="switchDrawerTab('slots')" class="pb-2.5 border-b-2 border-transparent text-white/50 hover:text-white">Studio, Crew & Finale</button>
+        <button id="tab-btn-slots" onclick="switchDrawerTab('slots')" class="pb-2.5 border-b-2 border-transparent text-white/50 hover:text-white">Studio & Finale</button>
       </div>
 
       <div class="flex-1 overflow-y-auto p-5 space-y-5">
@@ -620,15 +646,6 @@
             <div><p class="text-xs font-extrabold uppercase text-white">Slide 7 · Foto Gruppo</p><p id="status-slot-group" class="text-[11px] text-white/50">Non caricata</p></div>
             <label class="px-3 py-2 rounded-xl bg-[#8b5cf6] text-white text-xs font-extrabold cursor-pointer">Carica<input type="file" accept="image/*" class="hidden" onchange="handleSingleSlotUpload(event, 'group')" /></label>
           </div>
-          <div class="p-3.5 rounded-2xl bg-zinc-900 border border-white/10 space-y-2.5">
-            <p class="text-xs font-extrabold uppercase text-white">Slide 2 · Ritratti Artisti (Opzionale)</p>
-            <div class="grid grid-cols-2 gap-2">
-              <label class="p-2.5 rounded-xl bg-black/60 border border-white/10 text-xs font-bold text-white flex items-center justify-between cursor-pointer hover:border-[#22ff55]"><span>Claudia</span><span class="text-[#22ff55]">+</span><input type="file" accept="image/*" class="hidden" onchange="handleCrewUpload(event, 0)" /></label>
-              <label class="p-2.5 rounded-xl bg-black/60 border border-white/10 text-xs font-bold text-white flex items-center justify-between cursor-pointer hover:border-[#22ff55]"><span>Posco</span><span class="text-[#22ff55]">+</span><input type="file" accept="image/*" class="hidden" onchange="handleCrewUpload(event, 1)" /></label>
-              <label class="p-2.5 rounded-xl bg-black/60 border border-white/10 text-xs font-bold text-white flex items-center justify-between cursor-pointer hover:border-[#22ff55]"><span>Egodì</span><span class="text-[#22ff55]">+</span><input type="file" accept="image/*" class="hidden" onchange="handleCrewUpload(event, 2)" /></label>
-              <label class="p-2.5 rounded-xl bg-black/60 border border-white/10 text-xs font-bold text-white flex items-center justify-between cursor-pointer hover:border-[#22ff55]"><span>Davide</span><span class="text-[#22ff55]">+</span><input type="file" accept="image/*" class="hidden" onchange="handleCrewUpload(event, 3)" /></label>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -652,7 +669,6 @@
     // STATE
     // =========================================================================
     const TOTAL_SLIDES = 7;
-    // Slide 3 più lunga (8s) per godersi lo slideshow
     const SLIDE_DURATIONS = [5000, 7500, 8000, 5500, 6000, 6000, 9000];
 
     let currentSlide = 0;
@@ -863,7 +879,6 @@
       applySingleSlot(slotName, dataUrl);
       event.target.value = '';
 
-      // FIX: reset timer dopo upload per non bloccare la slide
       elapsedBeforePause = 0;
       slideStartTime = performance.now();
       if (isPaused) setPaused(false);
@@ -887,26 +902,6 @@
         document.getElementById('group-fallback-bg')?.classList.add('hidden');
         const st = document.getElementById('status-slot-group');
         if (st) { st.textContent = 'Caricata ✓'; st.classList.add('text-[#22ff55]'); }
-      }
-    }
-
-    async function handleCrewUpload(event, index) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      const dataUrl = await fileToDataURL(file);
-      await saveToDB(`crew_${index}`, dataUrl);
-      applyCrewSlot(index, dataUrl);
-      event.target.value = '';
-    }
-
-    function applyCrewSlot(index, dataUrl) {
-      if (!dataUrl) return;
-      const img = document.getElementById(`crew-img-${index}`);
-      const ph = document.getElementById(`crew-placeholder-${index}`);
-      if (img && ph) {
-        img.src = dataUrl;
-        img.classList.remove('hidden');
-        ph.classList.add('hidden');
       }
     }
 
@@ -960,38 +955,55 @@
     }
 
     // =========================================================================
-    // BOOSTER PACK
+    // BOOSTER PACK — NUOVO: busta argento → reveal foto finale
     // =========================================================================
     let packOpened = false;
+
     function openBoosterPack() {
       if (packOpened) return;
       packOpened = true;
-      const topStrip = document.getElementById('pack-top-strip');
-      const bottomBody = document.getElementById('pack-bottom-body');
+
+      const sealed = document.getElementById('pack-sealed');
       const wrapper = document.getElementById('booster-pack-wrapper');
-      const grid = document.getElementById('crew-cards-grid');
+      const reveal = document.getElementById('crew-reveal');
       const resetBtn = document.getElementById('btn-reset-pack');
-      topStrip.classList.add('pack-torn-top');
-      bottomBody.classList.add('pack-torn-bottom');
+
+      // Rimuovi l'animazione di respirazione e avvia lo strappo
+      wrapper.classList.remove('pack-breathe');
+      sealed.style.transformOrigin = 'center center';
+
+      // Applica l'animazione di strappo al contenitore busta
+      sealed.classList.add('pack-top-torn');
+
+      // Dopo 400ms mostra la foto finale con flash
+      setTimeout(() => {
+        wrapper.style.transition = 'opacity 0.3s ease';
+        wrapper.style.opacity = '0';
+      }, 400);
+
       setTimeout(() => {
         wrapper.classList.add('hidden');
-        grid.classList.remove('opacity-0', 'pointer-events-none');
-        const cards = grid.children;
-        for (let i = 0; i < cards.length; i++) {
-          cards[i].style.animationDelay = `${i * 90}ms`;
-          cards[i].classList.add('crew-card-reveal');
-        }
+        wrapper.style.opacity = '1';
+        reveal.classList.remove('hidden');
+        reveal.classList.add('flex', 'reveal-flash');
         resetBtn.classList.remove('hidden');
-      }, 380);
+      }, 800);
     }
 
     function resetBoosterPack() {
       packOpened = false;
-      document.getElementById('pack-top-strip').classList.remove('pack-torn-top');
-      document.getElementById('pack-bottom-body').classList.remove('pack-torn-bottom');
-      document.getElementById('booster-pack-wrapper').classList.remove('hidden');
-      document.getElementById('crew-cards-grid').classList.add('opacity-0', 'pointer-events-none');
-      document.getElementById('btn-reset-pack').classList.add('hidden');
+      const sealed = document.getElementById('pack-sealed');
+      const wrapper = document.getElementById('booster-pack-wrapper');
+      const reveal = document.getElementById('crew-reveal');
+      const resetBtn = document.getElementById('btn-reset-pack');
+
+      sealed.classList.remove('pack-top-torn', 'pack-bottom-torn');
+      wrapper.classList.remove('hidden', 'pack-breathe');
+      wrapper.style.opacity = '1';
+      wrapper.classList.add('pack-breathe');
+      reveal.classList.add('hidden');
+      reveal.classList.remove('flex', 'reveal-flash');
+      resetBtn.classList.add('hidden');
     }
 
     // =========================================================================
@@ -1107,7 +1119,6 @@
     function closeMediaDrawer() {
       document.getElementById('media-drawer').classList.add('hidden');
       setPaused(false);
-      // FIX: reset timer altrimenti la slide si blocca dopo la chiusura
       elapsedBeforePause = 0;
       slideStartTime = performance.now();
     }
@@ -1127,15 +1138,14 @@
     }
 
     // =========================================================================
-    // EXPORT VIDEO (MP4 con WebCodecs, fallback WebM)
+    // EXPORT VIDEO
     // =========================================================================
     const EXPORT_W = 1080;
     const EXPORT_H = 1920;
     const EXPORT_FPS = 30;
 
     function showExportOverlay(msg) {
-      const overlay = document.getElementById('export-overlay');
-      overlay.classList.add('visible');
+      document.getElementById('export-overlay').classList.add('visible');
       if (msg) document.getElementById('export-status').textContent = msg;
     }
     function hideExportOverlay() {
@@ -1147,44 +1157,27 @@
     }
 
     async function captureFrameToCanvas(frameEl) {
-      // Usa html2canvas per catturare la slide in un canvas
-      if (typeof html2canvas === 'undefined') {
-        throw new Error('html2canvas non caricato');
-      }
+      if (typeof html2canvas === 'undefined') throw new Error('html2canvas non caricato');
       const rect = frameEl.getBoundingClientRect();
       return await html2canvas(frameEl, {
         backgroundColor: '#09090b',
-        width: rect.width,
-        height: rect.height,
+        width: rect.width, height: rect.height,
         scale: EXPORT_W / rect.width,
-        useCORS: true,
-        logging: false,
-        imageTimeout: 2000,
+        useCORS: true, logging: false, imageTimeout: 2000,
       });
     }
 
     async function exportVideo() {
       const frame = document.getElementById('story-frame');
       if (!frame) return;
-
-      // FIX blocco slide: metti in pausa la navigazione automatica
       setPaused(true);
-
-      // Riavvia dal primo slide
       resetBoosterPack();
       goToSlide(0);
-
-      // Overlay
       showExportOverlay('Preparazione registrazione...');
       setExportProgress(0);
-
-      // Forza CLEAN mode per non avere UI nel video
       document.body.classList.add('clean-record-mode');
-
-      // Piccolo delay per far applicare la clean mode
       await new Promise(r => setTimeout(r, 300));
 
-      // Setup canvas di output
       const outCanvas = document.createElement('canvas');
       outCanvas.width = EXPORT_W;
       outCanvas.height = EXPORT_H;
@@ -1194,62 +1187,38 @@
 
       const stream = outCanvas.captureStream(EXPORT_FPS);
 
-      // Scegli mime
       let mime = 'video/webm;codecs=vp9';
-      let extension = 'webm';
-      if (MediaRecorder.isTypeSupported('video/mp4;codecs=avc1')) {
-        mime = 'video/mp4;codecs=avc1';
-        extension = 'mp4';
-      } else if (MediaRecorder.isTypeSupported('video/mp4')) {
-        mime = 'video/mp4';
-        extension = 'mp4';
-      } else if (!MediaRecorder.isTypeSupported('video/webm;codecs=vp9')) {
-        mime = 'video/webm';
-        extension = 'webm';
-      }
+      if (MediaRecorder.isTypeSupported('video/mp4;codecs=avc1')) mime = 'video/mp4;codecs=avc1';
+      else if (MediaRecorder.isTypeSupported('video/mp4')) mime = 'video/mp4';
+      else if (!MediaRecorder.isTypeSupported('video/webm;codecs=vp9')) mime = 'video/webm';
 
       let recorder;
       try {
-        recorder = new MediaRecorder(stream, {
-          mimeType: mime,
-          videoBitsPerSecond: 8_000_000
-        });
+        recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 8_000_000 });
       } catch (err) {
-        console.error('MediaRecorder init failed:', err);
         recorder = new MediaRecorder(stream);
-        extension = 'webm';
       }
 
       const chunks = [];
       recorder.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
-
-      const donePromise = new Promise((resolve) => {
-        recorder.onstop = () => resolve();
-      });
-
+      const donePromise = new Promise((resolve) => { recorder.onstop = () => resolve(); });
       recorder.start(100);
 
-      // Durata totale video = somma durate slide + margine
       const totalDuration = SLIDE_DURATIONS.reduce((a, b) => a + b, 0) + 1500;
       const startTime = performance.now();
 
-      // Avvia da slide 0 SENZA pausa per la registrazione
       isPaused = false;
       slideStartTime = performance.now();
       elapsedBeforePause = 0;
 
       showExportOverlay('Registrazione slide in corso...');
 
-      // Loop di cattura
-      let frameCount = 0;
-      const frameInterval = 1000 / EXPORT_FPS;
       let lastCapture = 0;
+      const frameInterval = 1000 / EXPORT_FPS;
 
       const captureLoop = async () => {
         const now = performance.now();
         const elapsed = now - startTime;
-
-        // Aggiorna progress
         const pct = Math.min(100, (elapsed / totalDuration) * 100);
         setExportProgress(pct);
         document.getElementById('export-status').textContent =
@@ -1261,12 +1230,10 @@
           return;
         }
 
-        // Cattura solo se è passato abbastanza tempo
         if (now - lastCapture >= frameInterval) {
           lastCapture = now;
           try {
             const rendered = await captureFrameToCanvas(frame);
-            // Adatta al canvas 1080x1920 (letterbox/pillarbox)
             ctx.fillStyle = '#09090b';
             ctx.fillRect(0, 0, EXPORT_W, EXPORT_H);
             const scale = Math.min(EXPORT_W / rendered.width, EXPORT_H / rendered.height);
@@ -1275,22 +1242,16 @@
             const dx = (EXPORT_W - dw) / 2;
             const dy = (EXPORT_H - dh) / 2;
             ctx.drawImage(rendered, dx, dy, dw, dh);
-            frameCount++;
-          } catch (err) {
-            console.warn('Capture error:', err);
-          }
+          } catch (err) { console.warn('Capture error:', err); }
         }
 
         requestAnimationFrame(captureLoop);
       };
 
-      // Piccolo wait per stabilità
       await new Promise(r => setTimeout(r, 500));
       requestAnimationFrame(captureLoop);
-
       await donePromise;
 
-      // Stop e genera file
       document.getElementById('export-status').textContent = 'Finalizzazione file...';
       setExportProgress(100);
 
@@ -1299,7 +1260,6 @@
       const blob = new Blob(chunks, { type: finalMime });
       const url = URL.createObjectURL(blob);
 
-      // Download automatico
       const a = document.createElement('a');
       a.href = url;
       a.download = `TheGrind_2YearsWrapped_${Date.now()}.${finalExt}`;
@@ -1307,20 +1267,16 @@
       a.click();
       document.body.removeChild(a);
 
-      // Cleanup
       setTimeout(() => {
         URL.revokeObjectURL(url);
         hideExportOverlay();
         document.body.classList.remove('clean-record-mode');
-        setPaused(false);
-        // Torna in pausa per non far ripartire tutto
         setPaused(true);
       }, 1200);
 
-      // Avvisa se non è MP4
       if (finalExt !== 'mp4') {
         setTimeout(() => {
-          alert('Esportato in WebM. Instagram richiede MP4: converti il file con CloudConvert o ffmpeg.\n\nComando rapido:\nffmpeg -i input.webm -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -vf scale=1080:1920 -c:a aac input.mp4');
+          alert('Esportato in WebM. Instagram richiede MP4: converti con CloudConvert o ffmpeg.');
         }, 800);
       }
     }
@@ -1361,20 +1317,15 @@
 
       applySingleSlot('studio', await loadFromDB('slot_studio'));
       applySingleSlot('group', await loadFromDB('slot_group'));
-      for (let i = 0; i < 4; i++) {
-        applyCrewSlot(i, await loadFromDB(`crew_${i}`));
-      }
 
       goToSlide(0);
       rafId = requestAnimationFrame(progressLoop);
 
-      // Reset timer per sicurezza
       elapsedBeforePause = 0;
       slideStartTime = performance.now();
     });
   </script>
 
-  <!-- html2canvas per l'esportazione video -->
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 </body>
 </html>
