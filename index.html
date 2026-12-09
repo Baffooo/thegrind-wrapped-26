@@ -378,11 +378,24 @@
       </div>
     </section>
 
-    <!-- ============ SLIDE 4 — SEMINARS ============ -->
-    <section class="slide bg-[#09090b] grid-bg" data-slide="3">
-      <div class="absolute inset-0 halftone-purple opacity-65 pointer-events-none"></div>
-      <div class="absolute -right-10 top-24 w-40 h-40 rounded-full border-[14px] border-[#8b5cf6]/25 pointer-events-none"></div>
-      <div class="absolute -left-12 bottom-20 w-44 h-44 rounded-full border-[14px] border-[#22ff55]/20 pointer-events-none"></div>
+    <!-- ============ SLIDE 4 — SEMINARS (ornamentata) ============ -->
+    <section class="slide bg-[#09090b]" data-slide="3">
+      <!-- Sfondo e ornamenti di riempimento -->
+      <div class="absolute inset-0 grid-bg opacity-70 pointer-events-none"></div>
+      <div class="absolute inset-0 halftone-purple opacity-50 pointer-events-none"></div>
+      
+      <div class="absolute -right-16 top-20 w-64 h-64 rounded-full border-[20px] border-[#8b5cf6]/15 pointer-events-none"></div>
+      <div class="absolute -right-6 top-32 w-40 h-40 rounded-full border-[10px] border-[#22ff55]/10 pointer-events-none"></div>
+      
+      <div class="absolute -left-20 bottom-12 w-72 h-72 rounded-full border-[20px] border-[#22ff55]/15 pointer-events-none"></div>
+      <div class="absolute -left-8 bottom-24 w-44 h-44 rounded-full border-[10px] border-[#8b5cf6]/10 pointer-events-none"></div>
+
+      <svg class="absolute top-10 left-6 w-10 h-10 text-[#8b5cf6] opacity-40 wrapped-star" viewBox="0 0 40 40" fill="currentColor">
+        <path d="M20 0 L23 17 L40 20 L23 23 L20 40 L17 23 L0 20 L17 17 Z"/>
+      </svg>
+      <svg class="absolute bottom-16 right-8 w-8 h-8 text-[#22ff55] opacity-40 wrapped-star" viewBox="0 0 40 40" fill="currentColor" style="animation-delay: 1.5s;">
+        <path d="M20 0 L23 17 L40 20 L23 23 L20 40 L17 23 L0 20 L17 17 Z"/>
+      </svg>
 
       <div class="relative z-20 flex flex-col justify-between h-full pt-16 pb-12 px-6">
         <div class="text-center">
@@ -390,14 +403,18 @@
           <h2 class="text-3xl font-black uppercase tracking-tight text-white mt-1">SEMINARS</h2>
         </div>
 
-        <div class="flex flex-col gap-5 my-auto">
-          <div class="relative rounded-3xl bg-zinc-950/90 border-2 border-[#22ff55] p-6 shadow-[6px_6px_0px_#8b5cf6]">
+        <div class="flex flex-col gap-6 my-auto relative">
+          <!-- Linea decorativa verticale che unisce le card -->
+          <div class="absolute left-1/2 top-10 bottom-10 w-0.5 bg-gradient-to-b from-transparent via-white/20 to-transparent -translate-x-1/2 pointer-events-none z-0"></div>
+
+          <div class="relative rounded-3xl bg-zinc-950/95 border-2 border-[#22ff55] p-6 shadow-[6px_6px_0px_#8b5cf6] z-10">
             <div class="flex items-center justify-between">
               <h3 class="text-xl sm:text-2xl font-black uppercase tracking-tight text-white leading-tight">GROUP<br/>SEMINARS</h3>
               <div id="counter-group-sem" class="neon-number text-7xl sm:text-8xl leading-none">8</div>
             </div>
           </div>
-          <div class="relative rounded-3xl bg-zinc-950/90 border-2 border-[#8b5cf6] p-6 shadow-[6px_6px_0px_#22ff55]">
+          
+          <div class="relative rounded-3xl bg-zinc-950/95 border-2 border-[#8b5cf6] p-6 shadow-[6px_6px_0px_#22ff55] z-10">
             <div class="flex items-center justify-between">
               <h3 class="text-xl sm:text-2xl font-black uppercase tracking-tight text-white leading-tight">1-ON-1<br/>SEMINARS</h3>
               <div id="counter-one-sem" class="neon-number text-7xl sm:text-8xl leading-none">6</div>
@@ -405,10 +422,10 @@
           </div>
         </div>
 
-        <div class="text-center">
-          <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/[0.05] border border-white/15">
+        <div class="text-center relative z-10">
+          <div class="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-black/60 backdrop-blur-sm border border-white/15 shadow-lg">
             <span class="text-xs font-extrabold uppercase tracking-widest text-white/70">TOTAL SEMINARS</span>
-            <span class="text-sm font-black text-[#22ff55]">14</span>
+            <span class="text-base font-black text-[#22ff55]">14</span>
           </div>
         </div>
       </div>
@@ -461,14 +478,14 @@
               <circle cx="185" cy="68" r="3.5" fill="#ffffff"/>
             </svg>
 
-            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 15.5%; top: 28%; animation-delay: 0.2s;" id="flag-0">🇨🇦</div>
-            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 18%; top: 36%; animation-delay: 0.6s;" id="flag-1">🇺🇸</div>
-            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 44%; top: 23%; animation-delay: 1.0s;" id="flag-2">🇮🇪</div>
-            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 47%; top: 25%; animation-delay: 1.4s;" id="flag-3">🇬🇧</div>
-            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 49%; top: 30%; animation-delay: 1.8s;" id="flag-4">🇫🇷</div>
-            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 51.5%; top: 29%; animation-delay: 2.2s;" id="flag-5">🇨🇭</div>
-            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 54%; top: 32%; animation-delay: 2.6s;" id="flag-6">🇸🇮</div>
-            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 82%; top: 34%; animation-delay: 3.0s;" id="flag-7">🇯🇵</div>
+            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 15.5%; top: 28%;" id="flag-0">🇨🇦</div>
+            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 18%; top: 36%;" id="flag-1">🇺🇸</div>
+            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 44%; top: 23%;" id="flag-2">🇮🇪</div>
+            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 47%; top: 25%;" id="flag-3">🇬🇧</div>
+            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 49%; top: 30%;" id="flag-4">🇫🇷</div>
+            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 51.5%; top: 29%;" id="flag-5">🇨🇭</div>
+            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 54%; top: 32%;" id="flag-6">🇸🇮</div>
+            <div class="absolute w-8 h-8 rounded-full bg-black/90 border-2 border-[#22ff55] flex items-center justify-center text-lg shadow-[0_0_12px_rgba(34,255,85,0.6)] opacity-0 z-20" style="left: 82%; top: 34%;" id="flag-7">🇯🇵</div>
 
             <div class="absolute w-4 h-4 rounded-full bg-[#8b5cf6] border-2 border-white shadow-[0_0_15px_rgba(139,92,246,0.8)] z-10" style="left: 51.5%; top: 30.9%;"></div>
           </div>
@@ -480,14 +497,12 @@
       </div>
     </section>
 
-    <!-- ============ SLIDE 6 — FINALE (foto orizzontale intera, bande sopra/sotto) ============ -->
+    <!-- ============ SLIDE 6 — FINALE ============ -->
     <section class="slide bg-[#09090b]" data-slide="5">
-      <!-- Sfondo con ornamenti Wrapped riempitivi -->
       <div class="absolute inset-0 grid-bg overflow-hidden pointer-events-none">
         <div class="absolute top-0 left-0 w-full h-1/2 halftone-purple opacity-30"></div>
         <div class="absolute bottom-0 left-0 w-full h-1/2 halftone-overlay opacity-30"></div>
         
-        <!-- Ornamenti top band -->
         <svg class="absolute -top-10 -left-10 w-40 h-40 opacity-40 wrapped-ring" viewBox="0 0 100 100" fill="none">
           <circle cx="50" cy="50" r="42" stroke="#22ff55" stroke-width="1.5" stroke-dasharray="4 6"/>
           <circle cx="50" cy="50" r="32" stroke="#8b5cf6" stroke-width="1" stroke-dasharray="2 8"/>
@@ -499,7 +514,6 @@
           <path d="M5,25 Q20,5 50,15 Q80,25 95,15 Q85,40 50,35 Q20,30 5,25 Z" fill="#8b5cf6"/>
         </svg>
 
-        <!-- Ornamenti bottom band -->
         <svg class="absolute -bottom-16 -right-16 w-48 h-48 opacity-40 wrapped-ring" viewBox="0 0 100 100" fill="none">
           <circle cx="50" cy="50" r="42" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="4 6"/>
           <circle cx="50" cy="50" r="32" stroke="#22ff55" stroke-width="1" stroke-dasharray="2 8"/>
@@ -513,21 +527,16 @@
       </div>
 
       <div class="relative z-20 flex flex-col justify-between h-full pt-12 pb-10 px-6">
-        
-        <!-- TOP BAND: Logo e titolo -->
         <div class="flex flex-col items-center">
           <div class="w-32 mb-1"><img src="grind-logo.png" alt="The Grind" class="grind-logo" /></div>
           <span class="text-[10px] font-extrabold uppercase tracking-[0.24em] text-[#22ff55]">2 YEARS WRAPPED</span>
         </div>
 
-        <!-- FOTO CENTRALE: interamente visibile, riempie la larghezza -->
         <div class="relative my-auto w-full rounded-2xl overflow-hidden border-2 border-white/20 shadow-[0_0_30px_rgba(0,0,0,0.8)]">
           <img src="crew-finale.png" alt="The Grind Crew Group" class="w-full h-auto object-contain block" />
-          <!-- Sottile gradiente sui bordi della foto per fonderla con il nero -->
           <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/30 pointer-events-none"></div>
         </div>
 
-        <!-- BOTTOM BAND: Copy ringraziamento e replay -->
         <div class="flex flex-col items-center text-center gap-3">
           <div>
             <p class="text-lg sm:text-xl font-black uppercase tracking-tight text-white leading-tight drop-shadow-[0_4px_16px_rgba(0,0,0,1)]">
@@ -851,7 +860,7 @@
     }
 
     // =========================================================================
-    // NUMBER ANIMATION
+    // NUMBER ANIMATION (Rallentata per la slide 4)
     // =========================================================================
     function animateNumber(el, target, durationMs = 950) {
       if (!el) return;
@@ -933,7 +942,7 @@
     }
 
     // =========================================================================
-    // MAP FLAGS ANIMATION
+    // MAP FLAGS ANIMATION (Velocizzata)
     // =========================================================================
     function playMapAnimation() {
       const flags = document.querySelectorAll('[id^="flag-"]');
@@ -943,7 +952,8 @@
       mapAnimationTimeouts = [];
 
       flags.forEach((flag, index) => {
-        const delay = index * 400 + 200; 
+        // Velocizzato: 200ms di distanza tra una bandiera e l'altra (era 400ms)
+        const delay = index * 200 + 100; 
         const t = setTimeout(() => {
           flag.classList.add('flag-pop');
         }, delay);
@@ -1020,8 +1030,9 @@
       }
 
       if (currentSlide === 3) {
-        animateNumber(document.getElementById('counter-group-sem'), 8, 700);
-        animateNumber(document.getElementById('counter-one-sem'), 6, 700);
+        // Rallentato: da 700ms a 1800ms
+        animateNumber(document.getElementById('counter-group-sem'), 8, 1800);
+        animateNumber(document.getElementById('counter-one-sem'), 6, 1800);
       }
 
       if (currentSlide === 4) {
